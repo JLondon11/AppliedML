@@ -1,0 +1,25 @@
+{
+  "visdrone": {
+    "tp": 322,
+    "fp": 2267,
+    "fn": 650,
+    "precision": 0.12437234453456933,
+    "recall": 0.33127572016460904,
+    "f1": 0.18084807638303846
+  },
+  "pck": [
+    {
+      "species": "canine",
+      "n": 2269,
+      "correct": 1877,
+      "pck": 0.8272366681357426
+    },
+    {
+      "species": "feline",
+      "n": 725,
+      "correct": 611,
+      "pck": 0.8427586206896551
+    }
+  ],
+  "scope": "Recalculation of archived counts; no new inference or matching."
+}
