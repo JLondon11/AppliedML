@@ -1,0 +1,5 @@
+# Book code audit — Chapter 5 Pass 31/32 and Chapter 12 Increment 19
+
+This is a partial source recovery and reproducibility audit, not a complete release. The local manuscript inventory identifies 37 listing occurrences for Chapter 5 and 30 for Chapter 12. Five reference source files and 62 embedded excerpts require further standalone verification. The source inventory contains 71 Python files that passed syntax checks and three C++ files not yet compiled in this audit. Source recovery and syntax checks do not establish end-to-end experimental reproducibility.
+
+The first repository contribution is the actual Chapter 5 metric example and its archived aggregate inputs, at `chapters/computer_vision/part_ii/code_release_pass31/`. Run `python code/metric_examples28.py` from that release directory. It recomputes detection precision, recall and F1, and pose coverage and PCK. It does not run inference or recalculate AP. All case studies, applications and figure generators must ultimately have complete source, dependencies, data acquisition instructions, reproducible entry points, tests and numerical outputs. No scientific release is certified by this branch.
