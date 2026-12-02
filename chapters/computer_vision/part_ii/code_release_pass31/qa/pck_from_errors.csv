@@ -1,0 +1,13 @@
+species,mode,threshold,n,correct,pck,missing
+canine,detected_bbox,0.05,2269,1569,0.6914940502423975,209
+canine,ground_truth_bbox,0.05,2269,1743,0.7681798148964302,0
+feline,detected_bbox,0.05,725,479,0.6606896551724138,13
+feline,ground_truth_bbox,0.05,725,491,0.6772413793103448,0
+canine,detected_bbox,0.1,2269,1877,0.8272366681357426,209
+canine,ground_truth_bbox,0.1,2269,2080,0.9167033935654474,0
+feline,detected_bbox,0.1,725,611,0.8427586206896551,13
+feline,ground_truth_bbox,0.1,725,622,0.8579310344827586,0
+canine,detected_bbox,0.2,2269,1980,0.872631115028647,209
+canine,ground_truth_bbox,0.2,2269,2206,0.9722344645218158,0
+feline,detected_bbox,0.2,725,677,0.9337931034482758,13
+feline,ground_truth_bbox,0.2,725,691,0.953103448275862,0
