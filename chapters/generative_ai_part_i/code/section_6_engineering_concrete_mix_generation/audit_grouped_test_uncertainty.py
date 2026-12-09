@@ -15,6 +15,7 @@ diagnostic, NOT external-site performance uncertainty or physical validation.
 from __future__ import annotations
 import argparse
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -53,6 +54,18 @@ def quantile_lower(values: list[float], p: float) -> float:
 
 
 def analyze(data: Path, heldout: Path, summary: Path) -> dict:
+    # Preserve exact original observed file identities, not just a plausible
+    # row count or independently rewritten subset of laboratory data.
+    for file, expected in (
+        (data, "93f829fc160bac648bc84d034574a18b3685a2ef"),
+        (heldout, "3bd101919ec0a55f28afce6bfe1af8131bb99c67")
+    ):
+        raw=file.read_bytes()
+        actual=hashlib.sha1(
+            b"blob "+str(len(raw)).encode()+b"\x00"+raw
+        ).hexdigest()
+        if actual!=expected:
+            raise ValueError("Original source file byte identity changed: "+file.name)
     originals=read_csv(data)
     observed=read_csv(heldout)
     meta=json.loads(summary.read_text(encoding="utf-8"))
