@@ -60,3 +60,11 @@ All committed in `chapters/generative_ai_part_i/code/section_6_engineering_concr
 The canonical GitHub Chapter 6 root still lacks the actual complete current chapter LaTeX/PDF. The user's Pass37 text handoff reports Figure 6.20 placement, but it does not make the final manuscript asset inspectable. The **14 full parent applications, 48 historical figures, 17 tables, 11 listings and end-of-chapter placement** cannot be finally production certified without the latest source and rendered chapter; the actual current manuscript counts must be verified rather than assumed. True synthetic-driving perception gains require representative multi-scene driving data and held-out downstream evaluation. Independent physical generated-concrete tests remain absent.
 
 **Master QA overall Chapter 6 scientific/production decision: HOLD.** No invented data, fabricated material strengths, unverified CI claim or premature full-release certification.
+
+## Confirmed original-source GitHub Actions replay
+
+After the initial write, GitHub Actions run **48238724139** for the Chapter 6 scoped Level A/B scientific certificates workflow was independently inspected. Its job `independently-execute-original-industrial-data` (job ID **148080205522**) is **completed: SUCCESS**. In particular, the step **“Independently verify original Yeh formulation clusters and real strength errors”** concluded **SUCCESS**, running the committed seven-test original-data suite, the full Python grouped audit from actual Yeh data, reconciliation to the source-derived JSON, and deterministic Node regeneration of the 468pt scientific figure with a clean `git diff --exit-code`.
+
+The same completed job separately reports **SUCCESS** for the scoped scientific register and release-gate regression steps. This is a verified **CI code/evidence replay**, not an independent materials laboratory result, external generalization test, or final manuscript production certificate.
+
+**Observed CI provenance:** https://github.com/JLondon11/AppliedML/actions/runs/48238724139
