@@ -1,0 +1,87 @@
+{
+  "original_data": "Yeh/UCI concrete real observed laboratory strengths",
+  "source_original_observations": 1030,
+  "heldout_original_observations": 229,
+  "independent_test_mix_formulation_groups": 86,
+  "group_members_min": 1,
+  "group_members_max": 15,
+  "overall": {
+    "n": 229,
+    "rmse_mpa": 7.416122281335996,
+    "mae_mpa": 5.288476589935078,
+    "bias_predicted_minus_measured_mpa": -0.4141885422394363,
+    "fraction_overpredicted": 0.4672489082969432
+  },
+  "curing_age_error": {
+    "age_le_7": {
+      "n": 69,
+      "rmse_mpa": 5.381673072186596,
+      "mae_mpa": 3.80110675749153,
+      "bias_predicted_minus_measured_mpa": 0.5902995091612716,
+      "fraction_overpredicted": 0.5217391304347826
+    },
+    "age_8_to_28": {
+      "n": 97,
+      "rmse_mpa": 7.719574700447159,
+      "mae_mpa": 5.3562102015369355,
+      "bias_predicted_minus_measured_mpa": -0.0881050959879644,
+      "fraction_overpredicted": 0.5051546391752577
+    },
+    "age_29_to_90": {
+      "n": 34,
+      "rmse_mpa": 10.245455808473164,
+      "mae_mpa": 7.835687360867822,
+      "bias_predicted_minus_measured_mpa": -2.7524295329889608,
+      "fraction_overpredicted": 0.35294117647058826
+    },
+    "age_gt_90": {
+      "n": 29,
+      "rmse_mpa": 6.557356897732479,
+      "mae_mpa": 5.61444872446994,
+      "bias_predicted_minus_measured_mpa": -1.1534842714655666,
+      "fraction_overpredicted": 0.3448275862068966
+    }
+  },
+  "original_28day": {
+    "n": 86,
+    "rmse_mpa": 7.931512990902311,
+    "mae_mpa": 5.415337723061337,
+    "bias_predicted_minus_measured_mpa": -0.19194580688913224,
+    "fraction_overpredicted": 0.47674418604651164
+  },
+  "original_low_cement_screen_28day": {
+    "n": 29,
+    "rmse_mpa": 5.721468255228464,
+    "mae_mpa": 3.655905365456076,
+    "bias_predicted_minus_measured_mpa": 1.8501582058849708,
+    "fraction_overpredicted": 0.5862068965517241,
+    "measured_strength_at_least_40mpa_hits": 0
+  },
+  "group_bootstrap": {
+    "seed": 20261208,
+    "replicates": 3000,
+    "unit_resampled": "Original distinct seven-ingredient mix formulation; all its held-out curing ages retained",
+    "percentile95_intervals": {
+      "rmse_mpa": [
+        6.079007236452172,
+        8.769354481289431
+      ],
+      "mae_mpa": [
+        4.336871783899331,
+        6.27598477476862
+      ],
+      "bias_mpa": [
+        -2.0986587542874235,
+        1.316530495434258
+      ]
+    },
+    "limitations": [
+      "Fixed original train/validation/test split and fixed trained estimator; no model retraining",
+      "Mix groups sampled with replacement, not 229 independent observations",
+      "Represents observed original Yeh mix-test variation, not external factory or new-formula validity",
+      "Age-bin subgroup comparisons are exploratory, not multiple-test corrected"
+    ]
+  },
+  "independently_physically_tested_generated_mix_proposals": 0,
+  "scope": "RETROSPECTIVE_GROUPED_ORIGINAL_STRENGTH_PREDICTION_ONLY"
+}
