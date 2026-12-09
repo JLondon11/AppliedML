@@ -35,6 +35,41 @@ concrete = audit_concrete()
 if concrete["heldout_observations"] != 229 or concrete["independent_physical_mix_tests"] != 0:
     raise ValueError("Concrete scoped certificate evidence boundary invalid")
 
+# CH6-D05: original Yeh test mixes have correlated curing-age measurements;
+# require actual formulation-group uncertainty and source-derived age error audits.
+import importlib.util
+_yg=ROOT.parent/'code'/'section_6_engineering_concrete_mix_generation'
+_y_spec=importlib.util.spec_from_file_location(
+    'ch6_grouped_yeh_audit',_yg/'audit_grouped_test_uncertainty.py')
+if _y_spec is None or _y_spec.loader is None:
+    raise ValueError('Cannot load original Yeh grouped test audit')
+_y_module=importlib.util.module_from_spec(_y_spec)
+_y_spec.loader.exec_module(_y_module)
+_y_result=_y_module.analyze(_yg/'Concrete_Data_Yeh.csv',
+                           _yg/'heldout_test_predictions.csv',
+                           _yg/'benchmark_summary.json')
+_y_saved=json.loads((_yg/'grouped_holdout_science'/
+                     'original_229_grouped_age_uncertainty.json').read_text(encoding='utf-8'))
+if _y_result['independent_test_mix_formulation_groups']!=86:
+    raise ValueError('Original heldout concrete mix clusters changed')
+for key in ('rmse_mpa','mae_mpa'):
+    if abs(_y_result['overall'][key]-_y_saved['overall'][key])>1e-8:
+        raise ValueError('Original Yeh grouped heldout metric changed: '+key)
+for category in ('age_le_7','age_8_to_28','age_29_to_90','age_gt_90'):
+    actual=_y_result['curing_age_error'][category]
+    expected=_y_saved['curing_age_error'][category]
+    if actual['n']!=expected['n'] or abs(actual['rmse_mpa']-expected['rmse_mpa'])>1e-8:
+        raise ValueError('Original Yeh subgroup evidence mismatch: '+category)
+for category in ('rmse_mpa','mae_mpa','bias_mpa'):
+    for actual,expected in zip(
+        _y_result['group_bootstrap']['percentile95_intervals'][category],
+        _y_saved['group_bootstrap']['percentile95_intervals'][category],
+    ):
+        if abs(actual-expected)>1e-8:
+            raise ValueError('Original Yeh formulation-group uncertainty drift')
+if _y_result['independently_physically_tested_generated_mix_proposals']!=0:
+    raise ValueError('Generated formulas must not be reported as measured casts')
+
 # CH6-D07: additionally verify genuine held-out per-seed metrics committed with source.
 CYTOLOGY = ROOT.parent / 'code' / 'section_6_precision_medicine_cytology_cvae' / 'pass54_original_test_metrics.csv'
 with CYTOLOGY.open(newline='') as f:
