@@ -8,7 +8,7 @@ const root=__dirname;
 const dir=path.join(root,"grouped_holdout_science");
 const original=fs.readFileSync(path.join(root,"Concrete_Data_Yeh.csv"));
 const heldout=fs.readFileSync(path.join(root,"heldout_test_predictions.csv"));
-function blob(b){return crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\\0"),b])).digest("hex")}
+function blob(b){return crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\x00"),b])).digest("hex")}
 if(blob(original)!=="93f829fc160bac648bc84d034574a18b3685a2ef"||
    blob(heldout)!=="3bd101919ec0a55f28afce6bfe1af8131bb99c67")throw Error("Original source bytes changed");
 const audited=JSON.parse(fs.readFileSync(path.join(dir,"original_229_grouped_age_uncertainty.json"),"utf8"));
