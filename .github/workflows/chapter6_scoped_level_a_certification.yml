@@ -8,6 +8,12 @@ on:
       - 'chapters/generative_ai_part_i/qa/brownlee_original_loo_replay_20261113.csv'
       - 'chapters/generative_ai_part_i/qa/verify_brownlee_independent_loo.py'
       - 'chapters/generative_ai_part_i/qa/validate_scoped_ch6_certifications.py'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/heldout_test_predictions.csv'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/Concrete_Data_Yeh.csv'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/grouped_holdout_science/**'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/plot_concrete_grouped_error.js'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/test_grouped_concrete_uncertainty.py'
+      - 'chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation/audit_grouped_test_uncertainty.py'
       - 'chapters/generative_ai_part_i/code/section_6_20_1_latent_diffusion_digits/qa/ci_44209629586/archived_vs_current_digit_science.json'
       - 'chapters/generative_ai_part_i/code/section_6_20_1_latent_diffusion_digits/qa/ci_44209629586/original_executed_class_counts.csv'
       - 'chapters/generative_ai_part_i/code/section_6_20_1_latent_diffusion_digits/verify_independent_digit_run_difference.py'
@@ -299,6 +305,34 @@ jobs:
           assert max(float(x.attrib["y"]) for x in root.iter() if x.tag.endswith("text"))<=550
           print("PASS real-data 6.5-inch native SVG, source-identical, fonts >=10.5 pt; manuscript placement still unverified")
           PY
+      - name: Independently verify original Yeh formulation clusters and real strength errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR=chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation
+          python -m unittest discover -s "$DIR" -p 'test_grouped_concrete_uncertainty.py' -v
+          python "$DIR/audit_grouped_test_uncertainty.py" --data "$DIR/Concrete_Data_Yeh.csv" --heldout "$DIR/heldout_test_predictions.csv" --summary "$DIR/benchmark_summary.json" --out "$RUNNER_TEMP/yeh_grouped_science.json"
+          python - <<'PY'
+          import json,math,os
+          from pathlib import Path
+          d=Path('chapters/generative_ai_part_i/code/section_6_engineering_concrete_mix_generation')
+          actual=json.loads((Path(os.environ['RUNNER_TEMP'])/'yeh_grouped_science.json').read_text())
+          saved=json.loads((d/'grouped_holdout_science/original_229_grouped_age_uncertainty.json').read_text())
+          for key in ('source_original_observations','heldout_original_observations','independent_test_mix_formulation_groups','independently_physically_tested_generated_mix_proposals'):
+              assert actual[key]==saved[key],key
+          for section in ('overall','original_28day','original_low_cement_screen_28day'):
+              for metric in ('rmse_mpa','mae_mpa','bias_predicted_minus_measured_mpa'):
+                  assert math.isclose(actual[section][metric],saved[section][metric],abs_tol=1e-8),(section,metric)
+          for age in ('age_le_7','age_8_to_28','age_29_to_90','age_gt_90'):
+              a,b=actual['curing_age_error'][age],saved['curing_age_error'][age]
+              assert a['n']==b['n'] and math.isclose(a['rmse_mpa'],b['rmse_mpa'],abs_tol=1e-8)
+          for metric in ('rmse_mpa','mae_mpa','bias_mpa'):
+              for a,b in zip(actual['group_bootstrap']['percentile95_intervals'][metric],saved['group_bootstrap']['percentile95_intervals'][metric]):
+                  assert math.isclose(a,b,abs_tol=1e-8)
+          print('PASS genuine original Yeh source: 229 tests, 86 formula clusters, 3000 grouped resamples; no physical proposal tests')
+          PY
+          node "$DIR/plot_concrete_grouped_error.js"
+          git diff --exit-code -- "$DIR/grouped_holdout_science/concrete_age_group_error_468pt.svg"
       - name: Assert Chapter 6 full release remains structurally blocked without manuscript
         shell: bash
         run: |
