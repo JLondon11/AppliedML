@@ -1,0 +1,23 @@
+{
+  "train": 851,
+  "test": 179,
+  "baselineRMSE": 17.280958198616453,
+  "knnRMSE": 10.385648960025554,
+  "results": [
+    {
+      "target": 25,
+      "conditionalMAE": 6.153981250000006,
+      "unconditionalMAE": 12.914412500000001
+    },
+    {
+      "target": 40,
+      "conditionalMAE": 6.529131249999995,
+      "unconditionalMAE": 12.945749999999997
+    },
+    {
+      "target": 55,
+      "conditionalMAE": 9.482293750000004,
+      "unconditionalMAE": 23.07124375000002
+    }
+  ]
+}
