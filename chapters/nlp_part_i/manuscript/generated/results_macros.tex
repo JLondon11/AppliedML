@@ -21,6 +21,10 @@
 \expandafter\def\csname res@u01@cnn_accci\endcsname{[0.460, 0.548]}
 \expandafter\def\csname res@u01@cnn_auc\endcsname{0.477}
 \expandafter\def\csname res@u01@cnn_aucci\endcsname{[0.415, 0.539]}
+\expandafter\def\csname res@u01@roll_min\endcsname{0.40}
+\expandafter\def\csname res@u01@roll_max\endcsname{0.63}
+\expandafter\def\csname res@u01@tfidf_differ\endcsname{33}
+\expandafter\def\csname res@u01@cnn_differ\endcsname{0}
 \expandafter\def\csname res@u02@docs\endcsname{1,460}
 \expandafter\def\csname res@u02@queries\endcsname{76}
 \expandafter\def\csname res@u02@relpairs\endcsname{3,114}
@@ -194,6 +198,83 @@
 \expandafter\def\csname res@u06@seen_rec\endcsname{91.3}
 \expandafter\def\csname res@u06@dict_size\endcsname{1,577}
 \expandafter\def\csname res@u06@devel_f1\endcsname{0.793}
+\expandafter\def\csname res@u07@unique_sources_available\endcsname{166,561}
+\expandafter\def\csname res@u07@subset\endcsname{10,000}
+\expandafter\def\csname res@u07@train_fit\endcsname{7,200}
+\expandafter\def\csname res@u07@train_early_stopping\endcsname{800}
+\expandafter\def\csname res@u07@test\endcsname{2,000}
+\expandafter\def\csname res@u07@src_vocab\endcsname{4,316}
+\expandafter\def\csname res@u07@tgt_vocab\endcsname{6,018}
+\expandafter\def\csname res@u07@lookup_b1\endcsname{47.2}
+\expandafter\def\csname res@u07@lookup_b2\endcsname{27.0}
+\expandafter\def\csname res@u07@lookup_b3\endcsname{16.0}
+\expandafter\def\csname res@u07@lookup_b4\endcsname{9.7}
+\expandafter\def\csname res@u07@lookup_chrf\endcsname{39.5}
+\expandafter\def\csname res@u07@lookup_b4ci\endcsname{[9.0, 10.4]}
+\expandafter\def\csname res@u07@lstm_b1\endcsname{39.3}
+\expandafter\def\csname res@u07@lstm_b2\endcsname{20.9}
+\expandafter\def\csname res@u07@lstm_b3\endcsname{12.7}
+\expandafter\def\csname res@u07@lstm_b4\endcsname{8.1}
+\expandafter\def\csname res@u07@lstm_chrf\endcsname{24.6}
+\expandafter\def\csname res@u07@lstm_b4ci\endcsname{[7.4, 8.8]}
+\expandafter\def\csname res@u07@attn_b1\endcsname{48.9}
+\expandafter\def\csname res@u07@attn_b2\endcsname{31.7}
+\expandafter\def\csname res@u07@attn_b3\endcsname{22.1}
+\expandafter\def\csname res@u07@attn_b4\endcsname{15.7}
+\expandafter\def\csname res@u07@attn_chrf\endcsname{33.8}
+\expandafter\def\csname res@u07@attn_b4ci\endcsname{[14.7, 16.6]}
+\expandafter\def\csname res@u07@epoch_lstm\endcsname{9}
+\expandafter\def\csname res@u07@epoch_attn\endcsname{6}
+\expandafter\def\csname res@u07@lookup_len14\endcsname{8.7}
+\expandafter\def\csname res@u07@lookup_len56\endcsname{9.4}
+\expandafter\def\csname res@u07@lookup_len78\endcsname{10.3}
+\expandafter\def\csname res@u07@lookup_len9p\endcsname{9.5}
+\expandafter\def\csname res@u07@lstm_len14\endcsname{7.9}
+\expandafter\def\csname res@u07@lstm_len56\endcsname{10.4}
+\expandafter\def\csname res@u07@lstm_len78\endcsname{9.3}
+\expandafter\def\csname res@u07@lstm_len9p\endcsname{6.2}
+\expandafter\def\csname res@u07@attn_len14\endcsname{18.3}
+\expandafter\def\csname res@u07@attn_len56\endcsname{19.9}
+\expandafter\def\csname res@u07@attn_len78\endcsname{16.8}
+\expandafter\def\csname res@u07@attn_len9p\endcsname{12.6}
+\expandafter\def\csname res@u07@n_len14\endcsname{168}
+\expandafter\def\csname res@u07@n_len56\endcsname{628}
+\expandafter\def\csname res@u07@n_len78\endcsname{622}
+\expandafter\def\csname res@u07@n_len9p\endcsname{582}
+\expandafter\def\csname res@u07@ref_in_train\endcsname{0.9}
+\expandafter\def\csname res@u07@lookup_em\endcsname{0.5}
+\expandafter\def\csname res@u07@lookup_copy\endcsname{0.1}
+\expandafter\def\csname res@u07@lookup_lenratio\endcsname{0.92}
+\expandafter\def\csname res@u07@lookup_em14\endcsname{3}
+\expandafter\def\csname res@u07@lookup_em56\endcsname{0}
+\expandafter\def\csname res@u07@lookup_em78\endcsname{0}
+\expandafter\def\csname res@u07@lookup_em9p\endcsname{0}
+\expandafter\def\csname res@u07@lstm_em\endcsname{0.2}
+\expandafter\def\csname res@u07@lstm_copy\endcsname{11.8}
+\expandafter\def\csname res@u07@lstm_lenratio\endcsname{1.02}
+\expandafter\def\csname res@u07@lstm_em14\endcsname{0}
+\expandafter\def\csname res@u07@lstm_em56\endcsname{1}
+\expandafter\def\csname res@u07@lstm_em78\endcsname{0}
+\expandafter\def\csname res@u07@lstm_em9p\endcsname{0}
+\expandafter\def\csname res@u07@attn_em\endcsname{2.1}
+\expandafter\def\csname res@u07@attn_copy\endcsname{4.2}
+\expandafter\def\csname res@u07@attn_lenratio\endcsname{1.00}
+\expandafter\def\csname res@u07@attn_em14\endcsname{5}
+\expandafter\def\csname res@u07@attn_em56\endcsname{4}
+\expandafter\def\csname res@u07@attn_em78\endcsname{1}
+\expandafter\def\csname res@u07@attn_em9p\endcsname{0}
+\expandafter\def\csname res@u07@lstm_bestval\endcsname{3.46}
+\expandafter\def\csname res@u07@lstm_besttrain\endcsname{1.44}
+\expandafter\def\csname res@u07@lstm_lasttrain\endcsname{0.88}
+\expandafter\def\csname res@u07@lstm_lastepoch\endcsname{12}
+\expandafter\def\csname res@u07@attn_bestval\endcsname{3.15}
+\expandafter\def\csname res@u07@attn_besttrain\endcsname{0.98}
+\expandafter\def\csname res@u07@attn_lasttrain\endcsname{0.46}
+\expandafter\def\csname res@u07@attn_lastepoch\endcsname{9}
+\expandafter\def\csname res@u07@fig_src\endcsname{i'm going to work .}
+\expandafter\def\csname res@u07@fig_hyp\endcsname{je vais travailler .}
+\expandafter\def\csname res@u08@c1\endcsname{0.05}
+\expandafter\def\csname res@u08@c2\endcsname{0.05}
 \expandafter\def\csname res@u08@train_docs\endcsname{500}
 \expandafter\def\csname res@u08@dev_docs\endcsname{500}
 \expandafter\def\csname res@u08@train_sentences\endcsname{4,579}

@@ -2071,203 +2071,93 @@ This pipeline is intentionally general because it supports the later application
 \section{Application: Translation from English to French}
 \label{translate}
 
-\noindent\textbf{Problem.} Given a source sentence in English, generate a fluent, semantically faithful translation in French, using a sequence-to-sequence architecture trained end-to-end on parallel sentence pairs rather than a rule-based or phrase-table translation system. For example, given the English input \enquote{I am hungry}, the system should produce \enquote{J'ai faim}--a translation that a word-for-word approach would fail on directly, since \enquote{faim} (hunger, a noun) plays a structurally different grammatical role than \enquote{hungry} (an adjective), illustrating exactly why translation requires learning a mapping between sentence meanings rather than a lookup table between individual words.
+Machine translation was the problem that made the encoder--decoder architecture famous \cite{Sutskever:2014}. One recurrent network, the encoder, reads the source sentence. A second network, the decoder, writes the target sentence one word at a time. Each word the decoder writes depends on the source and on the words it has already written. This section builds that model for English-to-French translation, adds attention, and measures what each version learns from a small parallel corpus.
 
-\noindent\textbf{Objective.} Determine whether a source-conditioned LSTM encoder--decoder produces more accurate translations than a phrase-table or word-lookup baseline when tested on held-out source sentences. The analysis is intended to isolate sequence modeling from lexical substitution. \cite{Tiedemann:2012}
+\subsection{Encoder, Decoder and Attention}
 
-\noindent\textbf{Models.} An LSTM-based encoder-decoder architecture, following the general sequence-to-sequence pattern developed earlier in this chapter: an encoder LSTM compresses the source sentence into a fixed-size context vector, and a decoder LSTM generates the target sentence one token at a time, conditioned on that context and its own previous outputs. Source-side word embeddings are initialized from pretrained GloVe vectors rather than trained from scratch, following the same GloVe-loading pattern developed in this chapter's Word Embeddings section.
+Let $x_1,\dots,x_m$ be the source tokens and $y_1,\dots,y_n$ the target tokens. The encoder is an LSTM \cite{Hochreiter:1997} that produces a hidden state for every source position,
+\begin{equation}
+\boldsymbol{h}_i=\mathrm{LSTM}_{\mathrm{enc}}\bigl(\boldsymbol{E}_x x_i,\ \boldsymbol{h}_{i-1}\bigr),\qquad i=1,\dots,m,
+\end{equation}
+where $\boldsymbol{E}_x$ is the source embedding matrix. In the original sequence-to-sequence model the decoder starts from the encoder's last state, $\boldsymbol{s}_0=\boldsymbol{h}_m$, and from then on sees the source only through that one vector:
+\begin{equation}
+\boldsymbol{s}_t=\mathrm{LSTM}_{\mathrm{dec}}\bigl(\boldsymbol{E}_y y_{t-1},\ \boldsymbol{s}_{t-1}\bigr),\qquad
+p(y_t\mid y_{<t},x)=\mathrm{softmax}\bigl(\boldsymbol{W}_o\boldsymbol{s}_t\bigr).
+\end{equation}
+Everything the decoder needs to know about the source sentence has to fit into $\boldsymbol{h}_m$, whatever the sentence's length. Attention removes that constraint \cite{Bahdanau:2015}. At step $t$ the decoder scores every encoder state against its previous state, turns the scores into weights, and forms a context vector:
+\begin{equation}
+e_{t,i}=\boldsymbol{v}^{\top}\tanh\bigl(\boldsymbol{W}_a\boldsymbol{h}_i+\boldsymbol{U}_a\boldsymbol{s}_{t-1}\bigr),\qquad
+\alpha_{t,i}=\frac{\exp(e_{t,i})}{\sum_{k=1}^{m}\exp(e_{t,k})},\qquad
+\boldsymbol{c}_t=\sum_{i=1}^{m}\alpha_{t,i}\boldsymbol{h}_i .
+\end{equation}
+The context vector is fed to the decoder together with the previous target word, and again to the output layer:
+\begin{equation}
+\boldsymbol{s}_t=\mathrm{LSTM}_{\mathrm{dec}}\bigl([\boldsymbol{E}_y y_{t-1};\boldsymbol{c}_t],\ \boldsymbol{s}_{t-1}\bigr),\qquad
+p(y_t\mid y_{<t},x)=\mathrm{softmax}\bigl(\boldsymbol{W}_o[\boldsymbol{s}_t;\boldsymbol{c}_t]\bigr).
+\end{equation}
+Both models are trained to minimize $-\sum_t\log p(y_t\mid y_{<t},x)$ with teacher forcing: during training the decoder receives the reference word $y_{t-1}$, not its own previous prediction. At test time it receives its own prediction, and we decode greedily by taking the most probable word at each step until it produces the end-of-sentence token.
 
-\noindent\textbf{Dataset.} The Tatoeba Project's English-French sentence pairs \cite{Tiedemann:2012}, distributed via ManyThings.org (\url{https://www.manythings.org/anki/fra-eng.zip}), containing approximately 175,000 tab-delimited English-French sentence pairs contributed and reviewed by the Tatoeba community. Following standard practice for this dataset, a 10,000-sentence-pair subset is used for classroom-scale training and evaluation, split 80/20 into training and test sets.
+Translations are usually scored by comparing them with human references. BLEU \cite{Papineni:2002} computes, for each $n$-gram order, the modified precision $p_n$: the fraction of the system's $n$-grams that also occur in the reference, with each reference $n$-gram allowed to match only as many times as it occurs. Precision alone would reward very short outputs, so BLEU multiplies by a brevity penalty that depends on the total output length $c$ and reference length $r$:
+\begin{equation}
+\mathrm{BLEU}\text{-}N=\mathrm{BP}\cdot\exp\Bigl(\frac{1}{N}\sum_{n=1}^{N}\log p_n\Bigr),\qquad
+\mathrm{BP}=\min\bigl(1,\ e^{\,1-r/c}\bigr).
+\end{equation}
+The scores are computed over the whole test set, not averaged sentence by sentence, and are reported on a 0--100 scale. BLEU-1 measures whether the right words appear; BLEU-4 also requires them to appear in the right order. chrF \cite{Popovic:2015} is an F-score over character $n$-grams instead of words. It gives partial credit for a correct stem with the wrong ending, which matters in a language with as much inflection as French.
 
-\noindent\textbf{Benchmarks.} Evaluate a fixed Tatoeba-derived parallel sentence subset with a sentence-level held-out partition. Remove duplicate or near-duplicate sentence pairs across partitions and compare a lexical phrase baseline with the same normalized references.
+\subsection{Experiment}
 
-\noindent\textbf{Results.} A proposed 80/20 split of a 10,000-pair classroom subset yields 8,000 training and 2,000 test pairs, but those are partition sizes, not a measured BLEU result. Numerical translation accuracy requires storing reference and hypothesis sequences and executing the evaluation code in Listing~\ref{lst:nlp1_bleu_eval}.
+Three systems are compared. The first is the fixed-context encoder--decoder: the encoder's final hidden and cell states are the only thing passed to the decoder. The second adds the attention mechanism above. The third is a baseline with no notion of sequence at all. It replaces each English word with the French word it is most strongly associated with in the training pairs, measured by the Dice coefficient, and keeps the English word order. It shows how far word-for-word substitution gets on this data.
 
-\noindent\textbf{Metrics.} BLEU-1 through BLEU-4 (Bilingual Evaluation Understudy), computed by comparing generated translations against the reference French sentences using progressively longer n-gram overlap weightings, following the standard machine translation evaluation protocol.
+\paragraph{Data and protocol.} The sentence pairs come from the Tatoeba Project, a collaborative collection of example sentences and their translations \cite{Tiedemann:2012}, in the tab-separated English--French release distributed through ManyThings.org. Many English sentences in that file appear more than once with alternative French translations. We keep only the first translation of each English sentence, which leaves \Res{u07}{unique_sources_available} distinct sources, so no English sentence can appear in both training and test data. A seeded random sample of 10{,}000 pairs is split 80/20 into \Res{u07}{train_fit} pairs for fitting, \Res{u07}{train_early_stopping} for early stopping, and \Res{u07}{test} for testing. Every test sentence has a single reference translation, which is a harsh setting for overlap metrics: a correct paraphrase of the reference scores poorly. Vocabularies are built from the fitting pairs only (\Res{u07}{src_vocab} English and \Res{u07}{tgt_vocab} French types, lowercased, punctuation split off).
 
-\noindent\textbf{Conclusions.} The encoder--decoder can model context-sensitive reordering and idiomatic expression beyond a word-for-word dictionary, but performance claims must distinguish token-overlap BLEU scores from semantic adequacy and fluent output. \cite{Tiedemann:2012}
+Both networks use 256-dimensional embeddings, a single LSTM layer with 512 units, dropout of 0.3, and Adam with learning rate $10^{-3}$. Source sentences are packed so that the encoder's final state is taken at the last real token of each sentence rather than after padding. Training uses teacher forcing with gradients clipped to norm 1 and stops when validation cross-entropy has not improved for three epochs; the weights from the best epoch are kept. Decoding is greedy, up to 30 tokens. Translations are scored with corpus BLEU \cite{Papineni:2002} for $n$-gram orders one to four and with chrF, a character $n$-gram F-score that gives partial credit for inflected forms \cite{Popovic:2015}. Both are computed with sacreBLEU \cite{Post:2018} on lowercased text, so the scores can be reproduced exactly from the stored outputs. The 95\% interval for BLEU-4 comes from 500 bootstrap resamples of the test sentences.
 
-\begin{table}[tbp]\centering\small
-\caption{English--French translation evaluation controls for the Tatoeba-derived classroom split. Pair counts follow the explicitly stated 10,000-pair sampling protocol; BLEU must be measured separately. \cite{Tiedemann:2012}}
-\label{tab:translation_comparison}
-\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
-Condition & Controlled property & Required observed endpoint \\ \midrule
-Word or phrase lookup & Lexical substitution baseline & Corpus BLEU-1 through BLEU-4 \\
-LSTM encoder--decoder & Sequence-conditioned generation & Same reference set; BLEU and length sensitivity \\
-Error analysis & Idioms, reordering, OOV tokens & Annotated adequacy and fluency categories \\ \bottomrule
-\end{tabularx}\end{table}
+Listing~\ref{lst:nlp1_attention_step} shows one decoder step of the attention model as it appears in the companion code. Without attention, the same function simply runs the decoder LSTM on the embedded previous word.
 
-Table~\ref{tab:translation_comparison} separates the algorithmic comparison from observed translation quality. The baseline and neural system must share test examples and tokenization before numerical differences can be attributed to modeling rather than evaluation artifacts.
-
-
-
-
-
-We download the Natural Language Toolkit (NLTK) library and Glove embedding word files to used. We read the French file and then, using a function called \code{lineSplitting} split the file to make a list of all the lines at the new line character \enquote{\textbackslash n}.  We then obtain a sample of 10000 sentences and rename the list as \textit{sampled\_list}. This will be used to create the train and test dataset.
-
-
-	We split the dataset into train and test samples and spilt the sample text list into input text and target text.  The total data is needed to make the vocabulary which will be
-passed to the embedding layer to get the embedding of the words. These will then be used in test as well as train data to train the model and to decode the test data translation
-
-In the target sentence, we add start tokens, \enquote{$\langle S \rangle$}, to indicate the start of the sentence and end tokens \enquote{$\langle E \rangle$} to denote end of the sentence.  We split the sentence based on tab separator.
-
-
-    We perform text processing and formatting by splitting each line that ends with a tab \enquote{\textbackslash t} into input and target training text. We then convert the target text to lowercase letters and add start and end tokens to the beginning and end of the target text line, respectively.  Likewise we do the same processing for the test text data.  
-
-For each parallel sentence pair, prepend a decoder start symbol and append an end symbol to the French target sequence. Shift the target tokens by one time step when forming teacher-forced decoder inputs and outputs; this avoids exposing the current target token to the prediction head. All vocabulary maps are derived from the training partition to prevent test-set information entering tokenization.
-
-    We define source and target vocabulary sets.  Each word or punctuation mark in each input text line tokenized using \code{nltk.word\_tokenize}.  If the word is not in the source vocabulary, it is added to the set.  Likewise for the words and punctuation marks in the target texts. We compute the length of the source and target vocabulary to get the number of tokens present which will then be used in the input shapes of the encoders and decoders.
-
-
-
-
-
-    We create input and target tokens by assigning the index value and word in dictionaries from the source vocabulary and target vocabulary, respectively.   We then initialize the the encoder and decoder arrays as \code{np.zeros} that has a length equal to that of $input\_tests\_train$. 
-
-
-
-\begin{tipbox}
-In teacher-forced sequence-to-sequence training, the decoder input contains the target sequence shifted right, while its supervision is the next target token at each position. Populate the encoder and decoder arrays from the tokenized training pairs before fitting; masking or sample weights should exclude padding positions from the loss.
-\end{tipbox}
-
-
-
-
-    We read in the GloVE pre-trained word embedding file.  For each line in the embedding file, we split the line into separate words using the \code{split} method.  We use a dictionary \code{embeddings\_index} to store the embedding vector stored in \code{np.asarray} to each word that serves as the dictionary key.   
-
-
-With the help of the input token index dictionary, we extract all the embeddings of the words from the glove vector and put it into an  
-embedding matrix
-
-
-    We create the LSTM encoder using an \code{Embedding} layer
-    which turns positive integers (indexes) into dense vectors of a fixed size. It has input dimension equal to the size of the vocabulary ($num\_source\_tokens)$ and has an output size of 50, the dimension of the dense embedding. In uses a list of the $embedding\_matrix$ values as its weights and receives the encoder inputs.  The embedding output $en\_x$ from the \code{Embedding} layer is the input the encoder, an LSTM with $latent\_dim$ nodes. The output of the encoder is $encoder\_output$ and the encoder hidden and cell states, $state\_h$ and $state\_c$, respectively. 
-
-A GloVe-initialized encoder uses a matrix $\boldsymbol{E}\in\mathbb{R}^{V\times d}$ to map integer token IDs to dense representations before recurrent processing. Freezing $\boldsymbol{E}$ reduces trainable parameters for a small parallel corpus but also prevents adaptation to French--English domain differences. Evaluate frozen and trainable initialization under an otherwise identical optimization and data split.
-
-    As with the encoder, we define an \code{Embedding} layer with input size $num\_target_tokens$ and an output dimension of 50.
-	We create an LSTM decoder, $decoder\_lstm$ by instantiating an LSTM with $latent\_dim$ nodes.  The decoder receives as input the output of the \code{Embedding} layer $final\_ex$ and decodes it, generates the output $decoder\_outputs$.  A \code{Dense} layer is created of size $num\_target\_tokens$ with a softmax activation.   The $decoder\_output$ is input into this \code{Dense} layer, generating the final $decoder\_outputs$
-
-
-    We define the Model using the encoder and decoder input and outputs.  We then build and compile the model and use root mean square (RMS) backpropagation, and a categorical crossentropy loss function using an accuracy metric. We instantiate the encoder model with the encoder inputs and encoder states.
-
-
-
-
-
-    We initialize the decoder hidden and cell states which have an input size of 50.
-\FloatBarrier
-
-Listing~\ref{lst:nlp1_decoder_inference} builds the inference-time decoder that reuses trained weights while accepting the previous target token and hidden state. Inference must be consistent with the training-time tokenizer and stopping tokens.
-
-\begin{lstlisting}[caption={Building the standalone inference-time decoder model and reverse token-index lookups for converting predictions back to words.},label={lst:nlp1_decoder_inference}]
-decoder_state_input_h = Input(shape=(50,))
-decoder_state_input_c = Input(shape=(50,))
-decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]
-
-final_dex2= dex(decoder_inputs)
-
-decoder_outputs2, state_h2, state_c2 = decoder_lstm(final_dex2, initial_state=decoder_states_inputs)
-decoder_states2 = [state_h2, state_c2]
-decoder_outputs2 = decoder_dense(decoder_outputs2)
-decoder_model = Model(
-    [decoder_inputs] + decoder_states_inputs,
-    [decoder_outputs2] + decoder_states2)
-
-# Reverse-lookup token index to decode sequences back to
-# something readable.
-reverse_input_char_index = dict(
-    (i, char) for char, i in input_token_index.items())
-reverse_target_char_index = dict(
-    (i, char) for char, i in target_token_index.items())
+\begin{lstlisting}[caption={One decoder step with additive attention, from \texttt{u07\_translation\_tatoeba/run.py}. \texttt{H} holds the encoder states, \texttt{mask} marks real (non-padding) source tokens, and \texttt{state} is the decoder's previous hidden and cell state.},label={lst:nlp1_attention_step}]
+def step(self, y, state, H, mask):
+    e = self.drop(self.te(y)).unsqueeze(1)
+    if self.attention:
+        h = state[0][-1]
+        score = self.va(torch.tanh(self.Wa(H) + self.Ua(h).unsqueeze(1))).squeeze(-1)
+        score = score.masked_fill(~mask, -1e9)
+        a = torch.softmax(score, -1)
+        ctx = (a.unsqueeze(-1) * H).sum(1)
+        o, state = self.dec(torch.cat([e, ctx.unsqueeze(1)], -1), state)
+        return self.out(torch.cat([o.squeeze(1), ctx], -1)), state, a
+    o, state = self.dec(e, state)
+    return self.out(o.squeeze(1)), state, None
 \end{lstlisting}
-\FloatBarrier 
-	The decode-sequence function decodes the encoded test data one word at a time. The target sequence's first character is hardcoded with the start-of-sentence token \enquote{$\langle S \rangle$}, and generation continues until the decoder emits the end-of-sentence token \enquote{$\langle E \rangle$} or the maximum target length is reached. Each output word is predicted by the decoder model based on the \textit{argmax} of the \textit{softmax} function that generates the probability of the target words.
-\FloatBarrier
 
-Listing~\ref{lst:nlp1_decode_sequence} implements token-by-token greedy decoding and terminates at an end marker or length limit. Greedy choice is a baseline rather than a guarantee of globally optimal translation.
+\subsection{Results}
 
-\begin{lstlisting}[caption={Greedy decoding: repeatedly predicting one output token at a time until the end-of-sentence token is generated.},label={lst:nlp1_decode_sequence}]
-def decode_sequence(input_seq):
-    # Encode the input as state vectors.
-    states_value = encoder_model.predict(input_seq)
-    # Generate empty target sequence of length 1.
-    target_seq = np.zeros((1,1))
-    # Populate the first character of target sequence with the start character.
-    target_seq[0, 0] = target_token_index['<S>']
+\input{generated/tab_u07.tex}
 
-    # Sampling loop for a batch of sequences
-    # (to simplify, here we assume a batch of size 1).
-    stop_condition = False
-    decoded_sentence = ''
-    while not stop_condition:
-        output_tokens, h, c = decoder_model.predict(
-            [target_seq] + states_value)
+Table~\ref{tab:translation_comparison} gives the scores on the \Res{u07}{test} test sentences. On BLEU the attention model is best at every $n$-gram order. Its BLEU-4 of \Res{u07}{attn_b4} (interval \Res{u07}{attn_b4ci}) is well clear of the word lookup (\Res{u07}{lookup_b4}, \Res{u07}{lookup_b4ci}) and the fixed-context model (\Res{u07}{lstm_b4}, \Res{u07}{lstm_b4ci}); the intervals do not overlap. The fixed-context model is the weakest system on every BLEU order. With \Res{u07}{train_fit} training pairs, a single 512-dimensional vector does not carry enough of the source sentence for the decoder to translate it, and the model does worse than replacing words one at a time.
 
-        # Sample a token
-        sampled_token_index = np.argmax(output_tokens[0, -1, :])
-        sampled_char = reverse_target_char_index[sampled_token_index]
-        decoded_sentence += ' '+sampled_char
+chrF tells a different story. The word lookup scores \Res{u07}{lookup_chrf}, ahead of the attention model at \Res{u07}{attn_chrf} and far ahead of the fixed-context model at \Res{u07}{lstm_chrf}. The examples in Table~\ref{tab:translation_examples} show why. The lookup keeps every content word in its place, names such as \emph{Mary} and \emph{Tom} come through unchanged, and where it has no translation it copies the English word. Its French is ungrammatical, but most of the characters of the reference are there, and chrF rewards that. The networks write grammatical French, sometimes with the meaning gone. For the third example the attention model keeps the subject and the verb and then loses the rest of the sentence. The fixed-context model starts a sentence about the capital of Poland that has nothing to do with the input. BLEU-4 rewards the networks' correct word order; chrF rewards the lookup's correct content. Neither number alone describes the outputs, which is why both are reported and why the outputs themselves are worth reading.
 
-        # Exit condition: either hit max length
-        # or find stop character.
-        if (sampled_char == '<E>' or
-           len(decoded_sentence) > max_target_seq_length):
-            stop_condition = True
+\input{generated/tab_u07_examples.tex}
 
-        # Update the target sequence (of length 1).
-        target_seq = np.zeros((1,1))
-        target_seq[0, 0] = sampled_token_index
+The second example also shows the limits of scoring against a single reference. The attention model's \emph{j'ai entendu ce qu'il s'est passé à tom} says the same thing as the reference \emph{j'ai entendu ce qui est arrivé à Tom} in different words. Most of its words appear in the reference, but few of its four-word sequences do, so BLEU-4 gives it little credit. Only \Res{u07}{attn_em}\% of the attention model's translations match their reference exactly, \Res{u07}{lstm_em}\% for the fixed-context model and \Res{u07}{lookup_em}\% for the lookup. Exact match is a very strict standard on single-reference data, so these figures understate how many outputs are acceptable.
 
-        # Update states
-        states_value = [h, c]
+One behavior of the fixed-context model deserves attention. For \Res{u07}{lstm_copy}\% of the test sentences it outputs, word for word, a French sentence from its training data, although only \Res{u07}{ref_in_train}\% of the test references occur there. The attention model does this for \Res{u07}{attn_copy}\% of sentences. When the context vector carries little information about the input, the decoder behaves like a French language model and writes a sentence it has learned well. The Poland sentence in Table~\ref{tab:translation_examples} shows the same tendency without being an exact copy. The training data contain \emph{la capitale de la Pologne est Varsovie}, and the model begins that sentence and then drifts.
 
-    return decoded_sentence
-\end{lstlisting}
-\FloatBarrier 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/u07_tatoeba_loss_attention_bleu_length.pdf}
+\caption{English$\rightarrow$French translation on the Tatoeba test set. (a)~Training (dashed) and validation (solid) cross-entropy per epoch; training stops three epochs after the best validation loss. (b)~Attention weights $\alpha_{t,i}$ of the attention model for the first stored test sentence of five to seven tokens that it translates exactly; rows are output tokens, columns are source tokens, darker is larger. (c)~Corpus BLEU-4 by source length; $n$ is the number of test sentences in each group. New experimental results.}
+\label{fig:nlp1_translation_results}
+\end{figure}
 
-\begin{tipbox}
-Autoregressive decoding starts with a designated beginning-of-sequence token and stops at the corresponding end-of-sequence token or a defined length limit. Use the tokenizer and token-index mapping learned during training consistently throughout inference.
-\end{tipbox}
-    For each index between 0 and 9, we generate the list of words in decoded sequences using the \code{decode\_sequence} method.  This method receives as input $input\_seq$ which  
+Figure~\ref{fig:nlp1_translation_results}(a) shows that both networks overfit quickly. Training loss keeps falling while validation loss levels off after a few epochs. At its best epoch (\Res{u07}{epoch_attn}) the attention model has a training cross-entropy of \Res{u07}{attn_besttrain} nats per token and a validation cross-entropy of \Res{u07}{attn_bestval}; the fixed-context model reaches its best validation loss of \Res{u07}{lstm_bestval} at epoch \Res{u07}{epoch_lstm}. A gap this large means the models have memorized much of the training set, and dropout of 0.3 does not prevent it. More parallel data would help more than any change to the architecture.
 
+Panel~(c) breaks BLEU-4 down by source length. The lookup handles each word independently, so its score hardly changes with length (\Res{u07}{lookup_len14} for sentences of one to four tokens, \Res{u07}{lookup_len9p} for nine or more). Both networks lose ground on the longest sentences. The attention model falls from \Res{u07}{attn_len56} on five- and six-token sentences to \Res{u07}{attn_len9p} on sentences of nine or more tokens, and the fixed-context model from \Res{u07}{lstm_len56} to \Res{u07}{lstm_len9p}, below the lookup. The attention model is still ahead of both baselines in every length group.
 
-    We initialize the encoder test input data to a zero array matrix with a size equal to the length on the $\textit{input\_texts\_test} \times 6$.   We iterate over the input and target test text tuples ($input\_texts\_test$ and $target\_texts\_test$, respectively) using the \code{zip} function. For each tokenized word in the $input\_text$, we then assign the dictionary value of the $input\_token\_index$, indexed by the tokenized word, to the $encoder\_input\_data\_test$ matrix.  This matrix is indexed by the $i$th index of the tuple and the index of the $t$th $input\_text$.
+Panel~(b) is a reminder not to over-interpret attention weights. The sentence is \emph{\Res{u07}{fig_src}}, translated exactly as \emph{\Res{u07}{fig_hyp}}. One might expect a diagonal pattern, with \emph{je} attending to \emph{i'm} and \emph{travailler} to \emph{work}. Instead, almost all the weight for the three words falls on the encoder state at \emph{work}. The encoder reads left to right, so its state at \emph{work} has already seen \emph{i'm going to work}, and the decoder uses it as a summary of the sentence. Attention maps that look like word alignments usually come from bidirectional encoders trained on far more data. A heatmap like this one shows where the model looked, not which source word it translated.
 
+These results set the scale for what a small recurrent model can do. Attention is what lets a network beat word-for-word substitution with only \Res{u07}{train_fit} training pairs, but the output is still far from usable. Production systems are trained on millions of sentence pairs, split rare words into subword units, and replace recurrence with the transformer architecture behind the models in Section~\ref{chatgpt}. The translations, training histories, attention weights and scoring signature are all in \path{case_studies/u07_translation_tatoeba/results/}, so any of the numbers above can be recomputed from the stored outputs.
 
-We create a list containing the actual tokenized words in the test data.   Each word is passed into the $decode\_sequence$ function.  We then calculate the BLEU performance. 
-\FloatBarrier
-
-Listing~\ref{lst:nlp1_bleu_eval} compares predicted translations with reference translations using BLEU. Tokenization, smoothing, reference count, and corpus-level versus sentence-level aggregation alter reported scores.
-
-\begin{lstlisting}[caption={Decoding every test example and computing BLEU-1 through BLEU-4 scores against the reference translations.},label={lst:nlp1_bleu_eval}]
-from nltk.translate.bleu_score import corpus_bleu
-from nltk.translate.bleu_score import sentence_bleu
-actual, predicted, ss = list(), list(),list()
-for seq_index in range(len(encoder_input_data_test)):
-    input_seq = encoder_input_data_test[seq_index: seq_index + 1]
-    decoded_sentence = decode_sequence(input_seq)
-    print('-')
-    print('Input sentence:', input_texts_test[seq_index: seq_index + 1])
-    print('Decoded sentence:', decoded_sentence)
-    decoded_sentence = '<S> '+decoded_sentence+' <E>'
-    print('Original Sentence',target_texts_test[seq_index: seq_index + 1])
-    #str(l)[1:-1]
-    actual.append([nltk.word_tokenize(str(target_texts_test[seq_index: seq_index + 1])[1:-1])])
-    predicted.append(nltk.word_tokenize(str(decoded_sentence)))
-    # calculate BLEU score
-print('BLEU-1: %f' % corpus_bleu(actual, predicted, weights=(1.0, 0, 0, 0)))
-print('BLEU-2: %f' % corpus_bleu(actual, predicted, weights=(0.5, 0.5, 0, 0)))
-print('BLEU-3: %f' % corpus_bleu(actual, predicted, weights=(0.3, 0.3, 0.3, 0)))
-print('BLEU-4: %f' % corpus_bleu(actual, predicted, weights=(0.25, 0.25, 0.25, 0.25)))
-\end{lstlisting}
-\FloatBarrier 
-
-\begin{tipbox}
-Corpus-level BLEU depends on the reference tokenization and the chosen $n$-gram orders. Report tokenization, smoothing where applied, and whether the score is corpus-level or sentence-level; inspect sample translations because overlap-based metrics cannot by themselves establish semantic adequacy.
-\end{tipbox}
-
-\noindent\textbf{Benchmark interpretation.} On this small, LSTM-based encoder-decoder architecture, BLEU-1 (unigram overlap) is expected to score substantially higher than BLEU-4 (four-gram overlap), since a model with limited capacity and a modest 10,000-sentence-pair training subset can plausibly reproduce individual translated words while still struggling to match longer, exact phrase sequences with the reference translation. This gap between low-order and high-order BLEU scores is itself diagnostic: a small gap suggests the model is generating fluent, well-ordered translations even when individual word choices differ from the reference, while a large gap suggests the model is producing locally plausible words without coherent phrase-level structure. Students should report all four BLEU orders rather than a single aggregate score, since a single BLEU-4 number alone cannot distinguish between these two qualitatively different failure modes.
 
 \section{Speech Recognition} 
 \label{speechrecognition}
@@ -2353,7 +2243,7 @@ ChatGPT, developed by OpenAI, is a conversational assistant built on OpenAI's GP
 \caption{Response uncertainty as a function of softmax temperature. Left: predictive entropy computed directly from four fixed logits. Right: the top two candidate probabilities; greater temperature flattens the distribution and increases entropy.}
 \label{fig:chatgpt}
 \end{figure}
-    While the media and social media has been abuzz with how ChatGPT poses dangers to society and even humanity, such claims are greatly exaggerated.   In fact, chatbots have the power to greatly improve productivity and benefit users by providing on demand information and performing needed tasks. While chatbots are becoming advanced enough that they can automate Q\&A sessions with customers and thus replace the need for customer support representatives, they are a long way from being able to replace thought, creation, and artistic expression from the human mind.  Moreover, they cannot replace human interaction that most users prefer when they need help.  
+Public discussion of ChatGPT has swung between warnings that such systems endanger society and predictions that they will transform how people work. Both are claims about behavior that has to be measured rather than assumed. Chatbots can answer routine questions on demand and handle a share of customer-support conversations. They also produce fluent answers that are wrong, and they do so with the same confidence as when they are right. How far they can take over work that depends on judgment, original creative work or human contact is an empirical question, and the evaluation methods in this chapter (held-out data, explicit baselines and reported uncertainty) apply to it as much as to any classifier.
 
 \section{Scientific, Biomedical, UAV, and AUV Language Systems}
 

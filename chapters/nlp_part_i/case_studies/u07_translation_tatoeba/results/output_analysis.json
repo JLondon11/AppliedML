@@ -1,0 +1,177 @@
+{
+  "n_test": 2000,
+  "reference_in_training_targets": 0.0085,
+  "systems": {
+    "Word lookup": {
+      "exact_match": 0.005,
+      "output_in_training_targets": 0.0005,
+      "length_ratio": 0.920455938227724,
+      "exact_match_by_length": {
+        "1-4": 0.02976190476190476,
+        "5-6": 0.004777070063694267,
+        "7-8": 0.001607717041800643,
+        "9+": 0.001718213058419244
+      }
+    },
+    "LSTM seq2seq": {
+      "exact_match": 0.0025,
+      "output_in_training_targets": 0.118,
+      "length_ratio": 1.0226743473464885,
+      "exact_match_by_length": {
+        "1-4": 0.0,
+        "5-6": 0.006369426751592357,
+        "7-8": 0.001607717041800643,
+        "9+": 0.0
+      }
+    },
+    "LSTM + attention": {
+      "exact_match": 0.021,
+      "output_in_training_targets": 0.0415,
+      "length_ratio": 0.9987130775830372,
+      "exact_match_by_length": {
+        "1-4": 0.047619047619047616,
+        "5-6": 0.044585987261146494,
+        "7-8": 0.008038585209003215,
+        "9+": 0.001718213058419244
+      }
+    }
+  },
+  "examples": {
+    "1-4": [
+      {
+        "i": 89,
+        "source": "You've got cancer.",
+        "reference": "Tu as le cancer.",
+        "Word lookup": "commis obtenu cancer.",
+        "LSTM seq2seq": "vous êtes inutiles.",
+        "LSTM + attention": "tu as eu."
+      },
+      {
+        "i": 254,
+        "source": "He's a nonsmoker.",
+        "reference": "Il est non-fumeur.",
+        "Word lookup": "parle un nonsmoker.",
+        "LSTM seq2seq": "il est un peu.",
+        "LSTM + attention": "il est comédien."
+      },
+      {
+        "i": 1433,
+        "source": "Everyone agreed.",
+        "reference": "Tout le monde fut d'accord.",
+        "Word lookup": "monde accepté.",
+        "LSTM seq2seq": "tout le monde a l'air.",
+        "LSTM + attention": "tout le monde a souri."
+      },
+      {
+        "i": 636,
+        "source": "Are you winning?",
+        "reference": "Tu gagnes ?",
+        "Word lookup": "sont tu gagne?",
+        "LSTM seq2seq": "êtes-vous nerveux?",
+        "LSTM + attention": "es-tu?"
+      }
+    ],
+    "5-6": [
+      {
+        "i": 1096,
+        "source": "Their car overtook ours.",
+        "reference": "Leur voiture a doublé la nôtre.",
+        "Word lookup": "leur voiture overtook nôtre.",
+        "LSTM seq2seq": "elle a fait de longues cheveux.",
+        "LSTM + attention": "les chiens ont besoin de la tête."
+      },
+      {
+        "i": 1611,
+        "source": "He asked after you.",
+        "reference": "Il vous a demandé.",
+        "Word lookup": "il demandé après tu.",
+        "LSTM seq2seq": "il a l'air paumé.",
+        "LSTM + attention": "il ne te pas demandé."
+      },
+      {
+        "i": 1190,
+        "source": "I really miss my husband.",
+        "reference": "Mon mari me manque vraiment.",
+        "Word lookup": "je vraiment manquer mon mari.",
+        "LSTM seq2seq": "j'ai vraiment mon ami.",
+        "LSTM + attention": "j'ai vraiment vraiment mon mari."
+      },
+      {
+        "i": 998,
+        "source": "Lightning hit that tower.",
+        "reference": "La foudre frappa cette tour.",
+        "Word lookup": "foudre heurté que tower.",
+        "LSTM seq2seq": "ce n'est pas aussi amusant.",
+        "LSTM + attention": "les choses ont fait ça."
+      }
+    ],
+    "7-8": [
+      {
+        "i": 303,
+        "source": "I heard what happened to Tom.",
+        "reference": "J'ai entendu ce qui est arrivé à Tom.",
+        "Word lookup": "je entendu ce arrivé. tom.",
+        "LSTM seq2seq": "j'ai entendu dire ce que tom était arrivé.",
+        "LSTM + attention": "j'ai entendu ce qu'il s'est passé à tom."
+      },
+      {
+        "i": 1147,
+        "source": "May I turn on the radio?",
+        "reference": "Puis-je allumer la radio ?",
+        "Word lookup": "puis je lumière sur la radio?",
+        "LSTM seq2seq": "puis-je aller la lumière?",
+        "LSTM + attention": "puis-je sur la radio?"
+      },
+      {
+        "i": 1846,
+        "source": "I want something hot to drink.",
+        "reference": "Je veux boire quelque chose de chaud.",
+        "Word lookup": "je veux quelque chaud. boire.",
+        "LSTM seq2seq": "je veux que je ne faisais plus.",
+        "LSTM + attention": "je veux que quelque chose de quelque chose."
+      },
+      {
+        "i": 283,
+        "source": "Personally, I think you're right.",
+        "reference": "Personnellement, je pense que vous avez raison.",
+        "Word lookup": "personnellement, je pense es raison.",
+        "LSTM seq2seq": "je pense que vous êtes allés.",
+        "LSTM + attention": "je ne pense pas que tu es raison."
+      }
+    ],
+    "9+": [
+      {
+        "i": 334,
+        "source": "Mary is the youngest of the three sisters.",
+        "reference": "Mary est la plus jeune des trois sœurs.",
+        "Word lookup": "mary est la attirant de la trois sœurs.",
+        "LSTM seq2seq": "la capitale de la pologne est située de la colline.",
+        "LSTM + attention": "mary est la partie de la partie."
+      },
+      {
+        "i": 747,
+        "source": "You will soon come to like this town.",
+        "reference": "Vous viendrez bientôt à aimer cette ville.",
+        "Word lookup": "tu sera bientôt venir. j'aimerais cette ville.",
+        "LSTM seq2seq": "tu dois être amical avec toi.",
+        "LSTM + attention": "tu bientôt bientôt à ce que ça."
+      },
+      {
+        "i": 100,
+        "source": "Sorry, I didn't mean to cut you off.",
+        "reference": "Désolé, je n'avais pas l'intention de t'interrompre.",
+        "Word lookup": "désolé, je savais signifie. couper tu lumière.",
+        "LSTM seq2seq": "désolé, je ne peux pas te dire pourquoi tu es.",
+        "LSTM + attention": "désolé, je ne voulais pas te joindre pas vous joindre."
+      },
+      {
+        "i": 1141,
+        "source": "I didn't think you were going to make it.",
+        "reference": "Je ne pensais pas que tu y arriverais.",
+        "Word lookup": "je savais pense tu étaient vais. m'assurer ça.",
+        "LSTM seq2seq": "je ne savais pas que tu étais fatigué.",
+        "LSTM + attention": "je ne savais pas que tu étais pas essayé."
+      }
+    ]
+  }
+}

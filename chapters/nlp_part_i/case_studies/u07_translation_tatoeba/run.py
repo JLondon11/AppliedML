@@ -9,8 +9,9 @@ Systems:
                  (Dice coefficient over training pairs), source order kept (lexical baseline)
   LSTM seq2seq - encoder LSTM -> fixed context (final states) -> decoder LSTM (chapter model)
   LSTM + attention - same, decoder attends over encoder states (Bahdanau-style additive)
-Metrics: corpus BLEU-1..4 and chrF (sacreBLEU, 13a tokenization, lowercase), 95% bootstrap
+Metrics: corpus BLEU-1..4 and chrF (sacreBLEU, 13a tokenization, both lowercased), 95% bootstrap
 CIs over test sentences, BLEU by source length, attention weights for test sentences.
+Usage: python run.py [--from-checkpoints]   (the flag re-decodes and re-scores from saved weights)
 """
 from __future__ import annotations
 
@@ -61,14 +62,19 @@ class Seq2Seq(nn.Module):
         self.drop = nn.Dropout(0.3)
 
     def encode(self, src):
-        H, (h, c) = self.enc(self.drop(self.se(src)))
-        return H, (h, c), (src != PAD)
+        # Pack so the final encoder state is taken at each sentence's last real token, not after padding.
+        mask = src != PAD
+        packed = nn.utils.rnn.pack_padded_sequence(self.drop(self.se(src)), mask.sum(1).cpu(), batch_first=True, enforce_sorted=False)
+        H, (h, c) = self.enc(packed)
+        H, _ = nn.utils.rnn.pad_packed_sequence(H, batch_first=True, total_length=src.size(1))
+        return H, (h, c), mask
 
     def step(self, y, state, H, mask):
         e = self.drop(self.te(y)).unsqueeze(1)
         if self.attention:
             h = state[0][-1]
-            score = self.va(torch.tanh(self.Wa(H) + self.Ua(h).unsqueeze(1))).squeeze(-1).masked_fill(~mask, -1e9)
+            score = self.va(torch.tanh(self.Wa(H) + self.Ua(h).unsqueeze(1))).squeeze(-1)
+            score = score.masked_fill(~mask, -1e9)
             a = torch.softmax(score, -1)
             ctx = (a.unsqueeze(-1) * H).sum(1)
             o, state = self.dec(torch.cat([e, ctx.unsqueeze(1)], -1), state)
@@ -110,6 +116,7 @@ def detok(ids, vocab):
             break
         out.append(vocab.itos[i])
     s = " ".join(out)
+    s = re.sub(r"(\w) - (\w)", r"\1-\2", s)  # rejoin hyphenated words (est-ce, peut-être)
     return re.sub(r" ([.,!?;:])", r"\1", s).replace(" ' ", "'")
 
 
@@ -171,7 +178,7 @@ def main():
         se, sf = set(e), set(f)
         cs.update(se); ct.update(sf); cst.update((a, b) for a in se for b in sf)
     best_tr = defaultdict(lambda: ("", 0.0))
-    for (a, b), n in cst.items():
+    for (a, b), n in sorted(cst.items()):  # sorted: ties go to the alphabetically first French word, independent of hash seed
         d = 2 * n / (cs[a] + ct[b])
         if d > best_tr[a][1]:
             best_tr[a] = (b, d)
@@ -182,7 +189,12 @@ def main():
     for name, att in (("LSTM seq2seq", False), ("LSTM + attention", True)):
         seed_everything()
         model = Seq2Seq(len(sv.itos), len(tv.itos), attention=att)
-        hist, best_ep = train_model(model, enc(sv, S(fit)), enc(tv, T(fit)), enc(sv, S(val)), enc(tv, T(val)))
+        ckpt = HERE / f"results/checkpoint_{'attention' if att else 'fixed_context'}.pt"
+        if "--from-checkpoints" in sys.argv and ckpt.exists():
+            saved = torch.load(ckpt)  # weights written by an earlier full run of this script
+            model.load_state_dict(saved["state_dict"]); hist, best_ep = saved["history"], saved["best_epoch"]
+        else:
+            hist, best_ep = train_model(model, enc(sv, S(fit)), enc(tv, T(fit)), enc(sv, S(val)), enc(tv, T(val)))
         histories[name] = {"history": hist, "best_epoch": best_ep}
         model.eval()
         out, src_test = [], enc(sv, S(test))
@@ -195,14 +207,23 @@ def main():
         hyps[name] = out
         if att:
             attn_dump = atts
+        # Persist outputs before scoring so a scoring error never discards a training run.
+        (HERE / "results").mkdir(exist_ok=True)
+        torch.save({"state_dict": model.state_dict(), "history": hist, "best_epoch": best_ep},
+                   HERE / f"results/checkpoint_{'attention' if att else 'fixed_context'}.pt")
+        pd.DataFrame({"source": [e for e, _ in test], "reference": refs, name: out}).to_csv(
+            HERE / f"results/hypotheses_{'attention' if att else 'fixed_context'}.csv", index=False)
 
     def corpus_scores(h):
         res = {}
         for n in (1, 2, 3, 4):
-            res[f"BLEU-{n}"] = sacrebleu.corpus_bleu(h, [refs], lowercase=True, max_ngram_order=n).score
-        res["chrF"] = sacrebleu.corpus_chrf(h, [refs]).score
+            res[f"BLEU-{n}"] = sacrebleu.BLEU(lowercase=True, max_ngram_order=n).corpus_score(h, [refs]).score
+        res["chrF"] = sacrebleu.CHRF(lowercase=True).corpus_score(h, [refs]).score
         return res
 
+    _b = sacrebleu.BLEU(lowercase=True)
+    _b.corpus_score(hyps["Word lookup"], [refs])
+    bleu_signature = str(_b.get_signature())
     rng = np.random.default_rng(SEED)
     boots = [rng.integers(0, len(refs), len(refs)) for _ in range(500)]
     metrics = {}
@@ -236,7 +257,7 @@ def main():
                   "src_vocab": len(sv.itos), "tgt_vocab": len(tv.itos)},
         "model": {"emb": 256, "hidden": 512, "dropout": 0.3, "optimizer": "Adam 1e-3", "batch": 64, "max_epochs": 15, "patience": 3, "decoding": "greedy, max 30"},
         "training": {k: v["best_epoch"] for k, v in histories.items()},
-        "metrics": metrics, "sacrebleu_signature": str(sacrebleu.BLEU(lowercase=True).get_signature()), "environment": environment(),
+        "metrics": metrics, "sacrebleu_signature": bleu_signature, "environment": environment(),
     })
 
 

@@ -10,6 +10,7 @@ Run from this directory after the experiments:  python generate_results_tex.py
 from __future__ import annotations
 
 import json
+import pandas as pd
 import shutil
 from pathlib import Path
 
@@ -69,7 +70,7 @@ def u01():
     rows = [[n, f(M[n]["accuracy"]), ci(M[n]["accuracy_ci95"]), f(M[n]["auc"]) if "auc" in M[n] else "--", ci(M[n]["auc_ci95"]) if "auc" in M[n] else "--"]
             for n in ("Majority class", "Label persistence", "TF-IDF + LR", "CNN-LSTM")]
     rows = [[r[0].replace("TF-IDF", "TF--IDF").replace("CNN-LSTM", "CNN--LSTM")] + r[1:] for r in rows]
-    table("u01", f"Next-day DJIA direction on the official test period (2015-01-02 to 2016-07-01, $n={s['test']}$ trading days) for the Kaggle Daily News for Stock Market Prediction dataset \\cite{{Sun:2016DJIA}}. New experimental results produced by the companion code; 95\\% moving-block bootstrap intervals (block = 10 trading days).",
+    table("u01", f"Daily DJIA direction (same-day label) on the official test period (2015-01-02 to 2016-07-01, $n={s['test']}$ trading days) for the Kaggle Daily News for Stock Market Prediction dataset \\cite{{Sun:2016DJIA}}. New experimental results produced by the companion code; 95\\% moving-block bootstrap intervals (block = 10 trading days).",
           "tab:dowjones_compare", "@{}lcccc@{}", "System & Accuracy & 95\\% CI & ROC AUC & 95\\% CI", rows)
 
 
@@ -208,6 +209,39 @@ def u07():
         put("u07", f"{k}_chrf", f(M[n]["chrF"], 1)); put("u07", f"{k}_b4ci", ci(M[n]["BLEU-4_ci95"], 1))
         rows.append([n.replace("LSTM seq2seq", "LSTM encoder--decoder"), *[f(M[n][f"BLEU-{b}"], 1) for b in (1, 2, 3, 4)], ci(M[n]["BLEU-4_ci95"], 1), f(M[n]["chrF"], 1)])
     put("u07", "epoch_lstm", m["training"]["LSTM seq2seq"]); put("u07", "epoch_attn", m["training"]["LSTM + attention"])
+    for n, k in (("Word lookup", "lookup"), ("LSTM seq2seq", "lstm"), ("LSTM + attention", "attn")):
+        for b, v in M[n]["BLEU-4_by_source_length"].items():
+            put("u07", f"{k}_len{b.replace('-', '').replace('+', 'p')}", f(v["bleu"], 1))
+    for b, v in M["Word lookup"]["BLEU-4_by_source_length"].items():
+        put("u07", f"n_len{b.replace('-', '').replace('+', 'p')}", v["n"])
+    oa = json.loads((CS / "u07_translation_tatoeba/results/output_analysis.json").read_text())
+    put("u07", "ref_in_train", pct(oa["reference_in_training_targets"], 1))
+    for n, k in (("Word lookup", "lookup"), ("LSTM seq2seq", "lstm"), ("LSTM + attention", "attn")):
+        o = oa["systems"][n]
+        put("u07", f"{k}_em", pct(o["exact_match"], 1)); put("u07", f"{k}_copy", pct(o["output_in_training_targets"], 1))
+        put("u07", f"{k}_lenratio", f(o["length_ratio"], 2))
+        for b, v in o["exact_match_by_length"].items():
+            put("u07", f"{k}_em{b.replace('-', '').replace('+', 'p')}", pct(v, 0))
+    H = pd.read_csv(CS / "u07_translation_tatoeba/results/training_history.csv")
+    for n, k in (("LSTM seq2seq", "lstm"), ("LSTM + attention", "attn")):
+        g = H[H.model == n]; b = g.loc[g.valid_loss.idxmin()]
+        put("u07", f"{k}_bestval", f(b.valid_loss, 2)); put("u07", f"{k}_besttrain", f(b.train_loss, 2))
+        put("u07", f"{k}_lasttrain", f(g.train_loss.iloc[-1], 2)); put("u07", f"{k}_lastepoch", int(g.epoch.iloc[-1]))
+    fa = json.loads((CS / "u07_translation_tatoeba/results/figure_attention_example.json").read_text())
+    put("u07", "fig_src", " ".join(fa["src"])); put("u07", "fig_hyp", " ".join(fa["hyp"]))
+    esc = lambda t: str(t).replace("&", "\\&").replace("%", "\\%").replace("$", "\\$").replace("#", "\\#").replace("_", "\\_")
+    lines = ["\\begin{table}[tbp]", "\\centering\\small",
+             "\\caption{Three held-out Tatoeba test sentences and the output of each system, one from each of three source-length groups. The sentences are the first of four drawn per group with a fixed seed in \\texttt{output\\_analysis.py}; they were not chosen by hand. New experimental results.}",
+             "\\label{tab:translation_examples}", "\\begin{tabularx}{\\linewidth}{@{}lX@{}}", "\\toprule"]
+    for j, b in enumerate(("1-4", "7-8", "9+")):
+        e = oa["examples"][b][0]
+        if j:
+            lines.append("\\midrule")
+        for lab, key in (("Source", "source"), ("Reference", "reference"), ("Word lookup", "Word lookup"),
+                         ("LSTM (fixed context)", "LSTM seq2seq"), ("LSTM + attention", "LSTM + attention")):
+            lines.append(f"{'\\textit{' + lab + '}' if key in ('source', 'reference') else lab} & {esc(e[key])} \\\\")
+    lines += ["\\bottomrule", "\\end{tabularx}", "\\end{table}"]
+    (GEN / "tab_u07_examples.tex").write_text("\n".join(lines) + "\n")
     table("u07", f"English$\\rightarrow$French translation on {S['test']:,} held-out Tatoeba sentence pairs \\cite{{Tiedemann:2012}} (one reference each). Corpus BLEU-$n$ \\cite{{Papineni:2002}} and chrF \\cite{{Popovic:2015}} computed with sacreBLEU \\cite{{Post:2018}}, lowercased; 95\\% bootstrap interval for BLEU-4. New experimental results.",
           "tab:translation_comparison", "@{}lcccccc@{}", "System & BLEU-1 & BLEU-2 & BLEU-3 & BLEU-4 & BLEU-4 95\\% CI & chrF", rows)
 

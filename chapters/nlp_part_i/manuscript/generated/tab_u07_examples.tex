@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Three held-out Tatoeba test sentences and the output of each system, one from each of three source-length groups. The sentences are the first of four drawn per group with a fixed seed in \texttt{output\_analysis.py}; they were not chosen by hand. New experimental results.}
+\label{tab:translation_examples}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textit{Source} & You've got cancer. \\
+\textit{Reference} & Tu as le cancer. \\
+Word lookup & commis obtenu cancer. \\
+LSTM (fixed context) & vous êtes inutiles. \\
+LSTM + attention & tu as eu. \\
+\midrule
+\textit{Source} & I heard what happened to Tom. \\
+\textit{Reference} & J'ai entendu ce qui est arrivé à Tom. \\
+Word lookup & je entendu ce arrivé. tom. \\
+LSTM (fixed context) & j'ai entendu dire ce que tom était arrivé. \\
+LSTM + attention & j'ai entendu ce qu'il s'est passé à tom. \\
+\midrule
+\textit{Source} & Mary is the youngest of the three sisters. \\
+\textit{Reference} & Mary est la plus jeune des trois sœurs. \\
+Word lookup & mary est la attirant de la trois sœurs. \\
+LSTM (fixed context) & la capitale de la pologne est située de la colline. \\
+LSTM + attention & mary est la partie de la partie. \\
+\bottomrule
+\end{tabularx}
+\end{table}

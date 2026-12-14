@@ -1,0 +1,14 @@
+\begin{table}[tbp]
+\centering\small
+\caption{English$\rightarrow$French translation on 2,000 held-out Tatoeba sentence pairs \cite{Tiedemann:2012} (one reference each). Corpus BLEU-$n$ \cite{Papineni:2002} and chrF \cite{Popovic:2015} computed with sacreBLEU \cite{Post:2018}, lowercased; 95\% bootstrap interval for BLEU-4. New experimental results.}
+\label{tab:translation_comparison}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System & BLEU-1 & BLEU-2 & BLEU-3 & BLEU-4 & BLEU-4 95\% CI & chrF \\
+\midrule
+Word lookup & 47.2 & 27.0 & 16.0 & 9.7 & [9.0, 10.4] & 39.5 \\
+LSTM encoder--decoder & 39.3 & 20.9 & 12.7 & 8.1 & [7.4, 8.8] & 24.6 \\
+LSTM + attention & 48.9 & 31.7 & 22.1 & 15.7 & [14.7, 16.6] & 33.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
