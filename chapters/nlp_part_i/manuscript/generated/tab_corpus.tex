@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Biomedical corpora used in this chapter's experiments, counted from the pinned releases by \texttt{data\_acquisition/corpus\_statistics.py}. Counts agree with the statistics published with each corpus. CID: chemical-induced-disease relations, annotated at the document level.}
+\label{tab:nlp1_biomedical_eval_framework}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Corpus & Split & Units & Entity mentions & CID relations \\
+\midrule
+NCBI Disease \cite{Dogan:2014} & Training & 5,432 sent. & 5,145 disease & -- \\
+ & Development & 923 sent. & 787 disease & -- \\
+ & Test & 940 sent. & 960 disease & -- \\
+BC5CDR \cite{Li:2016} & Training & 500 abstr. & 5,203 chem.\ / 4,182 dis. & 1,038 \\
+ & Development & 500 abstr. & 5,347 chem.\ / 4,244 dis. & 1,012 \\
+\bottomrule
+\end{tabular}
+\end{table}

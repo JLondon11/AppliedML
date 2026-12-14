@@ -1,0 +1,10 @@
+{
+  "rolling60_majority_min": 0.4,
+  "rolling60_majority_min_end": "2015-08-25",
+  "rolling60_majority_max": 0.6333333333333333,
+  "rolling60_majority_max_end": "2016-05-06",
+  "share_days_differing_from_majority": {
+    "TF-IDF + LR": 0.328042328042328,
+    "CNN-LSTM": 0.0
+  }
+}

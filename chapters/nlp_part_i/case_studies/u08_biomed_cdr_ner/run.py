@@ -1,6 +1,6 @@
 """Case Study: Biomedical Literature Mining - chemical and disease mention recognition (BC5CDR).
 
-Data: BioCreative V CDR corpus. 500 training abstracts (4,182 chemical + 5,203 disease
+Data: BioCreative V CDR corpus. 500 training abstracts (5,203 chemical + 4,182 disease
 mentions); the 500-abstract development set is held out as the untouched evaluation set
 (the official test set is not part of the pinned mirror). CRF L1/L2 coefficients are
 selected on the last 100 training abstracts; the selected configuration is refit on all

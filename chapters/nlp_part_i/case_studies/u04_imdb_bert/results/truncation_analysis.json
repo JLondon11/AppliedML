@@ -1,0 +1,36 @@
+{
+  "median_words_per_subword_token": 0.7826545587965511,
+  "approx_words_kept_at_256": 200.35956705191708,
+  "share_truncated_all": 0.3855,
+  "share_truncated_by_tertile": {
+    "short": 0.0,
+    "medium": 0.16216216216216217,
+    "long": 0.9984939759036144
+  },
+  "mean_words_negation": 247.87842351369406,
+  "mean_words_no_negation": 138.13916500994037,
+  "share_with_negation": 0.7485,
+  "confidence_bin_counts": {
+    "TF-IDF + LR": [
+      346,
+      422,
+      476,
+      472,
+      284
+    ],
+    "Word2Vec mean + LR": [
+      552,
+      513,
+      500,
+      337,
+      98
+    ],
+    "BERT-mini fine-tuned": [
+      88,
+      94,
+      120,
+      231,
+      1467
+    ]
+  }
+}

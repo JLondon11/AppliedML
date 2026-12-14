@@ -1,0 +1,7 @@
+{
+  "median_len_glove_wins": 28.5,
+  "median_len_word2vec_wins": 17.0,
+  "mannwhitney_u": 742.0,
+  "p_value": 0.18879946693963867,
+  "median_len_all": 24.0
+}

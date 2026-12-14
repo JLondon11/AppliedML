@@ -1,0 +1,31 @@
+{
+  "false_positives": 166,
+  "false_negatives": 234,
+  "fp_overlapping_gold": 99,
+  "top_fp": {
+    "APC": 13,
+    "DM": 6,
+    "atrophic benign epidermolysis": 6,
+    "GS": 5,
+    "DMD": 4,
+    "isolated unilateral retinoblastoma": 3,
+    "colorectal adenomas": 3,
+    "carcinoma": 3
+  },
+  "top_fn": {
+    "CD": 7,
+    "atrophic benign epidermolysis bullosa": 6,
+    "congenital DM": 5,
+    "CT": 5,
+    "T - PLL": 4,
+    "SCA1": 4,
+    "SCA2": 4,
+    "SCA3": 4
+  },
+  "fn_all_caps_abbrev_share": 0.25213675213675213,
+  "train_autosomal_inside_mention": 58,
+  "train_autosomal_before_mention_outside": 10,
+  "crf_recall_unseen_strings": 0.4972375690607735,
+  "n_unseen_strings": 362,
+  "crf_recall_seen_strings": 0.9130434782608695
+}

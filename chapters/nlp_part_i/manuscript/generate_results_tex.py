@@ -63,6 +63,9 @@ def u01():
         put("u01", f"{key}_acc", f(M[name]["accuracy"])); put("u01", f"{key}_accci", ci(M[name]["accuracy_ci95"]))
         if "auc" in M[name]:
             put("u01", f"{key}_auc", f(M[name]["auc"])); put("u01", f"{key}_aucci", ci(M[name]["auc_ci95"]))
+    ra = json.loads((CS / "u01_djia_news/results/rolling_analysis.json").read_text())
+    put("u01", "roll_min", f(ra["rolling60_majority_min"], 2)); put("u01", "roll_max", f(ra["rolling60_majority_max"], 2))
+    put("u01", "tfidf_differ", pct(ra["share_days_differing_from_majority"]["TF-IDF + LR"], 0)); put("u01", "cnn_differ", pct(ra["share_days_differing_from_majority"]["CNN-LSTM"], 0))
     rows = [[n, f(M[n]["accuracy"]), ci(M[n]["accuracy_ci95"]), f(M[n]["auc"]) if "auc" in M[n] else "--", ci(M[n]["auc_ci95"]) if "auc" in M[n] else "--"]
             for n in ("Majority class", "Label persistence", "TF-IDF + LR", "CNN-LSTM")]
     rows = [[r[0].replace("TF-IDF", "TF--IDF").replace("CNN-LSTM", "CNN--LSTM")] + r[1:] for r in rows]
@@ -80,6 +83,15 @@ def u02():
             put("u02", f"{k}_{mk}", f(S[n][met]["mean"])); put("u02", f"{k}_{mk}ci", ci(S[n][met]["ci95"]))
     put("u02", "glove_wv_diff", f(T["GloVe vs Word2Vec (SGNS) (AP)"]["mean_diff"]))
     put("u02", "rrf_bm_p", f(T["BM25 + GloVe (RRF) vs BM25 (AP)"]["p_paired_bootstrap"], 2))
+    put("u02", "rrf_bm_diff", f(T["BM25 + GloVe (RRF) vs BM25 (AP)"]["mean_diff"]))
+    put("u02", "bm_glove_diff", f(T["BM25 vs GloVe (AP)"]["mean_diff"]))
+    import pandas as pd
+    pq = pd.read_csv(CS / "u02_glove_cisi/results/per_query_metrics.csv")
+    g = pq[pq.method == "GloVe"].set_index("query_id").AP
+    w = pq[pq.method == "Word2Vec (SGNS)"].set_index("query_id").AP.loc[g.index]
+    put("u02", "wv_wins", int((w > g).sum())); put("u02", "glove_wins", int((g > w).sum()))
+    ql = json.loads((CS / "u02_glove_cisi/results/query_length_analysis.json").read_text())
+    put("u02", "len_glove", f"{ql['median_len_glove_wins']:g}"); put("u02", "len_wv", f"{ql['median_len_word2vec_wins']:g}"); put("u02", "len_p", f(ql["p_value"], 2))
     rows = [[n.replace("TF-IDF", "TF--IDF").replace("Word2Vec (SGNS)", "Word2Vec skip-gram").replace(" (RRF)", " (RRF)"),
              f(S[n]["AP"]["mean"]), ci(S[n]["AP"]["ci95"]), f(S[n]["nDCG@10"]["mean"]), f(S[n]["P@10"]["mean"])] for n in keys]
     table("u02", f"Retrieval effectiveness on the CISI test collection ({m['documents']:,} abstracts, {m['queries_evaluated']} judged queries). New experimental results; embeddings trained on the CISI abstracts only; 95\\% bootstrap intervals over queries. Collection: CISI \\cite{{CISI:collection}}; GloVe objective \\cite{{Pennington:2014}}; skip-gram \\cite{{Mikolov:2013}}.",
@@ -98,6 +110,10 @@ def u03():
     for b, bk in (("0 (OOV)", "oov"), ("1-4", "rare"), ("5-19", "mid"), ("20+", "freq")):
         put("u03", f"n_{bk}", R["Word2Vec"]["recall_by_rarity"][b]["n"])
     rt = m["rare_stratum_test"]
+    import pandas as pd
+    dm = pd.read_csv(CS / "u03_fasttext_ncbi_rare/results/test_mentions_by_rarity.csv")
+    rr = dm[dm.min_token_freq <= 4]
+    put("u03", "only_ft", int((rr.found_fastText & ~rr.found_Word2Vec).sum())); put("u03", "only_wv", int((~rr.found_fastText & rr.found_Word2Vec).sum()))
     put("u03", "rare_n", rt["n"]); put("u03", "rare_gain", pct(rt["fastText_minus_Word2Vec_recall"])); put("u03", "rare_p", f(rt["p_paired_bootstrap"], 4))
     rows = []
     for b in ("0 (OOV)", "1-4", "5-19", "20+"):
@@ -118,6 +134,17 @@ def u04():
         put("u04", f"{k}_f1", f(R[n]["macro_f1"]))
         for s in ("length_long", "negation_present", "negation_absent", "length_short"):
             put("u04", f"{k}_{s.replace('_', '')}", f(R[n]["accuracy_by_stratum"][s]))
+    for n, k in (("TF-IDF + LR", "tfidf"), ("Word2Vec mean + LR", "wv"), ("BERT-mini fine-tuned", "bert")):
+        (tn, fp), (fn, tp) = R[n]["confusion_matrix[[tn,fp],[fn,tp]]"]
+        put("u04", f"{k}_negrec", f(tn / (tn + fp))); put("u04", f"{k}_posrec", f(tp / (tp + fn)))
+        put("u04", f"{k}_lengthmedium", f(R[n]["accuracy_by_stratum"]["length_medium"]))
+    put("u04", "cut1", f"{B['length_tertile_cutpoints_words'][0]:.0f}"); put("u04", "cut2", f"{B['length_tertile_cutpoints_words'][1]:.0f}")
+    put("u04", "full_tfidf_ece", f(F["TF-IDF + LR"]["ece_10bin"])); put("u04", "full_tfidf_accci", ci(F["TF-IDF + LR"]["accuracy_ci95"]))
+    ta = json.loads((CS / "u04_imdb_bert/results/truncation_analysis.json").read_text())
+    put("u04", "words_kept", f"{round(ta['approx_words_kept_at_256'], -1):.0f}"); put("u04", "trunc_long", pct(ta["share_truncated_by_tertile"]["long"]))
+    put("u04", "trunc_all", pct(ta["share_truncated_all"], 0)); put("u04", "words_neg", f"{ta['mean_words_negation']:.0f}"); put("u04", "words_noneg", f"{ta['mean_words_no_negation']:.0f}")
+    put("u04", "neg_share", pct(ta["share_with_negation"], 0)); put("u04", "bert_topbin", f"{ta['confidence_bin_counts']['BERT-mini fine-tuned'][-1]:,}")
+    put("u04", "tfidf_topbin", f"{ta['confidence_bin_counts']['TF-IDF + LR'][-1]:,}")
     d = B["bert_minus_tfidf_accuracy"]; put("u04", "bt_diff", f(d["diff"])); put("u04", "bt_p", f(d["p_paired_bootstrap"], 3))
     rows = [["TF--IDF + LR", "25,000 / 25,000", f(F["TF-IDF + LR"]["accuracy"]), ci(F["TF-IDF + LR"]["accuracy_ci95"]), f(F["TF-IDF + LR"]["ece_10bin"])],
             ["Word2Vec mean + LR", "25,000 / 25,000", f(F["Word2Vec mean + LR"]["accuracy"]), ci(F["Word2Vec mean + LR"]["accuracy_ci95"]), f(F["Word2Vec mean + LR"]["ece_10bin"])]]
@@ -139,6 +166,10 @@ def u05():
     for k, v in X.items():
         put("u05", f"x_{k.lower()}_tfidf", f(v["TF-IDF + LR"])); put("u05", f"x_{k.lower()}_bilstm", f(v["BiLSTM_mean"]))
         rows.append([f"Held-out source: {k}", str(v["n_test"]), f(v["TF-IDF + LR"]), f"{f(v['BiLSTM_mean'])} $\\pm$ {f(v['BiLSTM_sd'])}"])
+    vo = json.loads((CS / "u05_bilstm_sentiment_uci/results/vocabulary_overlap.json").read_text())
+    put("u05", "medlen", f"{vo['median_tokens']:.0f}"); put("u05", "iqr", f"{vo['iqr_tokens'][0]:.0f}--{vo['iqr_tokens'][1]:.0f}")
+    for k, v in vo["token_coverage_by_other_sources"].items():
+        put("u05", f"cov_{k.lower()}", pct(v, 0))
     table("u05", "Sentence-level sentiment accuracy on the UCI Sentiment Labelled Sentences \\cite{Kotzias:2015}. BiLSTM: mean $\\pm$ SD over three seeds. Leave-one-source-out rows train on the other two sources. New experimental results.",
           "tab:bilstm_sentiment", "@{}lccc@{}", "Protocol & Test sentences & TF--IDF + LR & BiLSTM", rows)
 
@@ -152,6 +183,11 @@ def u06():
         for met in ("precision", "recall", "f1"):
             put("u06", f"{k}_{met}", f(n[met]))
         put("u06", f"{k}_f1ci", ci(n["f1_ci95"])); put("u06", f"{k}_tp", n["tp"]); put("u06", f"{k}_fp", n["fp"]); put("u06", f"{k}_fn", n["fn"])
+    ea = json.loads((CS / "u06_ie_ncbi_crf/results/error_analysis.json").read_text())
+    put("u06", "fp_boundary", ea["fp_overlapping_gold"]); put("u06", "apc_fp", ea["top_fp"].get("APC", 0)); put("u06", "fn_abbrev", pct(ea["fn_all_caps_abbrev_share"], 0))
+    put("u06", "auto_in", ea["train_autosomal_inside_mention"]); put("u06", "auto_out", ea["train_autosomal_before_mention_outside"])
+    put("u06", "unseen_rec", pct(ea["crf_recall_unseen_strings"])); put("u06", "unseen_n", ea["n_unseen_strings"]); put("u06", "seen_rec", pct(ea["crf_recall_seen_strings"]))
+    put("u06", "dict_size", f"{m['dictionary_size']:,}"); put("u06", "devel_f1", f(m["selected"]["devel_f1"]))
     rows = [[lab, f(n["precision"]), f(n["recall"]), f(n["f1"]), ci(n["f1_ci95"]), str(n["tp"]), str(n["fp"]), str(n["fn"])]
             for lab, n in (("Training-mention dictionary", D), ("Linear-chain CRF", C))]
     table("u06", f"Disease-mention extraction on the official NCBI Disease test split ({S['test_sentences']} sentences, {S['test_gold_mentions']} mentions) \\cite{{Dogan:2014}}. Exact span match. New experimental results; CRF \\cite{{Lafferty:2001}} coefficients selected on the official development split; 95\\% bootstrap intervals over sentences.",
@@ -178,6 +214,7 @@ def u07():
 
 def u08():
     m = J("u08_biomed_cdr_ner"); R = m["results"]; S = m["sizes"]; RS = m["recall_seen_unseen"]
+    put("u08", "c1", m["selected"]["c1"]); put("u08", "c2", m["selected"]["c2"])
     for k, v in S.items():
         put("u08", k, f"{v:,}")
     rows = []
@@ -190,6 +227,11 @@ def u08():
     for key, v in RS.items():
         t, s = key.split("|")
         put("u08", f"{t.lower()}_{s}_n", f"{v['n']:,}"); put("u08", f"{t.lower()}_{s}_crf", pct(v["crf"])); put("u08", f"{t.lower()}_{s}_dict", pct(v["dictionary"]))
+    da = json.loads((CS / "u08_biomed_cdr_ner/results/dictionary_error_analysis.json").read_text())
+    put("u08", "dict_chem_fp", f"{da['dictionary_chemical_fp']:,}"); put("u08", "fp_short", pct(da["share_fp_le4_chars"], 0))
+    for k in ("mg", "be", "no"):
+        put("u08", f"fp_{k}", da["top_chemical_fp"][k])
+    put("u08", "words_chem", f"{da['mean_words']['Chemical']:.2f}"); put("u08", "words_dis", f"{da['mean_words']['Disease']:.2f}")
     table("u08", f"Chemical and disease mention recognition on the {S['dev_docs']} held-out BioCreative V CDR development abstracts ({S['dev_gold_mentions']:,} gold mentions) \\cite{{Li:2016}}. Exact character-span match. New experimental results; 95\\% bootstrap intervals over documents.",
           "tab:biomed_flagship_evidence", "@{}llcccc@{}", "System & Type & Prec. & Rec. & F1 & 95\\% CI", rows)
 
@@ -198,6 +240,19 @@ def u09():
     m = J("u09_uav_asrs"); R = m["retrieval"]; D = m["nmac_detection"]
     for n, k in (("TF-IDF", "tfidf"), ("BM25", "bm"), ("MiniLM dense", "mini"), ("BM25 + MiniLM (RRF)", "rrf"), ("Random (expected)", "rand")):
         put("u09", f"{k}_map", f(R[n]["AP"]["mean"])); put("u09", f"{k}_mapci", ci(R[n]["AP"]["ci95"])); put("u09", f"{k}_p5", f(R[n]["P@5"]["mean"]))
+    import pandas as pd
+    pq = pd.read_csv(CS / "u09_uav_asrs/results/retrieval_per_query.csv")
+    short = {"Conflict NMAC": "nmac", "Conflict Airborne Conflict": "conflict", "Flight Crew Took Evasive Action": "evasive", "Aircraft Aircraft Damaged": "damaged",
+             "Loss Of Aircraft Control|Lost Link": "lostlink", "Aircraft Equipment Problem": "equip", "Software and Automation": "software", "Weather": "weather",
+             "Final Approach": "final", "Flight Crew Requested ATC Assistance": "atc"}
+    for r in pq.itertuples():
+        k = {"TF-IDF": "tfidf", "BM25": "bm", "MiniLM dense": "mini", "BM25 + MiniLM (RRF)": "rrf", "Random (expected)": "rand"}[r.method]
+        put("u09", f"q_{short[r.asrs_code]}_{k}", f(r.AP, 2)); put("u09", f"q_{short[r.asrs_code]}_n", r.n_relevant)
+    ta = json.loads((CS / "u09_uav_asrs/results/text_analysis.json").read_text())
+    for k in ("evasive_reports", "evasive_reports_with_maneuver_words", "other_reports_with_evasive_words", "atc_reports", "atc_reports_mentioning_controller"):
+        put("u09", k.replace("_", ""), ta[k])
+    put("u09", "ctrlshare", pct(ta["share_all_reports_mentioning_controller"], 0)); put("u09", "ruletpr", f(ta["keyword_rule_tpr"], 2)); put("u09", "rulefpr", f(ta["keyword_rule_fpr"], 2))
+    put("u09", "distnmac", pct(ta["nmac_with_stated_distance"], 0)); put("u09", "distnon", pct(ta["non_nmac_with_stated_distance"], 0))
     put("u09", "nmac_pos", D["positives"]); put("u09", "nmac_n", D["n"])
     for n, k in (("TF-IDF + LR", "tfidf"), ("MiniLM + LR", "mini"), ("Keyword rule", "rule")):
         put("u09", f"det_{k}_auc", f(D["results"][n]["auc"], 2)); put("u09", f"det_{k}_aucci", ci(D["results"][n]["auc_ci95"], 2)); put("u09", f"det_{k}_acc", f(D["results"][n]["accuracy@0.5"], 2))
@@ -219,6 +274,26 @@ def u10():
     for k in ("train_annotations", "test_annotations", "train_dives", "test_dives"):
         put("u10", k, f"{S[k]:,}")
     put("u10", "nclasses", len(S["classes"]))
+    st = json.loads((CS / "u10_underwater_vehicle_noaa/results/annotation_style_analysis.json").read_text())
+    for c in ("EX2306", "EX2205"):
+        put("u10", f"{c.lower()}_names", pct(st[c]["share_naming_group"], 0)); put("u10", f"{c.lower()}_short", pct(st[c]["share_le2_words"], 0))
+        put("u10", f"{c.lower()}_medwords", f"{st[c]['median_words']:.0f}")
+    for c, v in st["EX2205_by_class_naming_share"].items():
+        put("u10", f"names_{c.lower()}", pct(v, 0))
+    put("u10", "true_cnid", pct(st["EX2205_true_share_cnidaria"], 0))
+    for n, k in (("TF-IDF + LR", "tfidf"), ("Lexicon rules", "lex"), ("MiniLM + LR", "mini")):
+        put("u10", f"{k}_drop", f(C[n]["mean"] - E[n]["macro_f1"], 2))
+    import pandas as pd
+    pr = pd.read_csv(CS / "u10_underwater_vehicle_noaa/results/test_annotations_predictions.csv")
+    d1 = pr[pr["Dive Name"].str.upper().str.startswith("EX2205_DIVE01")]
+    put("u10", "dive01_n", len(d1)); put("u10", "dive01_correct", int((d1["TF-IDF + LR"] == d1.label).sum()))
+    for c, v in S["train_class_counts"].items():
+        put("u10", f"train_{c.lower()}", v)
+    for c, v in S["test_class_counts"].items():
+        put("u10", f"test_{c.lower()}", v)
+    for n, k in (("TF-IDF + LR", "tfidf"), ("Lexicon rules", "lex"), ("MiniLM + LR", "mini")):
+        for c, v in E[n]["per_class"].items():
+            put("u10", f"{k}_f1_{c.lower()}", f(v["f1-score"], 2))
     rows = []
     for n, k in (("Majority class", "maj"), ("Lexicon rules", "lex"), ("TF-IDF + LR", "tfidf"), ("MiniLM + LR", "mini")):
         put("u10", f"{k}_ext_f1", f(E[n]["macro_f1"])); put("u10", f"{k}_ext_f1ci", ci(E[n]["macro_f1_ci95"])); put("u10", f"{k}_ext_acc", f(E[n]["accuracy"]))
@@ -240,6 +315,14 @@ def u11():
     for key, short in (("fastText mean vs BM25 (AP)", "ftbm"), ("LSA (200d) vs BM25 (AP)", "lsabm"), ("BM25 + fastText (RRF) vs BM25 (AP)", "rrfbm"), ("BM25 vs TF-IDF (AP)", "bmtf")):
         t = T[key]; put("u11", f"{short}_diff", f(t["mean_diff"])); put("u11", f"{short}_p", f(t["p_paired_bootstrap"], 3))
         put("u11", f"{short}_wins", t["wins"]); put("u11", f"{short}_losses", t["losses"])
+    import pandas as pd
+    pq = pd.read_csv(CS / "u11_scilit_retrieval_cranfield/results/per_query_metrics.csv", dtype={"query_id": str})
+    a = pq[pq.method == "BM25 + fastText (RRF)"].set_index("query_id").AP
+    b = pq[pq.method == "BM25"].set_index("query_id").AP.loc[a.index]
+    dd = a - b
+    put("u11", "bm_med_wins", f(b[dd > 0].median(), 2)); put("u11", "bm_med_losses", f(b[dd < 0].median(), 2)); put("u11", "ties", int((dd == 0).sum()))
+    losses = m["largest_fusion_losses"]
+    put("u11", "loss_rel_max", max(x["n_relevant"] for x in losses[:5])); put("u11", "q_aerofoil_delta", f(losses[0]["delta_AP"], 2)); put("u11", "q_aerofoil_bm", f(losses[0]["bm25_AP"], 2))
     fl = m["largest_fusion_losses"][0]
     put("u11", "worst_query", fl["query"].replace("&", "\\&")); put("u11", "worst_delta", f(fl["delta_AP"]))
     rows = [[n.replace("TF-IDF", "TF--IDF"), f(S[n]["AP"]["mean"]), ci(S[n]["AP"]["ci95"]), f(S[n]["nDCG@10"]["mean"]), f(S[n]["R@10"]["mean"]), f(S[n]["R@100"]["mean"])] for n in keys]
@@ -253,6 +336,18 @@ def u12():
     put("u12", "normacc", pct(m["normalization_accuracy_on_detected_mentions"]["accuracy"])); put("u12", "normn", f"{m['normalization_accuracy_on_detected_mentions']['n']:,}")
     for k, v in G.items():
         put("u12", k.replace("_", ""), f"{v:,}")
+    import pandas as pd
+    e = pd.read_csv(CS / "u12_biomed_kg_cdr/results/dev_predicted_kg_edges.csv")
+    put("u12", "text_edge_share", pct((e.chemical_mesh.str.startswith("TEXT") | e.disease_mesh.str.startswith("TEXT")).mean(), 0))
+    put("u12", "pred_edges", f"{len(e):,}")
+    ea = json.loads((CS / "u12_biomed_kg_cdr/results/error_analysis.json").read_text())
+    for b, v in ea["relation_f1_by_n_chemicals"].items():
+        key = {"1": "one", "2": "two", "3-4": "threefour", "5+": "fiveplus"}[b]
+        put("u12", f"f1_{key}", f(v["f1"], 2)); put("u12", f"n_{key}", v["abstracts"])
+    put("u12", "maxprec", f(ea["max_precision_recall_ge_0.1"], 2)); put("u12", "prec_r50", f(ea["precision_at_recall_0.5"], 2))
+    put("u12", "lith_pmid", ea["example_lithium_ndi_pmids"][0])
+    coef = dict(zip(m["feature_names"], m["coefficients"]))
+    put("u12", "coef_top", f(coef["is_top_chemical"], 2)); put("u12", "coef_nchem", f(coef["log_chem_mentions"], 2)); put("u12", "coef_cue", f(coef["any_cue"], 2))
     rows = []
     labels = {"1 mention detection (span F1)": ("Mentions (CRF)", "mention"), "2 normalized concepts (doc-level F1)": ("MeSH concepts (dictionary normalization)", "concept"),
               "3 relations, predicted entities": ("CID edges, predicted entities", "relpred"), "3 relations, gold entities": ("CID edges, gold entities", "relgold")}
@@ -269,7 +364,21 @@ def u12():
           "tab:biomedical_kg_metrics", "@{}lcccc@{}", "Stage / system & Prec. & Rec. & F1 & 95\\% CI", rows)
 
 
-for fn in (u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12):
+def corpus():
+    c = json.loads((CS / "data_acquisition/corpus_statistics.json").read_text())
+    n, d = c["ncbi"], c["cdr"]
+    rows = [["NCBI Disease \\cite{Dogan:2014}", "Training", f"{n['train']['sentences']:,} sent.", f"{n['train']['mentions']:,} disease", "--"],
+            ["", "Development", f"{n['devel']['sentences']:,} sent.", f"{n['devel']['mentions']:,} disease", "--"],
+            ["", "Test", f"{n['test']['sentences']:,} sent.", f"{n['test']['mentions']:,} disease", "--"],
+            ["BC5CDR \\cite{Li:2016}", "Training", f"{d['train']['abstracts']} abstr.", f"{d['train']['chemical']:,} chem.\\ / {d['train']['disease']:,} dis.", f"{d['train']['cid_relations']:,}"],
+            ["", "Development", f"{d['devel']['abstracts']} abstr.", f"{d['devel']['chemical']:,} chem.\\ / {d['devel']['disease']:,} dis.", f"{d['devel']['cid_relations']:,}"]]
+    for k, v in (("ncbi_train", n["train"]["mentions"]), ("cdr_train_chem", d["train"]["chemical"]), ("cdr_train_dis", d["train"]["disease"]), ("cdr_train_cid", d["train"]["cid_relations"]), ("cdr_dev_cid", d["devel"]["cid_relations"])):
+        put("corpus", k, f"{v:,}")
+    table("corpus", "Biomedical corpora used in this chapter's experiments, counted from the pinned releases by \\texttt{data\\_acquisition/corpus\\_statistics.py}. Counts agree with the statistics published with each corpus. CID: chemical-induced-disease relations, annotated at the document level.",
+          "tab:nlp1_biomedical_eval_framework", "@{}lllll@{}", "Corpus & Split & Units & Entity mentions & CID relations", rows)
+
+
+for fn in (corpus, u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12):
     try:
         fn()
     except FileNotFoundError as e:

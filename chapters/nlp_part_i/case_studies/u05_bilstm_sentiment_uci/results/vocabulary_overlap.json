@@ -1,0 +1,12 @@
+{
+  "median_tokens": 10.0,
+  "iqr_tokens": [
+    6.0,
+    16.0
+  ],
+  "token_coverage_by_other_sources": {
+    "IMDb": 0.7576318858475681,
+    "Yelp": 0.8146887595163457,
+    "Amazon": 0.8318998470948012
+  }
+}

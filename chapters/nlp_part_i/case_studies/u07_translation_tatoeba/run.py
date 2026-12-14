@@ -113,7 +113,7 @@ def detok(ids, vocab):
     return re.sub(r" ([.,!?;:])", r"\1", s).replace(" ' ", "'")
 
 
-def train_model(model, tr_s, tr_t, va_s, va_t, epochs=20, bs=64):
+def train_model(model, tr_s, tr_t, va_s, va_t, epochs=15, bs=64):
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
     lossf = nn.CrossEntropyLoss(ignore_index=PAD)
     g = torch.Generator().manual_seed(SEED)
@@ -141,7 +141,7 @@ def train_model(model, tr_s, tr_t, va_s, va_t, epochs=20, bs=64):
         print(hist[-1], flush=True)
         if v < best[0]:
             best = (v, {k: t.clone() for k, t in model.state_dict().items()}, ep)
-        elif ep - best[2] >= 4:
+        elif ep - best[2] >= 3:
             break
     model.load_state_dict(best[1])
     return hist, best[2]
@@ -234,7 +234,7 @@ def main():
         "dataset": "Tatoeba English-French (ManyThings fra.txt), one reference per unique English source",
         "sizes": {"unique_sources_available": len(pairs), "subset": 10000, "train_fit": len(fit), "train_early_stopping": len(val), "test": len(test),
                   "src_vocab": len(sv.itos), "tgt_vocab": len(tv.itos)},
-        "model": {"emb": 256, "hidden": 512, "dropout": 0.3, "optimizer": "Adam 1e-3", "batch": 64, "max_epochs": 20, "patience": 4, "decoding": "greedy, max 30"},
+        "model": {"emb": 256, "hidden": 512, "dropout": 0.3, "optimizer": "Adam 1e-3", "batch": 64, "max_epochs": 15, "patience": 3, "decoding": "greedy, max 30"},
         "training": {k: v["best_epoch"] for k, v in histories.items()},
         "metrics": metrics, "sacrebleu_signature": str(sacrebleu.BLEU(lowercase=True).get_signature()), "environment": environment(),
     })

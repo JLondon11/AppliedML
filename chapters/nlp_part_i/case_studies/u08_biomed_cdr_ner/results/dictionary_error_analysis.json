@@ -1,0 +1,20 @@
+{
+  "mean_words": {
+    "Chemical": 1.1006171685057042,
+    "Disease": 1.5692742695570217
+  },
+  "dictionary_chemical_fp": 1256,
+  "top_chemical_fp": {
+    "mg": 401,
+    "be": 332,
+    "no": 177,
+    "h": 57,
+    "hg": 35,
+    "ng": 20,
+    "map": 19,
+    "antidepressant": 11,
+    "calcium": 8,
+    "sodium": 7
+  },
+  "share_fp_le4_chars": 0.8805732484076433
+}

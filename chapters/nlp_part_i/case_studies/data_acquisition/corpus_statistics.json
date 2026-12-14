@@ -1,0 +1,33 @@
+{
+  "ncbi": {
+    "train": {
+      "sentences": 5432,
+      "tokens": 136086,
+      "mentions": 5145
+    },
+    "devel": {
+      "sentences": 923,
+      "tokens": 23969,
+      "mentions": 787
+    },
+    "test": {
+      "sentences": 940,
+      "tokens": 24497,
+      "mentions": 960
+    }
+  },
+  "cdr": {
+    "train": {
+      "abstracts": 500,
+      "chemical": 5203,
+      "disease": 4182,
+      "cid_relations": 1038
+    },
+    "devel": {
+      "abstracts": 500,
+      "chemical": 5347,
+      "disease": 4244,
+      "cid_relations": 1012
+    }
+  }
+}

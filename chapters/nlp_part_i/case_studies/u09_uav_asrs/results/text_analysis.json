@@ -1,0 +1,12 @@
+{
+  "evasive_reports": 6,
+  "evasive_reports_with_maneuver_words": 4,
+  "other_reports_with_evasive_words": 6,
+  "atc_reports": 5,
+  "atc_reports_mentioning_controller": 5,
+  "share_all_reports_mentioning_controller": 0.44,
+  "keyword_rule_tpr": 0.43478260869565216,
+  "keyword_rule_fpr": 0.1111111111111111,
+  "nmac_with_stated_distance": 0.6956521739130435,
+  "non_nmac_with_stated_distance": 0.4444444444444444
+}

@@ -1,0 +1,25 @@
+{
+  "EX2205": {
+    "n": 304,
+    "median_words": 2.0,
+    "share_le2_words": 0.6217105263157895,
+    "share_naming_group": 0.2730263157894737
+  },
+  "EX2306": {
+    "n": 943,
+    "median_words": 4.0,
+    "share_le2_words": 0.2598091198303287,
+    "share_naming_group": 0.8207847295864263
+  },
+  "EX2205_by_class_naming_share": {
+    "Arthropoda": 0.37037037037037035,
+    "Chordata": 0.2564102564102564,
+    "Cnidaria": 0.2571428571428571,
+    "Echinodermata": 0.09523809523809523,
+    "Mollusca": 0.2857142857142857,
+    "Porifera": 0.25
+  },
+  "EX2205_tfidf_pred_share_cnidaria": 0.4276315789473684,
+  "EX2205_tfidf_pred_share_cnidaria_when_no_name": 0.4253393665158371,
+  "EX2205_true_share_cnidaria": 0.4605263157894737
+}
