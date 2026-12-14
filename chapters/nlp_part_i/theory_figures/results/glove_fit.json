@@ -1,0 +1,24 @@
+{
+  "corpus": "CISI abstracts",
+  "nonzero_pairs": 905751,
+  "vocab": 5653,
+  "weighted_r2": 0.9046735641581312,
+  "share_pairs_count_below_1": 0.829958785582351,
+  "share_pairs_at_full_weight": 1.3248674304527404e-05,
+  "weight_share_of_pairs_below_1": 0.558902047967954,
+  "final_loss_per_pair": 0.00229002598295674,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "fb535ac6c88d88158744cdab9f2207058e56becc"
+  }
+}

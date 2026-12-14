@@ -1,0 +1,146 @@
+{
+  "corpus_tokens": 395676,
+  "vocab": 10895,
+  "unseen_examples": {
+    "epidermolysis": [
+      [
+        "haemolysis",
+        0.833149254322052
+      ],
+      [
+        "osteolysis",
+        0.8298557996749878
+      ],
+      [
+        "hemolysis",
+        0.7966363430023193
+      ]
+    ],
+    "bullosa": [
+      [
+        "salmonella",
+        0.8148708939552307
+      ],
+      [
+        "iliopsoas",
+        0.7791486978530884
+      ],
+      [
+        "laryngeal",
+        0.7757961750030518
+      ]
+    ],
+    "atrophic": [
+      [
+        "diastrophic",
+        0.8440795540809631
+      ],
+      [
+        "chondrodystrophic",
+        0.766395628452301
+      ],
+      [
+        "dystrophic",
+        0.7379571795463562
+      ]
+    ],
+    "idms": [
+      [
+        "ms",
+        0.7544352412223816
+      ],
+      [
+        "pms",
+        0.7481634020805359
+      ],
+      [
+        "hms",
+        0.7469207644462585
+      ]
+    ]
+  },
+  "n_unseen_mention_words": 65,
+  "ngram_share_seen": {
+    "neoplasias": 1.0,
+    "prolymphocytic": 0.86,
+    "pyogenic": 0.8076923076923077,
+    "adndi": 0.2857142857142857,
+    "gastrulation": 0.7857142857142857,
+    "waardenburg": 0.23684210526315788,
+    "atrophic": 1.0,
+    "epidermolysis": 0.7391304347826086,
+    "bullosa": 0.5909090909090909,
+    "blistering": 0.8235294117647058,
+    "nail": 0.8,
+    "anhaptoglobinemia": 0.8225806451612904,
+    "hypohaptoglobinemia": 0.7571428571428571,
+    "hypohaptoglobinemic": 0.7571428571428571,
+    "cowden": 0.5,
+    "bannayan": 0.34615384615384615,
+    "zonana": 0.5,
+    "ruvalcaba": 0.36666666666666664,
+    "riley": 0.5714285714285714,
+    "keratitis": 0.8666666666666667,
+    "hypermetria": 0.7631578947368421,
+    "gaze": 0.4,
+    "idms": 0.3,
+    "saethre": 0.36363636363636365,
+    "chotzen": 0.36363636363636365,
+    "craniosynostosis": 0.7068965517241379,
+    "synostosis": 0.7352941176470589,
+    "brachycephaly": 0.7391304347826086,
+    "hairline": 0.6923076923076923,
+    "asymmetry": 0.5666666666666667,
+    "ptosis": 0.8333333333333334,
+    "hypertelorism": 0.6304347826086957,
+    "clinodactyly": 0.35714285714285715,
+    "craniosynostotic": 0.6379310344827587,
+    "crouzon": 0.2727272727272727,
+    "pfeiffer": 0.5,
+    "rectal": 0.9444444444444444,
+    "polyp": 0.7857142857142857,
+    "desmoid": 0.7272727272727273,
+    "xldcm": 0.35714285714285715,
+    "dystrophinopathy": 0.9310344827586207,
+    "monogenic": 0.8,
+    "stuve": 0.35714285714285715,
+    "wiedemann": 0.5333333333333333,
+    "campomelia": 0.5,
+    "campomelic": 0.5294117647058824,
+    "metaphyseal": 0.8421052631578947,
+    "alzheimers": 0.9705882352941176,
+    "hemispheres": 0.7105263157894737,
+    "insidious": 0.6,
+    "metaplastic": 0.8421052631578947,
+    "colorectum": 0.9705882352941176,
+    "alport": 0.5555555555555556,
+    "hematuric": 0.9666666666666667,
+    "coproporphyria": 0.56,
+    "coproporphyrinogen": 0.6515151515151515,
+    "friedreichs": 0.868421052631579,
+    "porphyria": 0.43333333333333335,
+    "neurofibromatosis": 0.9193548387096774,
+    "ectopia": 0.8636363636363636,
+    "pupillae": 0.8076923076923077,
+    "displaced": 1.0,
+    "searching": 0.8666666666666667,
+    "toxicosis": 1.0,
+    "ductal": 0.7777777777777778
+  },
+  "median_ngram_share": 0.7352941176470589,
+  "share_words_with_most_ngrams_seen": 0.8,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "fb535ac6c88d88158744cdab9f2207058e56becc"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "centre": "special",
+  "context": "effects",
+  "vocab": 30561,
+  "exact_loss": 4.762733459472656,
+  "context_logit_rank": 1,
+  "draws": 2000,
+  "estimates": {
+    "5": {
+      "plain_mean": 0.04683898174762726,
+      "plain_sd": 0.025533823806825968,
+      "corrected_mean": 4.5206811393754744,
+      "corrected_sd": 0.7237780546168646
+    },
+    "20": {
+      "plain_mean": 0.17381371498107911,
+      "plain_sd": 0.04556530275414295,
+      "corrected_mean": 4.697004031776214,
+      "corrected_sd": 0.33827588312198703
+    },
+    "100": {
+      "plain_mean": 0.6660239562988282,
+      "plain_sd": 0.06301435802744285,
+      "corrected_mean": 4.750180228871581,
+      "corrected_sd": 0.15063544360929262
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "fb535ac6c88d88158744cdab9f2207058e56becc"
+  }
+}

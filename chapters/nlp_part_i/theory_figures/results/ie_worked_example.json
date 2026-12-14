@@ -1,0 +1,126 @@
+{
+  "pmid": "9226773",
+  "title": "Persistent nephrogenic diabetes insipidus following lithium therapy",
+  "threshold": 0.43999999999999995,
+  "mentions": [
+    {
+      "text": "nephrogenic diabetes insipidus",
+      "type": "Disease",
+      "gold": true,
+      "mesh": "D018500",
+      "found": true,
+      "normalized_to": "TEXT:nephrogenic diabetes insipidus",
+      "norm_ok": false
+    },
+    {
+      "text": "lithium",
+      "type": "Chemical",
+      "gold": true,
+      "mesh": "D008094",
+      "found": true,
+      "normalized_to": "D008094",
+      "norm_ok": true
+    },
+    {
+      "text": "dehydration",
+      "type": "Disease",
+      "gold": true,
+      "mesh": "D003681",
+      "found": false,
+      "normalized_to": "D003681",
+      "norm_ok": true
+    },
+    {
+      "text": "head injury",
+      "type": "Disease",
+      "gold": true,
+      "mesh": "D006259",
+      "found": false,
+      "normalized_to": "TEXT:head injury",
+      "norm_ok": false
+    },
+    {
+      "text": "polyuric",
+      "type": "Disease",
+      "gold": true,
+      "mesh": "D011141",
+      "found": false,
+      "normalized_to": "TEXT:polyuric",
+      "norm_ok": false
+    },
+    {
+      "text": "vasopressin",
+      "type": "Chemical",
+      "gold": true,
+      "mesh": "D014667",
+      "found": true,
+      "normalized_to": "D014667",
+      "norm_ok": true
+    },
+    {
+      "text": "polyuria",
+      "type": "Disease",
+      "gold": true,
+      "mesh": "D011141",
+      "found": true,
+      "normalized_to": "D011141",
+      "norm_ok": true
+    },
+    {
+      "text": "hypernatraemic dehydration",
+      "type": "Disease",
+      "gold": false,
+      "mesh": null,
+      "found": true,
+      "normalized_to": "TEXT:hypernatraemic dehydration",
+      "norm_ok": false
+    }
+  ],
+  "edges": [
+    {
+      "pmid": "9226773",
+      "chemical_mesh": "D008094",
+      "disease_mesh": "TEXT:nephrogenic diabetes insipidus",
+      "score": 0.9298789056666504,
+      "in_gold": false
+    },
+    {
+      "pmid": "9226773",
+      "chemical_mesh": "D008094",
+      "disease_mesh": "TEXT:hypernatraemic dehydration",
+      "score": 0.6850683851645321,
+      "in_gold": false
+    },
+    {
+      "pmid": "9226773",
+      "chemical_mesh": "D008094",
+      "disease_mesh": "D011141",
+      "score": 0.817346946033707,
+      "in_gold": true
+    }
+  ],
+  "gold_relations": [
+    [
+      "D008094",
+      "D018500"
+    ],
+    [
+      "D008094",
+      "D011141"
+    ]
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "fb535ac6c88d88158744cdab9f2207058e56becc"
+  }
+}

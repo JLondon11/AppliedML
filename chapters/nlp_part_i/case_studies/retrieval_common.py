@@ -142,8 +142,12 @@ def cooccurrence(sentences, window=10, min_count=2):
     return vocab, X
 
 
-def train_glove(sentences, dim=100, window=10, min_count=2, epochs=50, x_max=100.0, alpha=0.75, lr=0.05, seed=SEED):
-    """GloVe weighted least squares J = sum f(X_ij)(w_i.w~_j + b_i + b~_j - log X_ij)^2, AdaGrad."""
+def train_glove(sentences, dim=100, window=10, min_count=2, epochs=50, x_max=100.0, alpha=0.75, lr=0.05, seed=SEED,
+                return_fit=False):
+    """GloVe weighted least squares J = sum f(X_ij)(w_i.w~_j + b_i + b~_j - log X_ij)^2, AdaGrad.
+
+    With return_fit=True a fourth value is returned: for every nonzero pair, its count X_ij, weight
+    f(X_ij) and fitted score w_i.w~_j + b_i + b~_j (used by the theory figure on the GloVe objective)."""
     vocab, X = cooccurrence(sentences, window, min_count)
     V = len(vocab)
     pairs = np.array(list(X.keys()), dtype=np.int64)
@@ -172,7 +176,12 @@ def train_glove(sentences, dim=100, window=10, min_count=2, epochs=50, x_max=100
             tot += loss.item()
         history.append(tot / len(x))
     emb = (W + Wc).detach().numpy()
-    return {w: emb[i] for i, w in enumerate(vocab)}, history, {"vocab": V, "nonzero_pairs": int(len(x))}
+    out = ({w: emb[i] for i, w in enumerate(vocab)}, history, {"vocab": V, "nonzero_pairs": int(len(x))})
+    if return_fit:
+        with torch.no_grad():
+            score = (W[i_t] * Wc[j_t]).sum(1) + b[i_t] + bc[j_t]
+        out = out + ({"count": vals, "weight": f.numpy(), "score": score.numpy()},)
+    return out
 
 
 def evaluate(ranker, doc_ids, queries, qrels, metrics_fn):

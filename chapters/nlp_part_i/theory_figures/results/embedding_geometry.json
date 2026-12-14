@@ -1,0 +1,55 @@
+{
+  "groups": {
+    "animals": [
+      "dog",
+      "cat",
+      "horse",
+      "cow",
+      "sheep",
+      "lion",
+      "tiger",
+      "wolf"
+    ],
+    "vehicles": [
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "bicycle",
+      "motorcycle",
+      "airplane",
+      "boat"
+    ],
+    "weather": [
+      "rain",
+      "snow",
+      "wind",
+      "storm",
+      "fog",
+      "sunshine",
+      "thunder",
+      "hail"
+    ]
+  },
+  "mean_cosine_within": 0.5577271580696106,
+  "mean_cosine_between": 0.2474496215581894,
+  "nearest_neighbour_same_group": 1.0,
+  "pc_variance": [
+    0.22383564710617065,
+    0.19979268312454224
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "fb535ac6c88d88158744cdab9f2207058e56becc"
+  }
+}
