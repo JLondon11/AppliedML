@@ -11,7 +11,7 @@ s = (Path(__file__).resolve().parents[1] / "Chapter8_NLP_Part_I.tex").read_text(
 s = s[s.index("\\begin{document}"):]
 NEED = ["Problem", "Objective", "Models", "Metrics", "Results", "Conclusion"]
 LEVEL = {"section": 1, "subsection": 2, "subsubsection": 3}
-heads = [(m.start(), LEVEL[m.group(1)], m.group(2)) for m in re.finditer(r"\\(section|subsection|subsubsection)\{([^}]*)\}", s)]
+heads = [(m.start(), LEVEL[m.group(1)], m.group(2)) for m in re.finditer(r"\\(section|subsection|subsubsection)(?:\[[^\]]*\])?\{([^}]*)\}", s)]
 bad = 0
 for i, (pos, lev, title) in enumerate(heads):
     if not re.match(r"(Application|Case Study):", title):
