@@ -298,14 +298,7 @@ Finally, part-of-speech tagging is distinct from tokenization. A POS tagger assi
 \section{Word Embeddings}
 \label{we}
 
-Word embeddings map discrete lexical identities into trainable vectors whose geometry reflects distributional information in a corpus. The discussion develops the transition from co-occurrence counts to CBOW and Skip-Gram objectives, then examines optimization, neighborhood retrieval, and limitations of context-independent representations. Evaluation must distinguish intrinsic similarity tasks from downstream predictive performance. \cite{Mikolov:2013,Pennington:2014} The tokenization methods developed in the previous section convert raw text into discrete tokens, but a discrete token identifier--an arbitrary integer index into a vocabulary--carries no information about meaning: the token IDs for ``cat'' and ``dog'' are no more similar to each other, numerically, than the token IDs for ``cat'' and ``astronomy.'' This section develops word embeddings, the representational technique that addresses this gap by mapping each token to a dense, continuous vector positioned in a learned space where geometric proximity corresponds to semantic similarity, providing the foundational representation that every downstream method in this chapter--from classical text classification through the large language models discussed later--is built upon.
-
-
-
-
-
-
-This section proceeds historically as well as technically, since the progression from distributional semantics through word2vec, GloVe, and FastText reflects a series of genuine conceptual advances rather than incremental engineering refinements: distributional semantics establishes the theoretical premise that a word's meaning can be inferred from the contexts it appears in, word2vec operationalizes this premise into a trainable neural objective, GloVe reformulates the same underlying signal (co-occurrence statistics) through an explicit matrix-factorization lens, and FastText extends the representation below the word level to subword units, addressing the out-of-vocabulary problem the earlier methods cannot handle.
+Word embeddings map discrete lexical identities into trainable vectors whose geometry reflects distributional information in a corpus. The discussion develops the transition from co-occurrence counts to CBOW and Skip-Gram objectives, then examines optimization, neighborhood retrieval, and limitations of context-independent representations. Evaluation must distinguish intrinsic similarity tasks from downstream predictive performance. \cite{Mikolov:2013,Pennington:2014} The tokenization methods developed in the previous section convert raw text into discrete tokens, but a discrete token identifier--an arbitrary integer index into a vocabulary--carries no information about meaning: the token IDs for ``cat'' and ``dog'' are no more similar to each other, numerically, than the token IDs for ``cat'' and ``astronomy.'' This section develops word embeddings, the representational technique that addresses this gap by mapping each token to a dense, continuous vector positioned in a learned space where geometric proximity corresponds to semantic similarity, providing the foundational representation that every downstream method in this chapter--from classical text classification through the large language models discussed later--is built upon. This section proceeds historically as well as technically, since the progression from distributional semantics through word2vec, GloVe, and FastText reflects a series of genuine conceptual advances rather than incremental engineering refinements: distributional semantics establishes the theoretical premise that a word's meaning can be inferred from the contexts it appears in, word2vec operationalizes this premise into a trainable neural objective, GloVe reformulates the same underlying signal (co-occurrence statistics) through an explicit matrix-factorization lens, and FastText extends the representation below the word level to subword units, addressing the out-of-vocabulary problem the earlier methods cannot handle.
 
 
 Two parameterizations that are often conflated have different statistical meanings. A static embedding table assigns one vector to each vocabulary identifier, even when the word appears in incompatible senses, whereas a contextual encoder computes a representation conditioned on the surrounding tokens. Consequently, nearest-neighbor similarity among static vectors characterizes aggregated distributional usage, not guaranteed synonymy, logical equivalence, or factual entailment. The training corpus, tokenization scheme, window distribution, and subword treatment determine which co-occurrence regularities the vectors can recover \cite{Mikolov:2013,Bojanowski:2017}.
@@ -676,9 +669,7 @@ The skip-gram model uses target-context training pairs. Each pair has a target w
 
 
 
-When training an embedding model, we convert the first element in each pair (for the skip-gram model, this is the target word) into its corresponding embedding vector. Skip-Gram produces one training example for each observed target-context relationship, whereas CBOW aggregates context tokens to predict a center word. The comparative training cost depends on the sampling strategy, vocabulary, and implementation rather than a fixed reduction in required data. Mean-based CBOW often requires fewer center-word prediction updates than a Skip-Gram design that evaluates several neighbors per center. However, comparative performance for rare words depends on the sampling distribution, training corpus, and number of optimization updates rather than solely on the model name.  
-
-	We can update our \code{EmbeddingModel} class using a skip-gram embedding model with the \code{create\_target\_context\_pairs} function that creates target-context pairs:
+When training an embedding model, we convert the first element in each pair (for the skip-gram model, this is the target word) into its corresponding embedding vector. Skip-Gram produces one training example for each observed target-context relationship, whereas CBOW aggregates context tokens to predict a center word. The comparative training cost depends on the sampling strategy, vocabulary, and implementation rather than a fixed reduction in required data. Mean-based CBOW often requires fewer center-word prediction updates than a Skip-Gram design that evaluates several neighbors per center. However, comparative performance for rare words depends on the sampling distribution, training corpus, and number of optimization updates rather than solely on the model name.   We can update our \code{EmbeddingModel} class using a skip-gram embedding model with the \code{create\_target\_context\_pairs} function that creates target-context pairs:
 
 \FloatBarrier
 \begin{lstlisting}[caption={Modern Keras subclassed Skip-Gram model using separate target/context embeddings and dot-product logits for binary negative-sampling training.},label={lst:nlp1_skipgram_full}]
@@ -849,9 +840,7 @@ The NCE (noise-contrastive estimation) loss takes a different approach than the 
 
 With noise-contrastive estimation, the model instead uses a sigmoid-based probabilistic approach. So for each of the sampled words, the model would want to output a low probability that the sampled word is part of the target word's context. On the other hand, the model should output a high probability for the true context word.   For example, consider the same target, context, and sampled words used in the previous example.   The NCE probabilities underneath the words do not sum to 1 as the sigmoid probabilities are independent of one another.
 
-	This approach is a much simpler task than calculating softmax probabilities, and is therefore normally favored when training an embedding model. In TensorFlow, we can compute the NCE loss using the \code{tf.nn.nce\_loss} function.  Similar to the sampled softmax loss, the NCE loss provides a good loss approximation during training, but should be replaced by the full sigmoid cross entropy loss during evaluation or testing for the most accurate metrics.  
-
-	We calculate the loss for the \code{EmbeddingModel} using the NCE loss function which takes six required arguments:
+	This approach is a much simpler task than calculating softmax probabilities, and is therefore normally favored when training an embedding model. In TensorFlow, we can compute the NCE loss using the \code{tf.nn.nce\_loss} function.  Similar to the sampled softmax loss, the NCE loss provides a good loss approximation during training, but should be replaced by the full sigmoid cross entropy loss during evaluation or testing for the most accurate metrics.   We calculate the loss for the \code{EmbeddingModel} using the NCE loss function which takes six required arguments:
 
 \begin{itemize} 
 	\item \textbf{weights:} The weights for computing the model's logits.
@@ -1094,7 +1083,6 @@ The GloVe objective seeks word vectors \(\boldsymbol{w}_i\), context vectors \(\
 J=\sum_{i,j=1}^{V} f(X_{ij})\left(\boldsymbol{w}_i^\top\widetilde{\boldsymbol{w}}_j+b_i+\tilde b_j-\log X_{ij}\right)^2.
 \label{eq:ch8-restored-04}
 \end{equation}
-
 Equation~\ref{eq:ch8-restored-04} weights squared errors between learned inner products and log co-occurrence counts. The weighting function controls the influence of frequent and rare word pairs and must be specified when reproducing a model.
 
 The weighting function \(f(X_{ij})\) prevents extremely rare co-occurrences from dominating the objective while also preventing extremely frequent co-occurrences from overwhelming the model. A common form is \(f(x)=(x/x_{\max})^\alpha\) for \(x<x_{\max}\) and \(f(x)=1\) otherwise. This weighting is not a minor implementation detail. It embodies a statistical judgment about evidence: rare counts are noisy, while very frequent co-occurrences often contain diminishing marginal information.
@@ -1163,33 +1151,29 @@ where $\boldsymbol{w} \in \mathbb{R}^{d}$ are word vectors and $\widetilde{\bold
 \label{eq:ch8-existing-07}
 \end{equation}
  
-	Since log $(X_{i})$ is independent of $k$ can be absorbed into a bias $b_{i}$ for $\boldsymbol{w}_{i}$ so it does not impact the exchange symmetry. Equation~\ref{eq:ch8-existing-07} motivates the log-co-occurrence target before biases are added.  Adding an additional bias $\tilde{b}_{k}$ for $\widetilde{\boldsymbol{w}}_{k}$ restores the symmetry:
+	Because $\log X_{i}$ does not depend on $k$, it can be absorbed into a bias $b_{i}$ for $\boldsymbol{w}_{i}$, which leaves the exchange symmetry intact. Equation~\ref{eq:ch8-existing-07} motivates the log-co-occurrence target before biases are added. Adding a second bias $\tilde{b}_{k}$ for $\widetilde{\boldsymbol{w}}_{k}$ restores the symmetry:
 \begin{equation}
-	\boldsymbol{w}^{\top}_{i}\widetilde{\boldsymbol{w}}'_{k} + b_{i} + \tilde{b}_{k} = \text{log} \ (X_{ik})  
+	\boldsymbol{w}^{\top}_{i}\widetilde{\boldsymbol{w}}_{k} + b_{i} + \tilde{b}_{k} = \text{log} \ (X_{ik})  
 \label{eq:ch8-existing-08}
 \end{equation}
  
-	GloVe is log-bilinear model with a weighted least-squares objective so that co-occurences are not weighted equally:
+	GloVe is a log-bilinear model fitted with a weighted least-squares objective, so that co-occurrence counts are not all weighted equally:
 \begin{equation}
 	J = \underset{i,j=1}{\sum}^{V} f(X_{ij}) (\boldsymbol{w}^{\top}_{i}\widetilde{\boldsymbol{w}}_{j} + b_{i} + \tilde{b}_{j} - \text{log} \ X_{ij})^{2}  
 \label{eq:ch8-existing-09}
 \end{equation}
- 
-	where $V$ is the size of the vocabulary. Equation~\ref{eq:ch8-existing-09} is the weighted squared-error objective used to fit the GloVe vectors. Equation~\ref{eq:ch8-existing-08} introduces the symmetric word--context bias terms.  Pennington, et. al. propose the following weight function:
+	where $V$ is the size of the vocabulary. Equation~\ref{eq:ch8-existing-09} is the weighted squared-error objective used to fit the GloVe vectors. Equation~\ref{eq:ch8-existing-08} introduces the symmetric word--context bias terms. Pennington et al.\ propose the following weighting function:
 \begin{equation}\label{eq:ch8-glove-weighting}
 f(x) = \begin{cases} \Big ( \frac{x}{x_{\text{max}}} \Big )^{\alpha}, \ \ \ \text{if} \ x < x_{max} \\
 	          1, \ \ \ \ \ \ \ \ \ \ \ \ \text{otherwise} \\
 \end{cases}
 \end{equation}
-The piecewise weighting function in Equation~\ref{eq:ch8-glove-weighting} reduces the influence of infrequent co-occurrences while capping the weight assigned to frequent pairs.
-and use $\alpha = 0.75$ and $x_{\text{max}} = 100$ cutoff to get optimal performance.
+The piecewise weighting function in Equation~\ref{eq:ch8-glove-weighting} reduces the influence of infrequent co-occurrences while capping the weight assigned to frequent pairs. Pennington et al.\ fix $x_{\max}=100$ in all their experiments and report that $\alpha=0.75$ works slightly better than a linear weighting \cite{Pennington:2014}.
 
 	  The GloVe model is trained on the non-zero entries of a global word-word co-occurrence matrix, which tabulates how frequently words co-occur with one another in a given corpus. Populating this matrix requires a single pass through the entire corpus to collect the statistics. For large corpora, this pass can be computationally expensive, but it is a one-time up-front cost. Subsequent training iterations are much faster because the number of non-zero matrix entries is typically much smaller than the total number of words in the corpus.  The main intuition underlying the model is the simple observation that ratios of word-word co-occurrence probabilities have the potential for encoding some form of meaning.  
-\begin{sloppypar} 
-    The embedded word vectors file and source code is available in the book's code Github repository. Because the word vector file is 5.65 gigabytes in size, it is recommended that the files be placed in Google Drive and accessed directly from Google Colab by mounting the drive before opening the file, as shown in Listing~\ref{lst:glove_load} below. Google Colab provides GPUs and substantial storage (subject to remaining Google Drive space), though the runtime's RAM should be upgraded from the 12GB default to prevent the server from crashing while loading a file of this size; to read the file in a locally running Jupyter notebook instead, run \code{jupyter notebook --NotebookApp.iopub\_data\_rate\_limit=1.0e10} to raise the IOPub data rate so the kernel does not crash while streaming the file.
+\begin{sloppypar}
+In practice most projects do not train GloVe vectors from scratch. They load a publicly released pretrained file, such as the 840-billion-token, 300-dimensional release from the original GloVe project, and look up each vocabulary word's vector directly, as in Listing~\ref{lst:glove_load}. That file is about 5.6~GB uncompressed, so it is worth keeping one copy in cloud storage rather than downloading it again in every session. In Google Colab the file can be read from a mounted Google Drive, but the standard runtime's memory (about 12~GB) is tight for a dictionary of 2.2 million 300-dimensional vectors, and a high-memory runtime avoids crashes while the vectors load. In a local Jupyter notebook, starting the server with \code{jupyter notebook --NotebookApp.iopub\_data\_rate\_limit=1.0e10} keeps the kernel from stalling when large outputs are streamed.
 \end{sloppypar}
-
-Having derived the objective, a practical GloVe workflow in most settings does not train embeddings from scratch but instead loads a large, publicly released pretrained embedding file (for example, the 840B-token, 300-dimensional release from the original GloVe project) and looks up each vocabulary word's vector directly:
 
 \FloatBarrier
 \begin{lstlisting}[language=Python,caption={Loading pretrained GloVe embeddings from a local file.},label={lst:glove_load}]
@@ -1205,9 +1189,6 @@ with open('glove.840B.300d.txt', encoding='utf-8') as f:
 
 print('Loaded word vectors:', len(embeddings_index))
 \end{lstlisting}
-\FloatBarrier
-
-Because this embedding file is several gigabytes in size, loading it directly from cloud storage (rather than re-downloading it in every session) and increasing the notebook kernel's I/O data-rate limit are both practical necessities rather than optional optimizations when working with the full pretrained release.
 
 \FloatBarrier
 \subsection{Case Study: GloVe Embeddings for Scientific Literature Retrieval}
@@ -1251,7 +1232,7 @@ Let \(G(w)\) denote the set of character \(n\)-grams associated with word \(w\).
 
 In Equation~\ref{eq:ch8-restored-05}, \(\boldsymbol{z}_g\) denotes the learned embedding of character \(n\)-gram \(g\), and \(G(w)\) is the collection of subword units assigned to word \(w\). Summation of their vectors shares parameters across related spellings and allows a representation to be constructed for an infrequent word even when a reliable whole-word estimate is unavailable. \cite{Bojanowski:2017} If \texttt{cardiomyopathy} is rare, its subword fragments may still overlap with other biomedical terms containing \texttt{cardio}, \texttt{myo}, or \texttt{pathy}. This means that information can be shared among related forms even when the full word occurs infrequently. In scientific and technical corpora, where new terms are constantly introduced, this property is not optional. It is central to robust representation learning.
 
-FastText also clarifies the relationship between tokenization and embeddings. A word-level model treats tokenization as a preprocessing step and then learns a vector for each token. A subword model makes token-internal structure part of the representation. The difference matters in morphologically rich languages and in technical corpora where prefixes, suffixes, roots, hyphenated forms, Greek letters, numbers, and abbreviations carry meaning. Biomedical and engineering language are full of such patterns. A representation system that ignores them discards useful information before learning begins.
+FastText also clarifies the relationship between tokenization and embeddings. A word-level model treats tokenization as a preprocessing step and then learns a vector for each token. A subword model makes token-internal structure part of the representation. The difference matters in morphologically rich languages and in technical corpora where prefixes, suffixes, roots, hyphenated forms, Greek letters, numbers, and abbreviations carry meaning. Biomedical and engineering language are full of such patterns. A representation system that ignores them discards useful information before learning begins. The same motivation lies behind the subword tokenizers used by modern foundation models (byte-pair encoding, WordPiece, SentencePiece), which keep the vocabulary to a fixed size while still being able to represent any string of text.
 
 The advantages of FastText should be understood alongside its limitations. It improves rare-word and out-of-vocabulary representation, but it remains a static embedding method. A word receives the same representation across contexts, even when the word is polysemous. It can infer a vector for an unseen form from its subword fragments, but it does not understand the new term in the deeper contextual sense later achieved by contextual encoders. For this reason, FastText is best understood as a crucial bridge from static embeddings to modern subword-aware foundation models rather than as a replacement for contextual language modeling. Figure~\ref{fig:fasttext_subword} summarizes fastText subword representation.
 
@@ -1261,8 +1242,6 @@ The advantages of FastText should be understood alongside its limitations. It im
 \caption{Computational illustration accompanying the discussion of subword composition. The illustration is generated from a deterministic pedagogical numerical example and does not report measured benchmark performance.}
 \label{fig:fasttext_subword}
 \end{figure}
-
-Table~\ref{tab:nlp1_embedding_comparison} compares the training corpus scale used for the standard publicly released pretrained embeddings of each method discussed above.
 
 \begin{table}[t]
 \centering
@@ -1280,7 +1259,7 @@ FastText & Common Crawl & 600 billion tokens & 2 million & 300 \\
 \end{tabular}
 \end{table}
 
-These figures, drawn directly from each project's official released model documentation \cite{Mikolov:2013,Pennington:2014,Bojanowski:2017}, illustrate a point easy to overlook: all three methods converge on essentially the same embedding dimensionality (300) and vocabulary scale (2--3 million words) despite using entirely different training objectives--local predictive context for Word2Vec, global co-occurrence statistics for GloVe, and subword-augmented predictive context for FastText. The methods differ in \emph{how} they learn from text, not in the scale of representation they ultimately produce.
+Table~\ref{tab:nlp1_embedding_comparison} lists the training corpus, vocabulary size and dimensionality of the standard pretrained release of each method, as given in each project's model documentation \cite{Mikolov:2013,Pennington:2014,Bojanowski:2017}. The three releases ended up at the same dimensionality (300) and similar vocabularies (2--3 million words), even though their objectives differ: local predictive context for Word2Vec, global co-occurrence statistics for GloVe, and predictive context with subword units for FastText. The methods differ in \emph{how} they learn from text, not in the scale of representation they ultimately produce.
 
 \FloatBarrier
 
@@ -1319,9 +1298,6 @@ print(model.wv["newcardiomyopathyterm"][:5])
 \end{lstlisting}
 \FloatBarrier
 
-FastText's subword approach connects directly to morphology, rare-vocabulary handling, multilingual processing, biomedical terminology, and the subword tokenization schemes (Byte-Pair Encoding, WordPiece, SentencePiece) that modern foundation models use for a related purpose: bounding vocabulary size while still representing arbitrary text.
-
-\FloatBarrier
 \subsection{Case Study: FastText Subword Embeddings for Rare Biomedical Vocabulary}
 \label{sec:case_fasttext_ncbi}
 
@@ -1360,7 +1336,6 @@ For a sequence \(w_1,\ldots,w_N\), the chain rule gives
 P(w_1,\ldots,w_N)=\prod_{i=1}^{N}P(w_i\mid w_1,\ldots,w_{i-1}).
 \label{eq:ch8-restored-06}
 \end{equation}
-
 Equation~\ref{eq:ch8-restored-06} follows the probability chain rule and is exact; it does not yet assume any finite context window. Approximate language models impose additional restrictions on these conditional distributions.
 
 This expression is exact but not directly estimable from finite corpora. Classical \(n\)-gram models impose a Markov approximation,
@@ -1383,12 +1358,11 @@ H(P)=-\sum_x P(x)\log P(x),
 
 Equation~\ref{eq:ch8-restored-08} gives the entropy of the underlying symbol distribution and measures its average uncertainty. The logarithm base determines whether this uncertainty is expressed in bits or nats.
 
-while cross entropy measures the average surprise of a model distribution \(Q\) when data are drawn from \(P\),
+Cross entropy measures the average surprise of a model distribution \(Q\) when data are drawn from \(P\):
 \begin{equation}
 H(P,Q)=-\sum_x P(x)\log Q(x).
 \label{eq:ch8-restored-09}
 \end{equation}
-
 Equation~\ref{eq:ch8-restored-09} evaluates a model distribution against the data distribution. Its difference from the data entropy equals the Kullback--Leibler divergence when the distributions meet the usual support conditions.
 
 Perplexity is the exponential of cross entropy and can be interpreted as the effective number of choices available to the model. If the average cross entropy is low, the model assigns high probability to observed language. If it is high, the model is surprised by the evaluation corpus. Perplexity remains useful, but it is not a complete evaluation of usefulness, factuality, reasoning, retrieval quality, or domain performance. Table~\ref{tab:nlp1_lm_methods} summarizes perplexity by n-gram order on Wall Street Journal text, using the published historical evaluation rather than measurements obtained in this chapter.
@@ -1454,10 +1428,7 @@ print("Perplexity:", perplexity)
 \end{lstlisting}
 \FloatBarrier
 
-A complete treatment of statistical language modeling connects the chain-rule derivation, the Markov approximation, the sparsity problem, multiple smoothing strategies, and the entropy, cross-entropy, and perplexity evaluation metrics into a single coherent narrative--and, as developed later in this chapter, these same cross-entropy training objectives reappear directly as the loss function underlying transformer and large-language-model training, connecting classical statistical language modeling to its modern neural successors rather than treating them as unrelated topics.
-
-
-The empirical behavior of a statistical language model depends on its event definition and evaluation protocol. Changing sentence-boundary markers, unknown-word handling, or the vocabulary cut-off changes the sample space over which conditional probabilities are normalized, so perplexity values are not comparable without those decisions. Even with an identical order $n$, models trained with additive smoothing, interpolated Kneser--Ney, or modified absolute discounting allocate different probability mass to unseen continuations. The smoothing choice should therefore be reported alongside training-corpus size and held-out token count \cite{Jurafsky:2025}.
+The cross-entropy used here to evaluate $n$-gram models reappears later in the chapter as the training loss of neural and transformer language models, so the evaluation choices discussed below carry over to them directly. The empirical behavior of a statistical language model depends on its event definition and evaluation protocol. Changing sentence-boundary markers, unknown-word handling, or the vocabulary cut-off changes the sample space over which conditional probabilities are normalized, so perplexity values are not comparable without those decisions. Even with an identical order $n$, models trained with additive smoothing, interpolated Kneser--Ney, or modified absolute discounting allocate different probability mass to unseen continuations. The smoothing choice should therefore be reported alongside training-corpus size and held-out token count \cite{Jurafsky:2025}.
 
 A conventional backoff model should be compared with a unigram baseline and at least one lower-order interpolated model on the same test corpus. This reveals whether improved likelihood is attributable to longer contexts or merely to a different vocabulary and segmentation policy. In domains such as biomedical abstracts, rare symbols and multiword expressions can create unusually large out-of-vocabulary effects; a word-level model may therefore appear worse than a subword model even when both use the same underlying documents. The distinction is a property of the tokenization and probability model jointly, not a universal ranking of algorithms.
 
@@ -1570,43 +1541,37 @@ Embedded Language Model (ELMo), developed by AI2 and the University of Washingto
 
 \subsection{BERT} 
 \label{bert}
-Bidirectional Encoder Representations from Transformers (BERT) is \enquote{designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right in all layers.} \cite{Devlin:2019}  BERT can generate contextualized embeddings by capture the meaning of the words based on its context as well as generate embeddings for entire sentences.  BERT is basically a trained transformer encoder stack.   There are two BERT model sizes, BERT Base which is 12 encoded layers and BERT Large which has 24 encoded layers.  These models also use large single-layer feedforward-networks (768 and 1024 hidden units, respectively) and attention heads (12 and 16, respectively).  
+Bidirectional Encoder Representations from Transformers (BERT) is \enquote{designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right in all layers.} \cite{Devlin:2019} Its output is a set of contextual embeddings: the vector for a word depends on the sentence it appears in, so \emph{bank} receives different vectors in a sentence about rivers and in one about loans. Architecturally, BERT is a stack of transformer encoder layers, each of which applies multi-head self-attention followed by a position-wise feed-forward network. BERT-Base has 12 layers, a hidden size of 768 and 12 attention heads (110 million parameters); BERT-Large has 24 layers, a hidden size of 1{,}024 and 16 heads (340 million parameters). The inner dimension of the feed-forward network is four times the hidden size, 3{,}072 and 4{,}096 respectively.
 
-	Each encoded layer applies self-attention and passes its result through the feedforward network, and then passes it to the next encoder in the stack. Google Search is powered by BERT.    BERT can be used to classify a single piece of text such an email message.  For instance, a sentence in an email can be processed by BERT which uses a classifier to determine whether it is spam or not.  The classifier such as a feed-forward neural network is trained using fine turning.   BERT can be used in sentiment analysis and fact checking where a sentence is classified as \enquote{True} (\enquote{Correct}) or \enquote{False} (\enquote{Incorrect}).
+The input is split into WordPiece tokens. A special classification token, [CLS], is placed at the start, and a separator token, [SEP], marks the end of each segment, so that two sentences can be given to the model together. Each token is represented as the sum of a token embedding, a segment embedding that says which of the two sentences it belongs to, and a position embedding. Every input position produces an output vector of the hidden size, 768 for BERT-Base. For a task that labels a whole text, such as deciding whether an email is spam or whether a claim is supported, the output vector at [CLS] is passed to a small classifier. For a task that labels each token, such as named entity recognition, the output at every position is classified separately.
 
-	An input sentence is tokenized.   The first input token is supplied with a special Classification token specified as [CLS].  Blank spaces are specified as separators using [SEP]. Each input token position outputs a vector of size $\it{hidden\_size}$ (768 in BERT Base).  Each encoder output vector is then used as the input for a chosen classifier (feed-forward network with softmax)
-\begin{sloppypar} 
-	Pre-training BERT involves using a masked language model to obtain word embeddings (Masked LM training) or one can do next word/sentence prediction (Next Sentence Prediction) based on the context of the text or sentence.   The pre-training method to use depends on the tasks.   In a masked LM, one masks out a given percentage, typically 15\%, of the input words, and then predict the masked words.  The mask missing words are masked with multi-head attention. Too little masking is too expensive to train while too much masking is not enough context.   Masked LM BERT models takes slightly longer to converge than BERT left-to-right word prediction training because the model predicts 15\% of the masked words instead of 100\%.   Increasing the number of transfomer parameters and thus LM model size helps with improving accuracy. 
+BERT is pre-trained on two tasks at once, masked language modeling and next-sentence prediction \cite{Devlin:2019}. In masked language modeling, 15\% of the input tokens are selected at random and the model has to predict them from the rest of the sequence. Because attention runs in both directions, the prediction can use the words on both sides of a gap, which a left-to-right language model cannot do. The price is that only the selected positions contribute to the loss, so masked training converges somewhat more slowly than left-to-right training, which learns from every position. A second difficulty is that the [MASK] token never appears in fine-tuning data. To reduce the mismatch, a selected token is replaced by [MASK] 80\% of the time, by a random token 10\% of the time, and left unchanged the remaining 10\%. In the original experiments, larger models were consistently more accurate on the downstream tasks tested.
 
-	One issue is that mask tokens are never seen during fine-tuning.  One solution is that instead of replacing a target word with [MASK] 100\% of the time, one can replace the target word with [MASK] 80\% of the time, replace it with a random word 10\% of the time, and keep the word the same 10\% of the time.
-
-	 For instance, a masked LM would predict the words in the following sentence: 
-
-	\textit{Once upon a time, there was a [MASK] who lived in a little [MASK] with her mother and [MASK], right next to a deep forest.}     
+\begin{sloppypar}
+As an example of the masked task, consider the input
+\begin{quote}
+\textit{Once upon a time, there was a [MASK] who lived in a little [MASK] with her mother and [MASK], right next to a deep forest.}
+\end{quote}
+A well-trained model should fill the gaps with \emph{girl}, \emph{house} and \emph{father}, and context on both sides of each gap points it there. The pronoun \emph{her}, which comes after the first gap, suggests a female subject; \emph{little} before the second gap favors a modest dwelling; and \emph{mother and} makes \emph{father} a likely completion of the third. Other fillers are possible, such as \emph{princess} and \emph{castle}, but they fit the context less well, since a castle is rarely described as little, and a trained model gives them lower probability.
 \end{sloppypar}
-\begin{sloppypar} 
 
-	A correct predicted sentence would be: Once upon a time, there was a $\it{girl}$ who lived in a little $\it{house}$ with her mother and $\it{father}$, right next to a deep forest.   
-
-	Because BERT is bidirectional, it can be trained to learn that the word $\it{her}$, which occurs after the first mask, is a pronoun that refers is a female, that fathers typically are paired with mothers, and that people live in houses surrounded by forests.  Thus, the main subject of the sentence must be female.  Based on the context, BERT would predict that the first mask is $\it{girl}$ since a $\it{girl}$ is a female person, has a mother and father, and lives in a house.   While other possible words could be predicted such a $\it{princess}$ in the first mask and $\it{castle}$ in the second mask, such words would not be as likely to be predicted as the correct words.   For instance, a $\it{castle}$ is not little and a $\it{princess}$ usually does not live in a little house. Thus, these other possible words have lower numeric vector embedding values with the contextual word $\it{little}$.  
-\end{sloppypar} 
-
-	There are two parts of BERT training.  The first is preprocessing and the second is encoding using the training model.   The pre-trained BERT can be fine-tuned with just on additional output layer.  Each token in the input is represented as the sum of three embeddings, a token embedding, a segment embedding (the sentence the token belongs to), and a position embedding (the position number in the input).  Figure \ref{fig:31} contrasts causal and bidirectional attention visibility, a fundamental distinction between decoder-style and encoder-style language models.
+Pre-training is what makes BERT cheap to adapt. After pre-training, one task-specific output layer is added and all parameters are updated on a comparatively small labeled dataset, and this fine-tuning step is enough for most classification, tagging and question-answering tasks \cite{Devlin:2019}. The masked objective depends on bidirectional attention. Figure~\ref{fig:31} contrasts the causal mask of a decoder-style model, in which each position can attend only to itself and earlier positions, with the full mask of an encoder such as BERT, in which every position can attend to the whole input.
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.64\linewidth]{Figures/nlp1_fig11_scientific.pdf}
 \caption{Attention visibility masks for autoregressive decoder and bidirectional encoder models. Panel (a) shows the lower-triangular causal mask, in which each query can access only current and preceding key positions. Panel (b) shows the full bidirectional visibility mask, in which each query can access every nonpadding key position. Colored cells denote permitted query--key connections; these are exact structural masks, not learned attention weights or benchmark measurements.}
 \label{fig:31}
 \end{figure}
-	BERT can learn relationships between sentences by predicting whether Sentence B is actually a sentence that proceeds Sentence A, or a random sentence by labeling Sentence B with a 0 if it is the next sentence or 1 if it is not the next sentence during training.   For instance, if Sentence A is the correct predicted sentence above, then BERT can learn that Sentence B is more plausibly to be
+In next-sentence prediction the model receives two sentences, A and B. Half the time B is the sentence that actually follows A in the training corpus, and half the time it is a sentence drawn at random; the model predicts which case it is from the output at [CLS]. If A is the completed sentence above, the model should judge
+\begin{quote}
+\textit{Like all children, the girl was full of curiosity and full of life.}
+\end{quote}
+a more plausible continuation than
+\begin{quote}
+\textit{Industrial pollution has impacted the quality of air we breathe.}
+\end{quote}
+because the first sentence continues the subject that A introduced and the second does not.
 
-	\textit{Like all children, the girl was full of curiosity and full of life.}
-
-than the sentence
-
-	\textit{Industrial pollution has impacted the quality of air we breathe.}
-
-due to the bidirectional training that provides context from the words in Sentence A.
 	Figure~\ref{fig:18} compares four task-specific readout structures that can be attached to a contextual encoder: sequence classification, token tagging, extractive question answering, and sentence-pair classification. These formulations are evaluated on datasets such as CoLA, SST-2, MNLI, MRPC, QQP, and SQuAD, with the task head and evaluation metric chosen to match the prediction target.
 \begin{figure}[!htb]
 \centering
@@ -2004,7 +1969,6 @@ Precision, recall, and F1 define the core evaluation framework:
 Precision=\frac{TP}{TP+FP},\qquad Recall=\frac{TP}{TP+FN},\qquad F_1=2\frac{Precision\cdot Recall}{Precision+Recall}.
 \label{eq:ch8-restored-10}
 \end{equation}
-
 Equation~\ref{eq:ch8-restored-10} defines precision, recall and their harmonic mean from counts of true positives, false positives and false negatives. Those counts depend on what is allowed to count as a match. Exact span matching, used throughout this chapter, gives no credit to a prediction that is off by one token, while relaxed or token-level matching can make the same system look considerably better. A reported F1 is only interpretable alongside its matching rule and its averaging convention (micro-averaged over mentions, or macro-averaged over documents or types).
 
 These metrics must be reported separately for entity boundaries, entity types, links, relations, and events. A system can have high entity recognition performance but poor relation extraction performance. A biomedical graph can contain many correct disease mentions while still failing to link them to standard identifiers. A UAV operational repository can retrieve relevant reports while still failing to extract the corrective action associated with an anomaly. Evaluation must therefore track each stage of the pipeline rather than reporting only a final graph.
@@ -2173,7 +2137,6 @@ ASR system quality is measured by Word Error Rate (WER), the edit distance betwe
 \mathrm{WER}=\frac{S+D+I}{N},
 \label{eq:ch8-existing-15}
 \end{equation}
-
 where $S$, $D$, and $I$ are the substitution, deletion, and insertion counts and $N$ is the reference word count. Equation~\ref{eq:ch8-existing-15} counts transcription edit operations per reference word. WER is directly analogous to the BLEU metric developed earlier for machine translation in that both quantify sequence-level correctness against a reference, though WER penalizes any deviation whereas BLEU rewards n-gram overlap more permissively--a reasonable difference given that a transcription task has an essentially unique correct answer, while a translation typically admits multiple equally valid phrasings.
 
 
@@ -2217,26 +2180,22 @@ ChatGPT, developed by OpenAI, is a conversational assistant built on OpenAI's GP
 
     It has been shown to be very powerful for text completion, question-answering, translating other languages into English, and understanding reference of pronoun \cite{Zong:2022}. In traditional NLP, pre-training and fine-tuning tasks are used in models like ELMo, BERT, and RoBERTA.   ELMo uses 1 billion training tokens, BERT has 3.3 billion training tokens, an RoBERTa has approximately 30 billion training tokens.  These models use pre-training on a large corpus of texts.  They then use fine-tuning in which the model is trained via repeated gradient updates using a large corpus of example tasks.   
 
-    In contrast, in zero-shot learning, the model predicts the answer given only a natural language description of the task.  No gradient updates are performed.    In one-shot learning, in addition to the task description, the model sees an example of the task.   In few-shot learning, in addition to the task description, the model sees a few examples of the task.  No gradient updates are performed in zero-, one-shot, or two-shot learning.
+    In contrast, in zero-shot learning, the model predicts the answer given only a natural language description of the task.  No gradient updates are performed.    In one-shot learning, in addition to the task description, the model sees an example of the task.   In few-shot learning, in addition to the task description, the model sees a few examples of the task.  No gradient updates are performed in zero-, one- or few-shot learning.
 
     %GPT-4 is pretrained using both publicly available data (Internet data) and data licensed from third-parties.  
     GPT-4 has been pre-trained on a variety of publicly available texts, web pages, as well as data licensed from third parties and has knowledge about a variety of programming languages.  
-    The model was then fine-turned using Reinforcement Learning from Human Feedback (RLHF) \cite{Christiano:2017}.    
+    The model was then fine-tuned using Reinforcement Learning from Human Feedback (RLHF) \cite{Christiano:2017}.    
 
     ChatGPT interacts with users in a conversational way via text and prompts in a way that is similar to how a human might respond.  ChatGPT can perform tasks such as answering questions, translating text, text classification, next token prediction, summarization and generating content.  Thus, ChatGPT has various applications in machine translation, content creation, and natural language processing tasks.  
 
-    GPT-4 can generate human like-text and can outperform other LM SOTA models and prior GPT versions on numerous benchmark datasets including  TruthfulQA, HellaSwag (common sense reasoning about everyday events), AI2 Reasoning Challenge (ARC) (grade-school multiple choice science questions), HumanEval (Python coding tasks), and GSM-8K (grade-school mathematics questions) evaluated few-shot \cite{OpenAI:2023}  
-
-    GPT-4 accepts prompts consisting of both images and text so that GPT-4 can perform vision or language tasks.  Figure \ref{fig:gpt4} illustrates GPT-4's visual input capability.
+    GPT-4 outperformed GPT-3.5 and other language models on many benchmarks, including TruthfulQA, HellaSwag (commonsense reasoning about everyday events), the AI2 Reasoning Challenge (grade-school multiple-choice science questions), HumanEval (Python coding) and GSM8K (grade-school mathematics) \cite{OpenAI:2023}. It also accepts images as well as text in its prompts, so it can answer questions about photographs, diagrams and screenshots. Figure~\ref{fig:gpt4} is a schematic of how a multimodal model can relate language tokens to visual features; its alignment values are illustrative, not measured.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.83\linewidth]{Figures/nlp1_fig18_scientific.pdf}
 \caption{Illustrative multimodal text-to-visual-feature alignment matrix. Each row represents a language token and each column a scene, object, or motion feature. Alignment intensities are specified examples rather than measured transformer attention.}
 \label{fig:gpt4}
 \end{figure}
-    As shown, the prompt consists of a question about an image with multiple panels which GPT-4 is able to answer.
-
-    However, Despite it's popularity, ChatGPT has various limitations including having a limited context window, can make mistakes or provide responses that are not accurate (as illustrated in the second question in Figure \ref{fig:chatgpt}), generally lacks knowledge of events that have occurred after the vast majority of its pre-training data cuts off in September 2021, and does not learn from its experience.\footnote{\cite{OpenAI:2023}}  ChatGPT also has been shown to exhibit bias though improvements have been made to reduce it along with eliminating potential misuse by preventing answers to questions that could pose harm to others (e.g. how to create or obtain illegal or harmful products). 
+    Despite its popularity, ChatGPT has clear limitations. Its context window is limited, it can give answers that are wrong (as in the second question in Figure~\ref{fig:chatgpt}), it knows little about events after its pre-training data end (September 2021 for the model described in the GPT-4 technical report), and it does not learn from its own conversations.\footnote{\cite{OpenAI:2023}} It has also been shown to reproduce biases present in its training data. OpenAI has worked to reduce these biases and to make the model decline requests that could cause harm, such as instructions for obtaining illegal or dangerous products.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.83\linewidth]{Figures/nlp1_fig19_scientific.pdf}
