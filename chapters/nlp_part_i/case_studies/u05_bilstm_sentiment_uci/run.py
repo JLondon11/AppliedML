@@ -5,8 +5,8 @@ UCI Sentiment Labelled Sentences: 1,000 IMDb, 1,000 Yelp, 1,000 Amazon review se
 balanced binary labels. Protocols:
   in-domain      stratified 70/15/15 train/valid/test over all 3,000 sentences (seeded)
   cross-domain   leave-one-source-out: train on two sources (85/15 train/valid), test on the third
-Models: TF-IDF(1-2 gram)+LR; BiLSTM (embedding 100, hidden 64 per direction, masked mean
-pooling over valid positions, dropout 0.5), early stopping on validation loss; 3 seeds for
+Models: TF-IDF(1-2 gram)+LR; BiLSTM (embedding 100, hidden 64 per direction, sequences packed
+so that neither direction reads padding, mean pooling over valid positions, dropout 0.5), early stopping on validation loss; 3 seeds for
 the BiLSTM (mean and SD reported). Interpretability: occlusion attribution (change in
 P(positive) when each token is replaced by <unk>) for test sentences.
 """
@@ -45,9 +45,18 @@ def load():
     return pd.DataFrame(rows)
 
 
+POOLING = ("packed_masked", "padded_masked", "padded_unmasked")
+
+
 class BiLSTM(nn.Module):
-    def __init__(self, V, emb=100, hid=64):
+    """pooling: packed_masked (default; sequences packed so neither direction reads padding, mean over
+    valid positions), padded_masked (LSTM runs over the padding, mean over valid positions only) or
+    padded_unmasked (LSTM runs over the padding, mean over all positions). The last two exist only for
+    masking_experiment.py."""
+    def __init__(self, V, emb=100, hid=64, pooling="packed_masked"):
         super().__init__()
+        assert pooling in POOLING
+        self.pooling = pooling
         self.emb = nn.Embedding(V, emb, padding_idx=0)
         self.lstm = nn.LSTM(emb, hid, batch_first=True, bidirectional=True)
         self.drop = nn.Dropout(0.5)
@@ -55,8 +64,18 @@ class BiLSTM(nn.Module):
 
     def forward(self, x):
         mask = (x != 0).float().unsqueeze(-1)
-        H, _ = self.lstm(self.drop(self.emb(x)))
-        pooled = (H * mask).sum(1) / mask.sum(1).clamp(min=1)  # masked mean over valid positions
+        e = self.drop(self.emb(x))
+        if self.pooling == "packed_masked":
+            lengths = mask.squeeze(-1).sum(1).clamp(min=1).long().cpu()
+            packed = nn.utils.rnn.pack_padded_sequence(e, lengths, batch_first=True, enforce_sorted=False)
+            H, _ = self.lstm(packed)
+            H, _ = nn.utils.rnn.pad_packed_sequence(H, batch_first=True, total_length=x.size(1))
+        else:
+            H, _ = self.lstm(e)
+        if self.pooling == "padded_unmasked":
+            pooled = H.mean(1)
+        else:
+            pooled = (H * mask).sum(1) / mask.sum(1).clamp(min=1)  # masked mean over valid positions
         return self.out(self.drop(pooled)).squeeze(-1)
 
 
@@ -68,11 +87,11 @@ def encode(texts, stoi, L=40):
     return torch.tensor(X)
 
 
-def train_bilstm(tr, va, seed):
+def train_bilstm(tr, va, seed, pooling="packed_masked"):
     torch.manual_seed(seed)
     c = Counter(w for t in tr.text for w in TOK.findall(t.lower()))
     stoi = {w: i + 2 for i, w in enumerate([w for w, n in c.items() if n >= 1])}
-    model = BiLSTM(len(stoi) + 2)
+    model = BiLSTM(len(stoi) + 2, pooling=pooling)
     opt = torch.optim.Adam(model.parameters(), lr=2e-3)
     lossf = nn.BCEWithLogitsLoss()
     Xtr, ytr = encode(tr.text, stoi), torch.tensor(tr.label.values, dtype=torch.float32)
@@ -155,7 +174,7 @@ def main():
             f.write(json.dumps({"text": r.text, "source": r.source, "label": int(r.label), "p_positive": base, "tokens": words, "occlusion_delta": deltas}) + "\n")
     write_json(HERE / "results/metrics.json", {
         "dataset": "UCI Sentiment Labelled Sentences (Kotzias et al., 2015): IMDb, Yelp, Amazon, 1,000 each",
-        "model": {"embedding": 100, "hidden_per_direction": 64, "pooling": "masked mean", "dropout": 0.5, "optimizer": "Adam 2e-3",
+        "model": {"embedding": 100, "hidden_per_direction": 64, "pooling": "masked mean over packed sequences", "dropout": 0.5, "optimizer": "Adam 2e-3",
                   "batch": 32, "max_epochs": 30, "patience": 5, "max_len": 40, "seeds": seeds},
         "results": res, "environment": environment(),
     })

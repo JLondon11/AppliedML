@@ -1,0 +1,665 @@
+{
+  "protocol": "in-domain split of run.py; BiLSTM hyperparameters of run.py; pooling varied",
+  "seeds": [
+    1729,
+    1730,
+    1731
+  ],
+  "test_n": 450,
+  "accuracy": {
+    "packed_masked": [
+      0.7755555555555556,
+      0.8044444444444444,
+      0.82
+    ],
+    "padded_masked": [
+      0.8177777777777778,
+      0.8022222222222222,
+      0.8111111111111111
+    ],
+    "padded_unmasked": [
+      0.7177777777777777,
+      0.7533333333333333,
+      0.7555555555555555
+    ]
+  },
+  "accuracy_mean": {
+    "packed_masked": 0.7999999999999999,
+    "padded_masked": 0.8103703703703703,
+    "padded_unmasked": 0.7422222222222222
+  },
+  "accuracy_sd": {
+    "packed_masked": 0.022553092366871575,
+    "padded_masked": 0.007804187965076153,
+    "padded_unmasked": 0.021198648920376578
+  },
+  "padding_share_per_batch": [
+    0.75,
+    0.6828125,
+    0.70234375,
+    0.67890625,
+    0.6875,
+    0.70625,
+    0.70625,
+    0.65234375,
+    0.70546875,
+    0.7296875,
+    0.74296875,
+    0.69375,
+    0.6953125,
+    0.66875,
+    0.71640625,
+    0.64140625,
+    0.72890625,
+    0.65234375,
+    0.6734375,
+    0.70390625,
+    0.71328125,
+    0.7515625,
+    0.7328125,
+    0.7609375,
+    0.665625,
+    0.72890625,
+    0.65703125,
+    0.68203125,
+    0.709375,
+    0.66796875,
+    0.675,
+    0.68515625,
+    0.67890625,
+    0.671875,
+    0.70859375,
+    0.65546875,
+    0.725,
+    0.725,
+    0.75,
+    0.7375,
+    0.72265625,
+    0.67578125,
+    0.69921875,
+    0.63984375,
+    0.68046875,
+    0.70703125,
+    0.70625,
+    0.68984375,
+    0.725,
+    0.67734375,
+    0.67578125,
+    0.68046875,
+    0.7078125,
+    0.6765625,
+    0.74296875,
+    0.7203125,
+    0.66015625,
+    0.6796875,
+    0.68984375,
+    0.715625,
+    0.66484375,
+    0.7359375,
+    0.66640625,
+    0.69453125,
+    0.75234375,
+    0.6837500000000001
+  ],
+  "padding_share_overall": 0.6981309523809525,
+  "first_batch": [
+    {
+      "text": "The plot simply rumbles on like a machine, desperately depending on the addition of new scenes.",
+      "source": "IMDb",
+      "label": 0,
+      "tokens": [
+        "the",
+        "plot",
+        "simply",
+        "rumbles",
+        "on",
+        "like",
+        "a",
+        "machine",
+        "desperately",
+        "depending",
+        "on",
+        "the",
+        "addition",
+        "of",
+        "new",
+        "scenes"
+      ]
+    },
+    {
+      "text": "I live in the neighborhood so I am disappointed I won't be back here, because it is a convenient location.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "i",
+        "live",
+        "in",
+        "the",
+        "neighborhood",
+        "so",
+        "i",
+        "am",
+        "disappointed",
+        "i",
+        "won't",
+        "be",
+        "back",
+        "here",
+        "because",
+        "it",
+        "is",
+        "a",
+        "convenient",
+        "location"
+      ]
+    },
+    {
+      "text": "Wow very spicy but delicious.",
+      "source": "Yelp",
+      "label": 1,
+      "tokens": [
+        "wow",
+        "very",
+        "spicy",
+        "but",
+        "delicious"
+      ]
+    },
+    {
+      "text": "Jawbone Era is awesome too!",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "jawbone",
+        "era",
+        "is",
+        "awesome",
+        "too",
+        "!"
+      ]
+    },
+    {
+      "text": "The Wind and the Lion is well written and superbly acted.",
+      "source": "IMDb",
+      "label": 1,
+      "tokens": [
+        "the",
+        "wind",
+        "and",
+        "the",
+        "lion",
+        "is",
+        "well",
+        "written",
+        "and",
+        "superbly",
+        "acted"
+      ]
+    },
+    {
+      "text": "I don't think there are any redeeming qualities in this remake.",
+      "source": "IMDb",
+      "label": 0,
+      "tokens": [
+        "i",
+        "don't",
+        "think",
+        "there",
+        "are",
+        "any",
+        "redeeming",
+        "qualities",
+        "in",
+        "this",
+        "remake"
+      ]
+    },
+    {
+      "text": "Same problem as others have mentioned.",
+      "source": "Amazon",
+      "label": 0,
+      "tokens": [
+        "same",
+        "problem",
+        "as",
+        "others",
+        "have",
+        "mentioned"
+      ]
+    },
+    {
+      "text": "If only someone involved with it knew how to string together narrative!",
+      "source": "IMDb",
+      "label": 0,
+      "tokens": [
+        "if",
+        "only",
+        "someone",
+        "involved",
+        "with",
+        "it",
+        "knew",
+        "how",
+        "to",
+        "string",
+        "together",
+        "narrative",
+        "!"
+      ]
+    },
+    {
+      "text": "Provides good protection and looks classy, too.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "provides",
+        "good",
+        "protection",
+        "and",
+        "looks",
+        "classy",
+        "too"
+      ]
+    },
+    {
+      "text": "I could care less... The interior is just beautiful.",
+      "source": "Yelp",
+      "label": 1,
+      "tokens": [
+        "i",
+        "could",
+        "care",
+        "less",
+        "the",
+        "interior",
+        "is",
+        "just",
+        "beautiful"
+      ]
+    },
+    {
+      "text": "The range is very decent, I've been able to roam around my house with the phone in the living room with no reception/sound quality issues.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "the",
+        "range",
+        "is",
+        "very",
+        "decent",
+        "i've",
+        "been",
+        "able",
+        "to",
+        "roam",
+        "around",
+        "my",
+        "house",
+        "with",
+        "the",
+        "phone",
+        "in",
+        "the",
+        "living",
+        "room",
+        "with",
+        "no",
+        "reception",
+        "sound",
+        "quality",
+        "issues"
+      ]
+    },
+    {
+      "text": "It's a great item.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "it's",
+        "a",
+        "great",
+        "item"
+      ]
+    },
+    {
+      "text": "The bose noise cancelling is amazing, which is very important for a NYC commuter.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "the",
+        "bose",
+        "noise",
+        "cancelling",
+        "is",
+        "amazing",
+        "which",
+        "is",
+        "very",
+        "important",
+        "for",
+        "a",
+        "nyc",
+        "commuter"
+      ]
+    },
+    {
+      "text": "Once your food arrives it's meh.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "once",
+        "your",
+        "food",
+        "arrives",
+        "it's",
+        "meh"
+      ]
+    },
+    {
+      "text": "My fianc\u00e9 and I came in the middle of the day and we were greeted and seated right away.",
+      "source": "Yelp",
+      "label": 1,
+      "tokens": [
+        "my",
+        "fianc",
+        "and",
+        "i",
+        "came",
+        "in",
+        "the",
+        "middle",
+        "of",
+        "the",
+        "day",
+        "and",
+        "we",
+        "were",
+        "greeted",
+        "and",
+        "seated",
+        "right",
+        "away"
+      ]
+    },
+    {
+      "text": "2 thumbs up to this seller",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "2",
+        "thumbs",
+        "up",
+        "to",
+        "this",
+        "seller"
+      ]
+    },
+    {
+      "text": "clipping this to your belt will deffinitely make you feel like 50 cent's up-and-coming.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "clipping",
+        "this",
+        "to",
+        "your",
+        "belt",
+        "will",
+        "deffinitely",
+        "make",
+        "you",
+        "feel",
+        "like",
+        "50",
+        "cent's",
+        "up",
+        "and",
+        "coming"
+      ]
+    },
+    {
+      "text": "This device is great in several situations:1.)",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "this",
+        "device",
+        "is",
+        "great",
+        "in",
+        "several",
+        "situations",
+        "1"
+      ]
+    },
+    {
+      "text": "I don't think I'll be running back to Carly's anytime soon for food.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "i",
+        "don't",
+        "think",
+        "i'll",
+        "be",
+        "running",
+        "back",
+        "to",
+        "carly's",
+        "anytime",
+        "soon",
+        "for",
+        "food"
+      ]
+    },
+    {
+      "text": "The whole experience was underwhelming, and I think we'll just go to Ninja Sushi next time.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "the",
+        "whole",
+        "experience",
+        "was",
+        "underwhelming",
+        "and",
+        "i",
+        "think",
+        "we'll",
+        "just",
+        "go",
+        "to",
+        "ninja",
+        "sushi",
+        "next",
+        "time"
+      ]
+    },
+    {
+      "text": "Service is quick and friendly.",
+      "source": "Yelp",
+      "label": 1,
+      "tokens": [
+        "service",
+        "is",
+        "quick",
+        "and",
+        "friendly"
+      ]
+    },
+    {
+      "text": "Simply beautiful.",
+      "source": "IMDb",
+      "label": 1,
+      "tokens": [
+        "simply",
+        "beautiful"
+      ]
+    },
+    {
+      "text": "great...no problems at all!.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "great",
+        "no",
+        "problems",
+        "at",
+        "all",
+        "!"
+      ]
+    },
+    {
+      "text": "This one works and was priced right.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "this",
+        "one",
+        "works",
+        "and",
+        "was",
+        "priced",
+        "right"
+      ]
+    },
+    {
+      "text": "There are massive levels, massive unlockable characters... it's just a massive game.",
+      "source": "IMDb",
+      "label": 1,
+      "tokens": [
+        "there",
+        "are",
+        "massive",
+        "levels",
+        "massive",
+        "unlockable",
+        "characters",
+        "it's",
+        "just",
+        "a",
+        "massive",
+        "game"
+      ]
+    },
+    {
+      "text": "It ranks highly as a great noir-crime-drama, incredible performances by Belmondo and Lino Ventura.",
+      "source": "IMDb",
+      "label": 1,
+      "tokens": [
+        "it",
+        "ranks",
+        "highly",
+        "as",
+        "a",
+        "great",
+        "noir",
+        "crime",
+        "drama",
+        "incredible",
+        "performances",
+        "by",
+        "belmondo",
+        "and",
+        "lino",
+        "ventura"
+      ]
+    },
+    {
+      "text": "Still Waiting...... I'm sure this item would work well.. if I ever recieve it!",
+      "source": "Amazon",
+      "label": 0,
+      "tokens": [
+        "still",
+        "waiting",
+        "i'm",
+        "sure",
+        "this",
+        "item",
+        "would",
+        "work",
+        "well",
+        "if",
+        "i",
+        "ever",
+        "recieve",
+        "it",
+        "!"
+      ]
+    },
+    {
+      "text": "\" I love it.",
+      "source": "IMDb",
+      "label": 1,
+      "tokens": [
+        "i",
+        "love",
+        "it"
+      ]
+    },
+    {
+      "text": "Very good, though!",
+      "source": "Yelp",
+      "label": 1,
+      "tokens": [
+        "very",
+        "good",
+        "though",
+        "!"
+      ]
+    },
+    {
+      "text": "I will not return.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "i",
+        "will",
+        "not",
+        "return"
+      ]
+    },
+    {
+      "text": "The fries were not hot, and neither was my burger.",
+      "source": "Yelp",
+      "label": 0,
+      "tokens": [
+        "the",
+        "fries",
+        "were",
+        "not",
+        "hot",
+        "and",
+        "neither",
+        "was",
+        "my",
+        "burger"
+      ]
+    },
+    {
+      "text": "Happy so far!.",
+      "source": "Amazon",
+      "label": 1,
+      "tokens": [
+        "happy",
+        "so",
+        "far",
+        "!"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "c6d5718a4c9dd8afab12d7f0889893a847112437"
+  }
+}

@@ -171,6 +171,15 @@ def u05():
     put("u05", "medlen", f"{vo['median_tokens']:.0f}"); put("u05", "iqr", f"{vo['iqr_tokens'][0]:.0f}--{vo['iqr_tokens'][1]:.0f}")
     for k, v in vo["token_coverage_by_other_sources"].items():
         put("u05", f"cov_{k.lower()}", pct(v, 0))
+    R = [json.loads(l) for l in open(CS / "u05_bilstm_sentiment_uci/results/occlusion_attributions.jsonl")]
+    occ = lambda i, w: dict(zip(R[i]["tokens"], R[i]["occlusion_delta"]))[w]
+    put("u05", "occ_melville_p", f(R[196]["p_positive"], 2)); put("u05", "occ_melville_best", f(occ(196, "best"), 2)); put("u05", "occ_melville_up", f(-occ(196, "up"), 2))
+    put("u05", "occ_foreigner_not", f(-occ(241, "not"), 2)); put("u05", "occ_verygood_not", f(-occ(257, "not"), 2)); put("u05", "occ_verygood_good", f(occ(257, "good"), 2))
+    mk = json.loads((CS / "u05_bilstm_sentiment_uci/results/masking_experiment.json").read_text())
+    for k, short in (("packed_masked", "packed"), ("padded_masked", "padmask"), ("padded_unmasked", "padnomask")):
+        put("u05", f"mask_{short}", f(mk["accuracy_mean"][k])); put("u05", f"mask_{short}_sd", f(mk["accuracy_sd"][k]))
+    put("u05", "pad_share", pct(mk["padding_share_overall"], 0))
+    put("u05", "pad_min", pct(min(mk["padding_share_per_batch"]), 0)); put("u05", "pad_max", pct(max(mk["padding_share_per_batch"]), 0))
     table("u05", "Sentence-level sentiment accuracy on the UCI Sentiment Labelled Sentences \\cite{Kotzias:2015}. BiLSTM: mean $\\pm$ SD over three seeds. Leave-one-source-out rows train on the other two sources. New experimental results.",
           "tab:bilstm_sentiment", "@{}lccc@{}", "Protocol & Test sentences & TF--IDF + LR & BiLSTM", rows)
 

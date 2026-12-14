@@ -1779,18 +1779,11 @@ Short opinionated texts are everywhere in practice: product reviews, survey comm
 
 \paragraph{Problem.} Single sentences are harder to classify than whole reviews in one respect. A sentence offers few words, so a classifier cannot average out a misleading one, and the meaning often turns on how a few words combine, as in \emph{not very good}. A classifier is also rarely used only on the kind of text it was trained on, so a model built on reviews from one source has to cope with another source's vocabulary.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.68\linewidth]{Figures/nlp1_fig14_scientific.pdf}
-\caption{Mini-batch masking for variable-length token sequences. The matrix distinguishes valid token locations (teal) from right-padded locations (light gray) across five sequences with unequal lengths; masked positions are excluded from pooling and from the loss.}
-\label{fig:batch}
-\end{figure}
-
 \paragraph{Objective.} The objective is to find out whether a model that reads word order has an advantage over a bag-of-words baseline on short review sentences, both within the review sources it was trained on and on a source it has never seen. A bidirectional LSTM \cite{Hochreiter:1997} reads each sentence in both directions, so the representation of every token reflects its left and right context. That is attractive for sentiment, because the meaning of \emph{good} depends on whether \emph{not} or \emph{very} came before it. To see whether the architecture delivers on that promise with realistic amounts of data, we train it on the UCI Sentiment Labelled Sentences \cite{Kotzias:2015}. The dataset has 1,000 single-sentence reviews from each of three sources: IMDb movie reviews, Yelp restaurant reviews and Amazon product reviews, each balanced between positive and negative. The sentences are short, with a median of \Res{u05}{medlen} tokens (interquartile range \Res{u05}{iqr}), and the three sources use noticeably different vocabulary.
 
-\paragraph{Models.} Listing~\ref{lst:nlp1_classification_model} gives the model exactly as it was run. Tokens are embedded in 100 dimensions and passed through a single-layer BiLSTM with 64 hidden units per direction. The hidden states are then averaged over the valid positions only, using the mask from Figure~\ref{fig:batch}, and mapped to one logit. Taking the mean rather than the final hidden state keeps a long run of padding from washing out the signal, and it gives every word a direct path to the output. Training uses Adam with a learning rate of $2\times10^{-3}$, batches of 32 and binary cross-entropy, with early stopping on validation loss and a patience of five epochs.
+\paragraph{Models.} Listing~\ref{lst:nlp1_classification_model} gives the model exactly as it was run. Tokens are embedded in 100 dimensions and passed through a single-layer BiLSTM with 64 hidden units per direction. Every sentence is padded with zeros to 40 tokens, and the sequences are packed before they enter the LSTM, so that neither direction reads the padding. The hidden states are then averaged over the valid positions only and mapped to one logit. Averaging rather than taking the final hidden state gives every word a direct path to the output. Training uses Adam with a learning rate of $2\times10^{-3}$, batches of 32 and binary cross-entropy, with early stopping on validation loss and a patience of five epochs.
 
-\begin{lstlisting}[caption={Bidirectional LSTM sentence classifier with masked mean pooling, excerpted from \texttt{u05\_bilstm\_sentiment\_uci/run.py}.},label={lst:nlp1_classification_model}]
+\begin{lstlisting}[caption={Bidirectional LSTM sentence classifier with packed sequences and masked mean pooling, excerpted from \texttt{u05\_bilstm\_sentiment\_uci/run.py}. The two padded variants that \texttt{masking\_experiment.py} compares are omitted.},label={lst:nlp1_classification_model}]
 class BiLSTM(nn.Module):
     def __init__(self, V, emb=100, hid=64):
         super().__init__()
@@ -1801,14 +1794,27 @@ class BiLSTM(nn.Module):
 
     def forward(self, x):
         mask = (x != 0).float().unsqueeze(-1)
-        H, _ = self.lstm(self.drop(self.emb(x)))
+        e = self.drop(self.emb(x))
+        lengths = mask.squeeze(-1).sum(1).clamp(min=1).long().cpu()
+        packed = nn.utils.rnn.pack_padded_sequence(
+            e, lengths, batch_first=True, enforce_sorted=False)
+        H, _ = self.lstm(packed)
+        H, _ = nn.utils.rnn.pad_packed_sequence(
+            H, batch_first=True, total_length=x.size(1))
         # masked mean over valid positions only
         pooled = (H * mask).sum(1) / mask.sum(1).clamp(min=1)
         return self.out(self.drop(pooled)).squeeze(-1)
 \end{lstlisting}
 \FloatBarrier
 
-The padding index is zero, so the mask is simply \texttt{x != 0}, and the \texttt{clamp} guards against an empty sequence, which would otherwise divide by zero. Note that the LSTM itself still runs over the padded positions. Because padding is on the right, the forward direction sees every real token before any padding, but the backward direction starts in the padding. Packing the sequences with \texttt{pack\_padded\_sequence} would remove that effect, at some cost in code clarity. The masked mean limits the damage, since padded outputs never reach the classifier.
+The padding index is zero, so the mask is simply \texttt{x != 0}, and the \texttt{clamp} guards against an empty sequence, which would otherwise divide by zero. Packing protects the backward direction. Because padding is on the right, the forward LSTM sees every real token before any padding, but without packing the backward LSTM would start at position 39 and read through the padding before reaching the last word. Figure~\ref{fig:batch} shows how much padding there is and what each safeguard is worth. Across the training batches, \Res{u05}{pad_share}\% of all positions are padding, between \Res{u05}{pad_min}\% and \Res{u05}{pad_max}\% in any one batch. Rerunning the in-domain experiment with the same three seeds shows that the mask is what matters. Running the LSTM over the padding but averaging only the valid positions gives an accuracy of \Res{u05}{mask_padmask}, within the seed-to-seed variation of the packed model's \Res{u05}{mask_packed}, whereas averaging over all 40 positions lowers it to \Res{u05}{mask_padnomask}. With so many empty positions, an unmasked mean mixes the sentence's states with the states the LSTM produces on padding, and the signal is diluted.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/u05_uci_padding_masking.pdf}
+\caption{Padding and masking in the BiLSTM sentiment model, UCI Sentiment Labelled Sentences. (a)~Integer token IDs for the first eight sentences of the first training batch (seed 1729), as the model receives them; 0 is padding, and every sentence is padded to 40 tokens. (b)~Share of padding positions in each training batch of 32 sentences; the dashed line is the share over all training sentences. (c)~In-domain test accuracy for three ways of handling padding, one point per seed, with the mean as a bar: packed sequences with a masked mean (the model used in this section), the LSTM run over the padding with a masked mean, and the LSTM run over the padding with a mean over all 40 positions. Generated by \texttt{u05\_bilstm\_sentiment\_uci/figure\_masking.py} from \texttt{masking\_experiment.py}. New experimental results.}
+\label{fig:batch}
+\end{figure}
 
 \paragraph{Metrics.} We evaluate two protocols. In the first, all 3,000 sentences are split 70/15/15 into training, validation and test sets, stratified by source and label (\Res{u05}{train}, \Res{u05}{valid} and \Res{u05}{test} sentences). The second asks how well the model transfers. It trains on two sources and tests on all 1,000 sentences of the third, which is the situation a team faces when a classifier built for one product line is applied to another. TF--IDF logistic regression on unigrams and bigrams is the baseline in both protocols. The BiLSTM is trained with three random seeds and we report the mean and standard deviation, since a small recurrent model on 2,000 sentences can vary noticeably from run to run. Accuracy is the measure in both protocols, because every evaluation set is balanced between positive and negative sentences. To see which words the BiLSTM relies on, we also compute occlusion attributions on test sentences: the change in predicted probability when a single token is replaced by the unknown token.
 
@@ -1825,9 +1831,9 @@ The cross-domain rows show a drop for both models, and it is largest for IMDb as
 \label{fig:figure2}
 \end{figure}
 
-Occlusion is a crude but honest way to ask what a trained model relies on. Replace one token with an unknown token, rerun the model, and record how much the prediction moves. Figure~\ref{fig:figure2}(a) shows the result for three test sentences. In \enquote{up there with the best of melville}, almost the entire positive prediction rests on \emph{best}. In the two negative sentences the model leans almost entirely on \emph{not}; removing that one word raises the probability of the positive class by about 0.8. The third sentence is the interesting one. Occluding \emph{good} in \enquote{not very good} pushes the prediction slightly \emph{negative}, which means the model treats \emph{good} as mildly positive here even though the phrase as a whole is negative. The BiLSTM has learned that \emph{not} signals a negative review. It has not learned to compose \emph{not} with what follows it, which is exactly the behavior its bidirectional context was supposed to provide.
+Occlusion is a crude but honest way to ask what a trained model relies on. Replace one token with an unknown token, rerun the model, and record how much the prediction moves. Figure~\ref{fig:figure2}(a) shows the result for three test sentences. In \enquote{up there with the best of melville}, which the model scores at \Res{u05}{occ_melville_p}, \emph{best} supports the positive prediction most: removing it lowers the probability by \Res{u05}{occ_melville_best}. The word \emph{up} works the other way, and removing it raises the probability by \Res{u05}{occ_melville_up}. In the two negative sentences the model leans most heavily on \emph{not}; removing that one word raises the probability of the positive class by \Res{u05}{occ_foreigner_not} and \Res{u05}{occ_verygood_not}. The third sentence is the interesting one. Occluding \emph{good} in \enquote{not very good} lowers the probability of the positive class by \Res{u05}{occ_verygood_good}, which means the model treats \emph{good} as positive here even though the phrase as a whole is negative. The BiLSTM has learned that \emph{not} signals a negative review. It has not learned to compose \emph{not} with what follows it, which is exactly the behavior its bidirectional context was supposed to provide.
 
-Panel~(b) puts the accuracy figures side by side. The seed-to-seed spread of the BiLSTM is small in-domain and large when IMDb is held out.
+Panel~(b) puts the accuracy figures side by side. The BiLSTM's accuracy varies by up to about three points from one seed to another, most when IMDb is held out, while the TF--IDF model gives the same result every time.
 
 \paragraph{Conclusion.} On these data the BiLSTM's access to word order does not pay off: it is less accurate than TF--IDF in-domain and on every held-out source, its results vary from seed to seed, and the occlusion analysis shows that it uses \emph{not} as a keyword rather than composing it with the words that follow. The practical lesson is the familiar one: on small datasets of short texts, start with a linear model and treat a recurrent model as something that must earn its place on validation data. Pretrained contextual encoders change the picture because they bring knowledge from far more text than any of these training sets contains, although, as the IMDb comparison in Section~\ref{moviereview} showed, a small pretrained model is not automatically better than a strong linear baseline either. The code, all seeds, and the per-sentence predictions and attributions are in \path{chapters/nlp_part_i/case_studies/u05_bilstm_sentiment_uci/}.
 

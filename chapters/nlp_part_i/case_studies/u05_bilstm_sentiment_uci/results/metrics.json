@@ -3,7 +3,7 @@
   "model": {
     "embedding": 100,
     "hidden_per_direction": 64,
-    "pooling": "masked mean",
+    "pooling": "masked mean over packed sequences",
     "dropout": 0.5,
     "optimizer": "Adam 2e-3",
     "batch": 32,
@@ -34,58 +34,58 @@
       "BiLSTM": {
         "runs": [
           {
-            "accuracy": 0.8177777777777778,
-            "auc": 0.8932148148148149,
+            "accuracy": 0.7755555555555556,
+            "auc": 0.8490271604938271,
             "accuracy_ci95": [
-              0.78,
-              0.8511111111111112
+              0.7377777777777778,
+              0.8133333333333334
             ],
-            "best_epoch": 7,
+            "best_epoch": 3,
             "seed": 1729
           },
           {
-            "accuracy": 0.8022222222222222,
-            "auc": 0.8757135802469136,
+            "accuracy": 0.8044444444444444,
+            "auc": 0.884483950617284,
             "accuracy_ci95": [
-              0.7622222222222222,
-              0.8377777777777777
+              0.7666111111111111,
+              0.84
             ],
             "best_epoch": 4,
             "seed": 1730
           },
           {
-            "accuracy": 0.8111111111111111,
-            "auc": 0.8877037037037038,
+            "accuracy": 0.82,
+            "auc": 0.8887308641975308,
             "accuracy_ci95": [
-              0.7755555555555556,
-              0.8444444444444444
+              0.7822222222222223,
+              0.8511111111111112
             ],
             "best_epoch": 5,
             "seed": 1731
           }
         ],
-        "accuracy_mean": 0.8103703703703703,
-        "accuracy_sd": 0.007804187965076153
+        "accuracy_mean": 0.7999999999999999,
+        "accuracy_sd": 0.022553092366871575
       }
     },
     "leave_one_source_out": {
       "IMDb": {
         "n_test": 1000,
         "TF-IDF + LR": 0.712,
-        "BiLSTM_mean": 0.6556666666666667,
-        "BiLSTM_sd": 0.049237519569260736
+        "BiLSTM_mean": 0.645,
+        "BiLSTM_sd": 0.03306055050963311
       },
       "Yelp": {
         "n_test": 1000,
         "TF-IDF + LR": 0.777,
-        "BiLSTM_mean": 0.7243333333333334,
-        "BiLSTM_sd": 0.012503332889007379
+        "BiLSTM_mean": 0.7206666666666667,
+        "BiLSTM_sd": 0.02706165799305975
       },
       "Amazon": {
         "n_test": 1000,
         "TF-IDF + LR": 0.783,
-        "BiLSTM_mean": 0.746,
-        "BiLSTM_sd": 0.016822603841260737
+        "BiLSTM_mean": 0.7526666666666667,
+        "BiLSTM_sd": 0.015044378795195691
       }
     }
   },
@@ -101,6 +101,6 @@
     "sacrebleu": "2.6.0",
     "matplotlib": "3.11.2",
     "pandas": "3.0.5",
-    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+    "repo_commit": "c6d5718a4c9dd8afab12d7f0889893a847112437"
   }
 }
