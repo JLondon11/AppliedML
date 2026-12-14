@@ -953,20 +953,21 @@ where $\boldsymbol{v}$ and $\hat{\boldsymbol{v}}$ are target and context vector 
 	As a result, the similarity of target words to others may be erroneous.  In NLP, we need to use models like BERT that can handle contextual meaning of words given that words can have more than one meaning depending on the context.   Thus, we need to train contextual representations on text corpus. 
     Cosine similarity can be used to determine how similar two word vectors are.   Values close to 1 are similar while values close to 0 are not.
 
-\subsection{Application: Prediction of the Dow Jones with News} 
+\subsection{Application: Prediction of the Dow Jones with News}
 
+Whether published news can forecast stock prices is one of the oldest questions in empirical finance. The efficient-market view holds that prices absorb public information so quickly that no trading rule built on it can earn reliable excess returns \cite{Fama:1970}. Against that, Tetlock found that pessimistic language in a daily \emph{Wall Street Journal} column predicted downward pressure on market prices followed by a reversal \cite{Tetlock:2007}, and Bollen, Mao and Zeng reported that a measure of mood on Twitter improved predictions of the daily direction of the Dow Jones Industrial Average \cite{Bollen:2011}. That last result did not survive a later reanalysis, which found no out-of-sample predictive value \cite{Lachanski:2017}. Daily collections of headlines paired with the index's direction have since become a popular exercise for text classifiers, which makes them a good test of how easily an apparent success can come from the way a model is evaluated rather than from the text.
 
-\paragraph{Problem.} News-driven direction prediction is vulnerable to leakage because publication time, trading time, and target-label construction may not align. A daily headline record that contains information published after the predicted market interval invalidates a causal forecast comparison. The appropriate split is chronological, and all vocabulary fitting, scaling, and architecture selection must be restricted to the training and validation periods. \cite{Manning:2008}
+\paragraph{Problem.} News-driven direction prediction is vulnerable to leakage because publication time, trading time, and target-label construction may not align. A daily headline record that contains information published after the predicted market interval invalidates a causal forecast comparison. The appropriate split is chronological, and all vocabulary fitting, scaling, and architecture selection must be restricted to the training and validation periods.
 
 \paragraph{Objective.} The objective is to find out whether a day's world-news headlines carry information about the direction of the Dow Jones Industrial Average (DJIA) that a model can exploit in later years it has not seen. A positive answer requires a text model to rank up-days above down-days more often than chance on the test period and to do better than baselines that use no text at all.
 
 We test this on real data, keeping strict time order. The Kaggle \emph{Daily News for Stock Market Prediction} dataset \cite{Sun:2016DJIA} pairs, for each of 1,989 trading days between 8~August~2008 and 1~July~2016, the 25 most-voted headlines of the Reddit WorldNews forum with a binary label equal to one when the DJIA adjusted close rose or stayed the same relative to the previous close. Training uses days through 31~December~2013 (\Res{u01}{train} days), model selection uses calendar year 2014 (\Res{u01}{valid} days), and the untouched test period is the dataset's official evaluation window from 2~January~2015 to 1~July~2016 (\Res{u01}{test} days, \Res{u01}{testpos}\% positive). Nothing is shuffled across these boundaries, so every score measures how the models do on a future period they have not seen.
 
-How the label is defined affects what a result means. The headlines for day $t$ are gathered over the whole calendar day and can include stories posted after the market closed, so the text and the label describe the same day; this is not true forecasting. A model could pick up news reports about the day's market move and appear to predict it. That makes the test lenient, and a null result under such lenient conditions is all the more convincing. Four systems receive identical inputs and splits: a majority-class predictor fixed from training labels, a persistence rule that repeats the previous day's realized label, logistic regression on TF--IDF unigram and bigram features with its regularization selected on 2014 AUC, and the two-branch CNN--LSTM described below, whose epoch is selected on 2014 AUC. Neighboring trading days are not independent, so all intervals come from a moving-block bootstrap with blocks of ten trading days \cite{Kunsch:1989}.
+How the label is defined affects what a result means. The headlines for day $t$ are gathered over the whole calendar day and can include stories posted after the market closed, so the text and the label describe the same day; this is not true forecasting. A model could pick up news reports about the day's market move and appear to predict it. That makes the test lenient, and a null result under such lenient conditions is all the more convincing.
 
 \label{dowjones}
 
-\paragraph{Models.} Four systems are compared. Two use the headlines: logistic regression on TF--IDF unigram and bigram features, and a convolutional--recurrent network (CNN--LSTM). Two ignore them: a majority-class predictor that always outputs the most common training label, and a persistence rule that predicts today's direction to be yesterday's. The network adapts the convolutional--recurrent combination that Wang, Jiang and Luo proposed for short-text sentiment \cite{Wang:2016CNNRNN} to the dataset's published daily label. The 25 headlines of each day are normalized and concatenated into a single token sequence; Listing~\ref{lst:nlp1_dowjones_clean} shows the normalization and the chronological partition exactly as executed in the companion repository (\path{chapters/nlp_part_i/case_studies/u01_djia_news/run.py}).
+\paragraph{Models.} Four systems are compared. Two use the headlines: logistic regression on TF--IDF unigram and bigram features, and a convolutional--recurrent network (CNN--LSTM). Two ignore them: a majority-class predictor that always outputs the most common training label, and a persistence rule that predicts today's direction to be yesterday's, which shows what simple serial dependence in the label would give. All four receive identical inputs and splits. The network adapts the convolutional--recurrent combination that Wang, Jiang and Luo proposed for short-text sentiment \cite{Wang:2016CNNRNN} to the dataset's published daily label. The 25 headlines of each day are normalized and concatenated into a single token sequence; Listing~\ref{lst:nlp1_dowjones_clean} shows the normalization and the chronological partition exactly as executed in the companion repository (\path{chapters/nlp_part_i/case_studies/u01_djia_news/run.py}).
 \begin{sloppypar} 
 	Word embeddings are learned with skip-gram Word2Vec \cite{Mikolov:2013} on the training-period headlines only (100 dimensions, window five, minimum count three), so no vocabulary statistics from the validation or test periods enter the representation. The embeddings initialize the CNN--LSTM embedding layer and are fine-tuned with the rest of the network.
 \end{sloppypar}
@@ -1050,7 +1051,7 @@ When saving model checkpoints from a hyperparameter search, record the model con
 
 
 
-\paragraph{Metrics.} Table~\ref{tab:dowjones_compare} gives accuracy and ROC AUC for the four systems on the \Res{u01}{test} test days. Accuracy is the number most often quoted for this dataset, but here it can mislead. The test period is close to balanced (\Res{u01}{testpos}\% of days are up or flat), so always predicting the majority class already scores \Res{u01}{maj_acc}, and any model that learns nothing and falls back on that class will match it exactly. ROC AUC asks a more useful question: do the model's scores rank up-days above down-days at all, whatever threshold is chosen? The persistence rule uses no text. It is there to show what simple serial dependence in the label would give.
+\paragraph{Metrics.} Table~\ref{tab:dowjones_compare} gives accuracy and ROC AUC for the four systems on the \Res{u01}{test} test days. Accuracy is the number most often quoted for this dataset, but here it can mislead. The test period is close to balanced (\Res{u01}{testpos}\% of days are up or flat), so always predicting the majority class already scores \Res{u01}{maj_acc}, and any model that learns nothing and falls back on that class will match it exactly. ROC AUC asks a more useful question: do the model's scores rank up-days above down-days at all, whatever threshold is chosen? Neighboring trading days are not independent, so all intervals come from a moving-block bootstrap with blocks of ten trading days \cite{Kunsch:1989}.
 
 The intervals are wide. Three hundred and seventy-eight trading days that are correlated with their neighbors carry less information than the count suggests, and with ten-day blocks the 95\% interval for an accuracy near one half is about $\pm0.045$. That is larger than any difference between the systems. It also means that claims of a few points of directional accuracy on this dataset cannot be separated from chance without a much longer test period.
 
@@ -1194,6 +1195,8 @@ print('Loaded word vectors:', len(embeddings_index))
 \subsection{Case Study: GloVe Embeddings for Scientific Literature Retrieval}
 \label{sec:case_glove_cisi}
 
+Finding relevant papers is one of the oldest uses of text processing, and for most of its history it has been done by matching words. Lexical rankers such as TF--IDF and BM25 \cite{Robertson:2009} score a document by the query terms it contains, weighted by how rare those terms are, and they remain hard to beat. Their weakness is that a relevant paper may describe the same idea in different words. Word embeddings promised a way around that weakness by placing related words near one another in a vector space, so that a query and a document can match without sharing terms. GloVe \cite{Pennington:2014} learns its vectors from co-occurrence counts gathered over the whole corpus, which makes it a natural candidate for specialist collections in which related terms appear across many documents.
+
 \paragraph{Problem.} GloVe's appeal for scientific text is that it learns from the whole corpus at once. Two methods that are rarely mentioned in the same sentence can still end up close together if they keep company with the same datasets, metrics and application terms across many abstracts. Whether that global view actually helps someone find relevant papers is an empirical question, and it is easy to answer badly by looking at a few attractive nearest-neighbor lists. This case study answers it with a standard retrieval test collection, fixed relevance judgments, and baselines that a practitioner would realistically use instead.
 
 \paragraph{Objective.} The objective is to measure whether GloVe vectors trained on a scientific collection retrieve relevant abstracts better than Word2Vec vectors trained on the same text, and whether either does better than the lexical rankers that search systems already use. Relevance is judged by experts, not by any of the systems, and every system ranks the same documents for the same queries.
@@ -1302,6 +1305,8 @@ print(model.wv["newcardiomyopathyterm"][:5])
 
 \subsection{Case Study: FastText Subword Embeddings for Rare Biomedical Vocabulary}
 \label{sec:case_fasttext_ncbi}
+
+Recognizing disease names in text is a basic step in biomedical literature mining: before a system can index, link or count what papers say about a disease, it has to find where the disease is mentioned \cite{Dogan:2014}. Most recognizers describe each word with a vector learned from unlabeled text, and the quality of those vectors limits what the recognizer can do. Word-level embeddings such as Word2Vec \cite{Mikolov:2013} learn one vector per word type and have nothing to offer for a word that did not occur in their training corpus. That is a serious handicap in a vocabulary as large and as quickly growing as that of medicine.
 
 \paragraph{Problem.} Biomedical text is full of words that a word-level model sees once or never: rare syndromes, eponymous diseases, abbreviations coined in a single paper, and long Greek- and Latin-derived compounds. Many of these words are built from familiar parts. \emph{Anhaptoglobinemia} and \emph{hypohaptoglobinemia} share a stem with \emph{haptoglobin}, and \emph{-emia}, \emph{-oma} and \emph{hyper-} mean the same thing wherever they appear. FastText represents a word as the sum of its character $n$-gram vectors \cite{Bojanowski:2017}, so it can produce a vector for a word it has never seen, and that vector inherits whatever the model learned about the word's pieces. The question for this case study is whether that ability translates into better recognition of disease names, and if so, where.
 
@@ -1668,6 +1673,8 @@ The shape assertions in the listing provide a CPU-level unit test for both model
 \subsection{Application: Movie Review Sentiment Analysis Using BERT}
 \label{moviereview}
 
+Sentiment analysis, deciding whether a text expresses a favorable or unfavorable opinion, is one of the most widely used kinds of text classification, applied to everything from product launches to customer-support messages. Movie reviews were among the first data used to study it with machine learning, because reviews come with star ratings that provide labels without any manual annotation \cite{Pang:2002}. That early work found that standard classifiers on word features clearly beat hand-written rules but did less well on sentiment than on classification by topic \cite{Pang:2002}. Pretrained contextual encoders later set new records on sentence-level sentiment benchmarks \cite{Devlin:2019}, and they are now often assumed to be the default choice for any sentiment task.
+
 \paragraph{Problem.} Movie reviews are a hard test for a bag-of-words classifier. Reviewers praise the cast and then pan the film, use sarcasm, and pile up negations (\enquote{not a bad film, but not one I would watch again}). A contextual encoder such as BERT \cite{Devlin:2019} reads every token in light of the others, so in principle it should handle these constructions better than a model that only counts words.
 
 \paragraph{Objective.} This application tests that expectation on the IMDb Large Movie Review Dataset \cite{Maas:2011}, the standard benchmark for document-level polarity, and asks a practical question along with the scientific one: when training data and compute are limited, does a pretrained encoder actually beat a well-tuned linear model? To answer it fairly, the models are compared on the same labeled reviews, both on the full dataset and under a matched training budget small enough for the encoder to be fine-tuned without a GPU.
@@ -1768,7 +1775,9 @@ Classification accuracy alone is frequently misleading, particularly under class
 \subsection{Application: Sentence-Level Sentiment Classification with a BiLSTM}
 \label{sentiment}
 
-\paragraph{Problem.} Sentiment classification assigns a polarity label to a piece of text. Product reviews often arrive with a one-to-five star rating, which makes the task multiclass, but the most common formulation is binary: positive or negative. Like any supervised classification problem, it needs training pairs of token sequences and integer class labels in $\{0,\dots,n-1\}$. What makes text different is that the sequences vary in length, so a batch has to be padded to a common length and the model has to be told which positions are real. Figure~\ref{fig:batch} shows the mask for a small batch. Valid tokens are marked, padded positions are excluded, and any pooling or loss computed over the sequence must respect the same mask \cite{Maas:2011,Jurafsky:2025}.
+Short opinionated texts are everywhere in practice: product reviews, survey comments, support tickets and social-media posts. Sentiment classification assigns a polarity label to a piece of text. Product reviews often arrive with a one-to-five star rating, which makes the task multiclass, but the most common formulation is binary: positive or negative. Like any supervised classification problem, it needs training pairs of token sequences and integer class labels in $\{0,\dots,n-1\}$. What makes text different is that the sequences vary in length, so a batch has to be padded to a common length and the model has to be told which positions are real. Figure~\ref{fig:batch} shows the mask for a small batch. Valid tokens are marked, padded positions are excluded, and any pooling or loss computed over the sequence must respect the same mask \cite{Maas:2011,Jurafsky:2025}.
+
+\paragraph{Problem.} Single sentences are harder to classify than whole reviews in one respect. A sentence offers few words, so a classifier cannot average out a misleading one, and the meaning often turns on how a few words combine, as in \emph{not very good}. A classifier is also rarely used only on the kind of text it was trained on, so a model built on reviews from one source has to cope with another source's vocabulary.
 
 \begin{figure}[!htb]
 \centering
@@ -2019,6 +2028,8 @@ print(support.head())
 \subsection{Application: Disease-Mention Extraction from PubMed Abstracts}
 \label{sec:ie_ncbi_results}
 
+Biomedical knowledge is recorded mostly as text. PubMed holds more than 36 million citations \cite{NLM:Stats2023}, and the facts in them become searchable and countable only after the entities they mention have been identified. Disease names are among the most important of these entities, because questions about a disease, its causes and its treatments drive much of biomedical search. The NCBI Disease Corpus was built to make progress on this task measurable, with every disease mention in a set of PubMed abstracts marked by expert annotators \cite{Dogan:2014}.
+
 \paragraph{Problem.} The first stage of any biomedical extraction pipeline is finding the mentions. A linear-chain conditional random field \cite{Lafferty:2001} is still a good tool for that job: it is fast, it trains in minutes on a CPU, it gives calibrated per-token posteriors, and its errors are easy to inspect. The difficulty is that disease names are open-ended: new syndromes, abbreviations and eponyms keep appearing, so a recognizer has to go beyond the names it was trained on.
 
 \paragraph{Objective.} The objective is to measure how well a feature-based CRF recognizes disease mentions in held-out abstracts, how much it gains over looking up strings seen in training, and where its remaining errors come from. This application trains one on the NCBI Disease Corpus \cite{Dogan:2014}, 793 PubMed abstracts in which disease mentions have been annotated by experts, using the official split of \Res{u06}{train_sentences} training, \Res{u06}{devel_sentences} development and \Res{u06}{test_sentences} test sentences. The test set contains \Res{u06}{test_gold_mentions} disease mentions.
@@ -2051,7 +2062,9 @@ This pipeline is intentionally general because it supports the later application
 \section{Application: Translation from English to French}
 \label{translate}
 
-\paragraph{Problem.} Machine translation was the problem that made the encoder--decoder architecture famous \cite{Sutskever:2014}. One recurrent network, the encoder, reads the source sentence. A second network, the decoder, writes the target sentence one word at a time. Each word the decoder writes depends on the source and on the words it has already written. Such models need large amounts of parallel text, and it is not obvious what they learn when only a few thousand sentence pairs are available.
+Translation is one of the oldest goals of language technology and one of its most widely used services. Machine translation was also the problem that made the encoder--decoder architecture famous \cite{Sutskever:2014}. One recurrent network, the encoder, reads the source sentence. A second network, the decoder, writes the target sentence one word at a time. Each word the decoder writes depends on the source and on the words it has already written.
+
+\paragraph{Problem.} Neural translation models need large amounts of parallel text, and it is not obvious what they learn when only a few thousand sentence pairs are available. That is the situation for many language pairs and specialist domains, where professionally translated text is scarce. It is also a setting in which the effect of design choices such as attention is easy to measure and to inspect.
 
 \paragraph{Objective.} This section builds that model for English-to-French translation, adds attention, and measures what each version learns from a small parallel corpus. The specific questions are whether a network trained on a few thousand pairs can do better than word-for-word substitution, and how much of any gain is due to attention.
 
@@ -2303,7 +2316,9 @@ Table~\ref{tab:nlp1_biomedical_eval_framework} lists the two annotated corpora u
 \subsection{Case Study: Biomedical Literature Mining with BC5CDR}
 \label{sec:case_biomed_cdr}
 
-\paragraph{Problem.} By the end of fiscal year 2023 PubMed held more than 36.5 million citations, and 1.57 million had been added in that year alone, well over four thousand a day \cite{NLM:Stats2023}. No research group can read more than a sliver of that, which is why so much effort goes into turning abstracts into structured records: which chemicals are mentioned, which diseases, and which chemicals the authors report as causing which diseases.
+By the end of fiscal year 2023 PubMed held more than 36.5 million citations, and 1.57 million had been added in that year alone, well over four thousand a day \cite{NLM:Stats2023}. No research group can read more than a sliver of that, which is why so much effort goes into turning abstracts into structured records: which chemicals are mentioned, which diseases, and which chemicals the authors report as causing which diseases. Such records support drug-safety surveillance, toxicology and the curation of databases that link chemicals to diseases \cite{Li:2016}.
+
+\paragraph{Problem.} The first step is to find every chemical and disease mention in an abstract. A dictionary of known names finds many of them, but the vocabularies keep growing, names are abbreviated in ways specific to each paper, and some short chemical names, such as \emph{mg} or \emph{no}, are usually ordinary words. A recognizer therefore has to decide from context, and it has to handle names it has never seen.
 
 \paragraph{Objective.} This case study builds the first stage of such a system, recognition of chemical and disease mentions, on the BioCreative V CDR corpus \cite{Li:2016}, and Section~\ref{sec:case_biomed_kg} carries the output through normalization and relation extraction to a knowledge graph. The question is how much a learned recognizer gains over a dictionary of names seen in training, and in particular how it fares on names it has never seen.
 
@@ -2333,7 +2348,9 @@ Figure~\ref{fig:biomed_cdr_results}(b) splits the gold mentions by whether their
 \section{Application: UAV Operational Knowledge Systems}
 \label{sec:nlp1_application_uav}
 
-\paragraph{Problem.} Unmanned aircraft programs produce a great deal of text alongside their telemetry and imagery: mission plans, flight summaries, maintenance logs, inspection findings, anomaly investigations and incident reports. Over the life of a fleet these documents become the main record of what went wrong, how it was diagnosed and what was done about it. People move on and aircraft are modified, but the reports remain. The practical problem is that they are written by many hands in inconsistent language, so an engineer chasing a recurring fault often cannot find the earlier report that described it, because that report used different words.
+Unmanned aircraft programs produce a great deal of text alongside their telemetry and imagery: mission plans, flight summaries, maintenance logs, inspection findings, anomaly investigations and incident reports. Over the life of a fleet these documents become the main record of what went wrong, how it was diagnosed and what was done about it. People move on and aircraft are modified, but the reports remain. Aviation has long treated such records as a safety resource, on the principle that a hazard reported by one crew should be recognizable to the next.
+
+\paragraph{Problem.} The practical difficulty is that the reports are written by many hands in inconsistent language, so an engineer chasing a recurring fault often cannot find the earlier report that described it, because that report used different words. Keyword search fails in exactly these cases, and reading every report does not scale as the archive grows.
 
 \paragraph{Objective.} Two NLP tasks address this problem. Retrieval finds past reports that match a described situation. Classification, or extraction, maps narratives onto the structured categories that safety analysts use to count and trend events. Neither involves flying the aircraft. The aim is to make operational experience searchable and countable, and the success criterion is whether the right reports surface for an analyst's question.
 
@@ -2394,6 +2411,8 @@ Figure~\ref{fig:nlp1_uav_workflow_diagram} shows the per-question picture. Some 
 \subsection{Case Study: Detecting Near Mid-Air Collisions in UAV Encounter Narratives}
 \label{sec:case_uav_nmac}
 
+Near mid-air collisions are among the events an aviation safety system watches most closely, because each one is a collision that almost happened and its report can show which defenses failed. Encounters between manned aircraft and drones are a newer source of such events. The reports that describe them arrive as free text, written by pilots and controllers, and they are classified only after a safety analyst has read them.
+
 \paragraph{Problem.} Retrieval answers questions one at a time. Safety analysts also need counts: how many of last quarter's drone encounters were near mid-air collisions? The FAA defines a near midair collision (NMAC) as an incident in which a collision was possible because the aircraft came within 500 feet of each other, or in which a pilot or crew member reports that a collision hazard existed \cite{FAA:AIM}. ASRS analysts assign the code after reading the narrative. If that judgment can be made reliably from the text, a newly arriving report can be flagged for priority review before an analyst reaches it.
 
 \paragraph{Objective.} The objective is to find out how well the analyst's NMAC judgment can be predicted from the reporters' narratives alone, and which kind of model predicts it best. Of the 50 reports, \Res{u09}{nmac_pos} are coded \emph{Conflict NMAC}, so the classes are close to balanced.
@@ -2422,7 +2441,9 @@ Figure~\ref{fig:uav_nmac_roc} shows where the systems differ. The TF--IDF curve 
 \section{Application: Underwater Vehicle Marine Knowledge Systems}
 \label{sec:nlp1_application_auv}
 
-\paragraph{Problem.} Underwater vehicles, whether autonomous (AUVs) or remotely operated (ROVs), leave behind two kinds of record. One is the sensor stream: navigation, depth, temperature, oxygen, video. The other is language: dive plans, cruise reports, maintenance notes and, increasingly, live annotations typed by scientists while they watch the video feed. The sensor stream is precise but says nothing about what was seen. The language says what was seen but is informal, inconsistent and hard to search. A marine knowledge system is useful when it ties the two together, so that a researcher can ask where on which dives a particular group of animals was recorded, and at what depth, without rereading years of logs.
+Underwater vehicles, whether autonomous (AUVs) or remotely operated (ROVs), leave behind two kinds of record. One is the sensor stream: navigation, depth, temperature, oxygen, video. The other is language: dive plans, cruise reports, maintenance notes and, increasingly, live annotations typed by scientists while they watch the video feed. The sensor stream is precise but says nothing about what was seen. The language says what was seen but is informal, inconsistent and hard to search. A marine knowledge system is useful when it ties the two together, so that a researcher can ask where on which dives a particular group of animals was recorded, and at what depth, without rereading years of logs.
+
+\paragraph{Problem.} Two steps are needed to make annotations searchable. Each annotation has to be placed in space, by matching its timestamp to the vehicle's navigation record, and its free-text comment has to be mapped to a controlled category, such as the phylum of the animal described. The second step is a text-classification problem with an unusual difficulty: the comments are short, typed in haste while the video runs, and written differently by different science teams.
 
 \paragraph{Objective.} The objective is to turn scientists' free-text dive annotations into searchable records in two steps: grounding each annotation in the vehicle's position and depth, and classifying its comment by the phylum of the organism observed, first within one cruise and then on a cruise the models have never seen. This application uses one of the most complete public records of that kind: NOAA Ocean Exploration's dives with the ROV \emph{Deep Discoverer} from the ship \emph{Okeanos Explorer} \cite{NOAA:OceanExploration}. Deep Discoverer is a remotely operated vehicle, not an AUV, but the language problem is the same for both kinds of vehicle, and the ROV data has something no public AUV archive offers at this scale. During every dive, scientists on shore annotate the live video in a shared event log, and each annotation is stamped with time, vehicle position and the readings of the vehicle's CTD sensor.
 
@@ -2476,6 +2497,8 @@ Figure~\ref{fig:nlp1_auv_workflow_diagram} shows what grounding adds. Every obse
 \subsection{Case Study: Cross-Cruise Generalization of Dive-Annotation Grounding}
 \label{sec:case_auv_shift}
 
+Classifiers in operational settings are seldom applied to data collected under the same conditions as their training data. A model trained on one season's records is applied to the next, or a model built for one site is deployed at another, and its accuracy on held-out data from the original setting can overstate how well it will do. Measuring that gap, and understanding what causes it, is often more useful than a further gain on the original test set.
+
 \paragraph{Problem.} The drop from in-cruise to external performance in Table~\ref{tab:auv_ops_comparison} is large: TF--IDF falls from \Res{u10}{tfidf_cv_f1} to \Res{u10}{tfidf_ext_f1} in macro-F1. It is tempting to read this as ordinary domain shift. Different seafloor, different animals, different vocabulary, so the model needs more data. That explanation is partly true. The Mid-Atlantic Ridge fauna differ from those of the Aleutians, and some test classes are tiny (only \Res{u10}{test_mollusca} mollusc annotations).
 
 \paragraph{Objective.} The objective is to explain the drop: to find out whether the external cruise defeats the models because its animals and vocabulary are unfamiliar, or because its comments contain less of the information that the label depends on. The two explanations call for different remedies, more training data in the first case and a change in how annotations are recorded in the second.
@@ -2499,6 +2522,8 @@ Figure~\ref{fig:auv_cross_cruise} puts the two observations side by side. Panel~
 
 \section{Case Study: Semantic Scientific Literature Retrieval System}
 \label{sec:nlp1_case_study_scientific}
+
+Searching the scientific literature is a daily task for researchers, and the methods used to evaluate search systems were developed on exactly this problem. The Cranfield experiments of the 1960s, which compared indexing methods for aeronautics papers against expert relevance judgments, established the test-collection methodology that is still in use \cite{Cleverdon:1967,Manning:2008}. Since then, ranking has moved from lexical scores such as BM25 \cite{Robertson:2009} toward dense vector representations, first from factorizing the term--document matrix \cite{Deerwester:1990} and more recently from neural sentence encoders \cite{Reimers:2019}. Whether that move pays off on technical text, where precise terminology matters, is less settled than its popularity suggests.
 
 \paragraph{Problem.} Scientists searching the literature often do not know the words the relevant papers use. A query about the stability of thin cylinders under compression may need to find papers that speak of shell buckling, and a query phrased in terms of heat transfer may need papers framed around boundary-layer temperature profiles. Lexical retrieval, which scores documents by shared terms, misses these papers. Dense retrieval, which compares learned vector representations, can in principle find them.
 
@@ -2587,6 +2612,8 @@ The losses in panel~(b) are the clearest failure mode, specificity lost to avera
 
 \section{Case Study: Biomedical Knowledge Graph and Literature Mining System}
 \label{sec:case_biomed_kg}
+
+Much of what is known about drug side effects and chemical toxicity is scattered across individual papers, and connections between them can go unnoticed for years. Swanson showed in 1986 that two bodies of literature that never cited each other could together suggest a testable hypothesis: that dietary fish oil might help patients with Raynaud's syndrome \cite{Swanson:1986}. Knowledge graphs extracted from the literature aim to make such connections systematic. Each edge records a relation, such as a chemical inducing a disease, together with the papers that support it, so that the graph can be queried, combined with other sources and traced back to its evidence.
 
 \paragraph{Problem.} A knowledge graph built from the literature is only as good as the chain of steps behind each edge. To add the edge \emph{lithium induces nephrogenic diabetes insipidus} from an abstract (CDR contains one that reports exactly this, PMID~\Res{u12}{lith_pmid}), a system has to find both mentions, map each to the right concept identifier, and decide that the abstract actually reports a causal relation between them rather than mentioning both in passing. Each step makes errors, and the errors compound.
 
@@ -3143,6 +3170,24 @@ X. Wang, W. Jiang, and Z. Luo. Combination of convolutional and recurrent neural
 
 \bibitem{Sun:2016DJIA}
 J. Sun. Daily News for Stock Market Prediction. Kaggle dataset, 2016. \url{https://www.kaggle.com/datasets/aaron7sun/stocknews}.
+
+\bibitem{Fama:1970}
+E. F. Fama. Efficient capital markets: a review of theory and empirical work. \emph{The Journal of Finance}, 25(2):383--417, 1970.
+
+\bibitem{Tetlock:2007}
+P. C. Tetlock. Giving content to investor sentiment: the role of media in the stock market. \emph{The Journal of Finance}, 62(3):1139--1168, 2007.
+
+\bibitem{Bollen:2011}
+J. Bollen, H. Mao, and X. Zeng. Twitter mood predicts the stock market. \emph{Journal of Computational Science}, 2(1):1--8, 2011.
+
+\bibitem{Lachanski:2017}
+M. Lachanski and S. Pav. Shy of the character limit: ``Twitter mood predicts the stock market'' revisited. \emph{Econ Journal Watch}, 14(3):302--345, 2017.
+
+\bibitem{Pang:2002}
+B. Pang, L. Lee, and S. Vaithyanathan. Thumbs up? Sentiment classification using machine learning techniques. In \emph{Proceedings of the 2002 Conference on Empirical Methods in Natural Language Processing (EMNLP 2002)}, pages 79--86, 2002.
+
+\bibitem{Swanson:1986}
+D. R. Swanson. Fish oil, Raynaud's syndrome, and undiscovered public knowledge. \emph{Perspectives in Biology and Medicine}, 30(1):7--18, 1986.
 
 \bibitem{Kunsch:1989}
 H. R. K\"unsch. The jackknife and the bootstrap for general stationary observations. \emph{The Annals of Statistics}, 17(3):1217--1241, 1989.
