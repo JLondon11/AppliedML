@@ -1,0 +1,136 @@
+{
+  "embedding_corpus": {
+    "sentences_or_abstracts": 7355,
+    "tokens": 395676,
+    "types": 16735,
+    "sources": "NCBI Disease train+devel sentences; BC5CDR train+devel abstracts (NCBI test excluded)"
+  },
+  "embedding_hyperparameters": {
+    "vector_size": 100,
+    "window": 5,
+    "min_count": 2,
+    "sg": 1,
+    "negative": 10,
+    "epochs": 20,
+    "seed": 1729,
+    "fasttext_ngrams": [
+      3,
+      6
+    ]
+  },
+  "task": "NCBI Disease official train -> official test; multinomial LR on +-2 window embeddings",
+  "test_gold_mentions": 960,
+  "results": {
+    "Word2Vec": {
+      "precision": 0.5691244239631337,
+      "recall": 0.5145833333333333,
+      "f1": 0.5404814004376367,
+      "tp": 494,
+      "fp": 374,
+      "fn": 466,
+      "f1_ci95": [
+        0.5070566663710216,
+        0.5723681980794578
+      ],
+      "recall_by_rarity": {
+        "0 (OOV)": {
+          "n": 112,
+          "recall": 0.05357142857142857,
+          "ci95": [
+            0.017857142857142856,
+            0.09821428571428571
+          ]
+        },
+        "1-4": {
+          "n": 94,
+          "recall": 0.10638297872340426,
+          "ci95": [
+            0.05319148936170213,
+            0.1702127659574468
+          ]
+        },
+        "5-19": {
+          "n": 224,
+          "recall": 0.45982142857142855,
+          "ci95": [
+            0.3972098214285714,
+            0.5223214285714286
+          ]
+        },
+        "20+": {
+          "n": 530,
+          "recall": 0.7075471698113207,
+          "ci95": [
+            0.6698113207547169,
+            0.7453301886792449
+          ]
+        }
+      }
+    },
+    "fastText": {
+      "precision": 0.5438972162740899,
+      "recall": 0.5291666666666667,
+      "f1": 0.5364308342133052,
+      "tp": 508,
+      "fp": 426,
+      "fn": 452,
+      "f1_ci95": [
+        0.5057307917541239,
+        0.5669636657338522
+      ],
+      "recall_by_rarity": {
+        "0 (OOV)": {
+          "n": 112,
+          "recall": 0.17857142857142858,
+          "ci95": [
+            0.11607142857142858,
+            0.25
+          ]
+        },
+        "1-4": {
+          "n": 94,
+          "recall": 0.20212765957446807,
+          "ci95": [
+            0.1276595744680851,
+            0.2872340425531915
+          ]
+        },
+        "5-19": {
+          "n": 224,
+          "recall": 0.4732142857142857,
+          "ci95": [
+            0.4107142857142857,
+            0.5401785714285714
+          ]
+        },
+        "20+": {
+          "n": 530,
+          "recall": 0.6849056603773584,
+          "ci95": [
+            0.6452358490566037,
+            0.7245283018867924
+          ]
+        }
+      }
+    }
+  },
+  "rare_stratum_test": {
+    "n": 206,
+    "fastText_minus_Word2Vec_recall": 0.11165048543689321,
+    "p_paired_bootstrap": 0.0002
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

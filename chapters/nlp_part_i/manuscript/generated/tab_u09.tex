@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Retrieval of NASA ASRS UAS encounter reports \cite{NASA:ASRS} for ten analyst information needs; relevance is defined by ASRS analyst coding. New experimental results over 50 reports; 95\% bootstrap intervals over the ten queries. MiniLM: \texttt{all-MiniLM-L6-v2} \cite{Reimers:2019}; BM25 \cite{Robertson:2009}.}
+\label{tab:uav_ops_comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System & MAP & 95\% CI & P@5 \\
+\midrule
+Random ranking (expected) & 0.162 & [0.106, 0.242] & 0.162 \\
+TF--IDF & 0.529 & [0.408, 0.650] & 0.500 \\
+BM25 & 0.582 & [0.422, 0.746] & 0.520 \\
+MiniLM dense & 0.509 & [0.380, 0.641] & 0.460 \\
+BM25 + MiniLM (RRF) & 0.590 & [0.447, 0.734] & 0.540 \\
+\bottomrule
+\end{tabular}
+\end{table}

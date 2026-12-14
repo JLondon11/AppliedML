@@ -1,0 +1,961 @@
+sentence,start,end,text,min_token_freq,found_Word2Vec,found_fastText
+0,6,9,ataxia - telangiectasia,51,True,True
+0,12,17,sporadic T - cell leukaemia,4,False,False
+1,0,3,Ataxia - telangiectasia,51,True,True
+1,4,7,A - T,244,False,False
+1,10,15,recessive multi - system disorder,4,False,False
+2,13,16,A - T,244,False,False
+2,3,4,cancer,534,True,True
+2,6,8,lymphoid neoplasias,0,False,True
+3,7,13,sporadic T - cell prolymphocytic leukaemia,0,False,False
+3,27,32,mature T - cell leukaemia,4,False,False
+3,14,17,T - PLL,3,False,False
+3,21,23,clonal malignancy,3,False,False
+3,34,37,A - T,244,False,False
+3,2,3,tumour,45,False,False
+3,47,50,T - PLL,3,False,False
+4,9,12,A - T,244,False,False
+4,20,21,leukaemia,4,False,False
+7,12,15,A - T,244,False,False
+7,4,7,T - PLL,3,False,False
+8,15,16,tumour,45,False,True
+8,23,24,leukaemia,4,False,False
+9,9,10,tumour,45,False,False
+9,28,31,B - NHL,0,False,False
+9,14,21,B - cell non - Hodgkins lymphomas,3,False,False
+9,22,25,B - NHL,0,False,False
+10,39,43,sporadic T - PLL,3,False,False
+10,50,51,tumour,45,False,True
+10,28,29,tumours,37,False,False
+11,12,15,T - PLL,3,False,False
+12,0,2,Myotonic dystrophy,85,True,True
+13,32,33,DM,166,True,True
+13,3,4,DM,166,True,True
+13,9,11,muscular disorder,112,True,True
+13,0,2,Myotonic dystrophy,85,True,True
+20,9,11,unilateral retinoblastoma,21,False,True
+21,5,7,unilateral retinoblastoma,21,False,False
+21,8,9,tumor,151,True,True
+22,8,9,retinoblastoma,40,True,False
+23,16,18,unilateral retinoblastoma,21,False,True
+23,27,28,tumor,151,True,True
+24,3,4,tumors,117,True,True
+26,4,5,tumors,117,True,False
+27,11,12,tumors,117,False,False
+28,8,9,tumors,117,True,False
+28,26,27,tumors,117,True,False
+29,10,11,tumors,117,True,True
+34,27,29,bilateral retinoblastoma,40,False,True
+34,21,22,tumors,117,False,False
+35,12,13,retinoblastoma,40,True,True
+36,0,8,Hereditary deficiency of the fifth component of complement,17,False,False
+39,6,14,hereditary deficiency of the fifth component of complement,17,False,False
+40,12,15,systemic lupus erythematosus,13,True,True
+45,24,26,C5 deficiency,53,False,False
+46,8,11,C5 - deficient,53,False,False
+46,12,13,C5D,5,False,False
+47,26,27,C5D,5,False,False
+48,7,8,C5D,5,False,False
+49,16,17,arthritis,47,False,True
+49,11,12,glomerulonephritis,22,False,False
+49,13,14,vasculitis,27,True,True
+49,37,39,bacterial infections,15,True,False
+50,22,24,pyogenic infection,1,False,False
+50,5,6,C5D,5,False,False
+51,2,4,ankylosing spondylitis,18,False,False
+52,17,18,AS,1178,False,False
+52,14,16,ankylosing spondylitis,18,True,False
+53,3,4,AS,1178,False,False
+53,12,14,Rheumatic Diseases,4,True,False
+56,22,23,AS,1178,False,False
+61,3,4,AS,1178,False,False
+62,13,14,AS,1178,False,False
+64,14,18,breast and ovarian cancer,193,True,True
+64,26,27,tumor,151,True,True
+73,19,20,tumor,151,True,True
+75,5,7,hereditary hemochromatosis,31,True,True
+75,8,9,HH,14,False,True
+82,9,10,HH,14,False,False
+83,30,31,cancer,534,True,True
+83,13,14,HH,14,False,False
+84,0,5,Autosomal dominant neurohypophyseal diabetes insipidus,7,False,False
+85,0,5,Autosomal dominant neurohypophyseal diabetes insipidus,7,False,False
+85,6,7,ADNDI,0,False,True
+85,10,12,inherited disease,101,True,True
+86,11,13,diabetes insipidus,21,True,False
+87,21,22,ADNDI,0,False,False
+91,9,12,dominantly inherited neurodegeneration,5,False,False
+92,8,10,prostate cancer,60,False,False
+93,7,9,male cancer,189,True,False
+93,0,3,Sporadic prostate carcinoma,60,True,True
+93,29,30,cancer,534,True,False
+94,16,19,sporadic prostate cancer,60,True,True
+96,28,30,prostate cancer,60,True,True
+96,2,3,tumor,151,True,True
+97,3,5,prostate tumors,60,True,True
+99,27,30,sporadic prostate cancer,60,True,True
+99,13,14,tumors,117,True,True
+100,6,8,Huntington disease,32,True,True
+101,5,7,Huntington disease,32,True,True
+101,8,9,HD,76,True,True
+101,28,29,HD,76,True,True
+103,5,6,HD,76,True,True
+107,18,20,mucopolysaccharidosis IVA,6,True,False
+108,16,18,genetic defect,110,False,False
+108,8,13,autosomal recessive lysosomal storage disorder,9,True,True
+108,3,5,MPS IVA,5,False,False
+108,0,2,Mucopolysaccharidosis IVA,6,True,False
+110,17,19,MPS IVA,5,False,False
+111,18,20,MPS IVA,5,False,False
+118,9,13,breast / ovarian cancer,193,True,True
+119,7,11,breast / ovarian cancer,193,True,True
+120,7,9,breast cancer,314,True,True
+120,13,17,breast - ovarian cancer,193,True,True
+127,12,16,breast / ovarian cancer,193,True,True
+128,3,6,congenital myotonic dystrophy,49,True,True
+129,8,11,congenital myotonic dystrophy,49,True,True
+129,12,13,DM,166,True,True
+130,8,10,mentally retarded,5,False,False
+130,14,16,muscular weakness,23,True,True
+132,7,8,DM,166,True,True
+133,8,9,DM,166,True,True
+134,8,10,congenital DM,49,True,True
+135,9,11,congenital DM,49,True,True
+136,26,28,congenital DM,49,True,True
+136,7,8,DM,166,True,True
+137,30,32,congenital DM,49,True,True
+138,16,17,DM,166,True,True
+138,6,8,congenital DM,49,True,True
+139,8,11,ectopic intracranial retinoblastoma,8,False,False
+140,10,13,ectopic intracranial retinoblastoma,8,False,False
+140,19,23,pineal and retinal tumours,4,False,False
+141,23,28,retinal and the pineal tumours,4,False,False
+144,29,30,retinoblastoma,40,True,True
+146,26,30,deficiency of hex A,8,False,False
+146,42,43,TSD,35,True,True
+146,37,41,Tay - Sachs disease,38,True,True
+146,17,18,melanoma,10,False,False
+150,15,16,TSD,35,False,False
+152,13,14,TSD,35,False,False
+153,27,30,hex A deficiency,8,False,True
+153,21,22,TSD,35,True,False
+154,1,2,tumor,151,True,True
+155,27,29,pancreatic cancers,12,False,True
+155,6,7,tumor,151,True,True
+159,0,2,Growth retardation,37,False,False
+160,14,16,gastrulation defect,1,False,False
+161,18,20,gastrulation defect,1,False,False
+163,9,10,melanoma,10,False,True
+164,2,4,Familial Melanoma,10,True,True
+165,15,16,melanoma,10,True,True
+166,9,10,melanoma,10,False,True
+169,13,15,familial melanoma,10,True,True
+169,25,26,melanoma,10,True,True
+170,12,14,myotonic dystrophy,85,True,True
+171,23,24,DM,166,True,True
+171,7,8,DM,166,True,True
+171,4,6,myotonic dystrophy,85,True,True
+172,7,8,DM,166,True,True
+175,24,26,myotonic dystrophy,85,True,True
+175,8,9,DM,166,True,False
+178,0,1,Aspartylglucosaminuria,5,True,True
+179,7,11,disorder of glycoprotein metabolism,14,False,False
+179,14,20,deficiency of the lysosomal enzyme aspartylglucosaminidase,4,False,False
+179,0,1,Aspartylglucosaminuria,5,True,True
+179,2,3,AGU,14,True,True
+180,0,1,AGU,14,False,True
+181,5,6,AGU,14,True,True
+182,4,5,AGU,14,True,True
+184,6,9,ataxia - telangiectasia,51,True,True
+185,5,8,A - T,244,False,False
+185,1,4,ataxia - telangiectasia,51,True,True
+185,22,25,autosomal recessive syndrome,95,True,True
+185,43,44,malignancy,5,False,False
+186,10,13,A - T,244,False,False
+186,16,17,cancer,534,True,True
+187,14,17,A - T,244,False,False
+187,21,24,A - T,244,False,False
+188,1,4,A - T,244,False,False
+189,18,21,A - T,244,False,False
+190,16,20,familial and sporadic cancers,70,False,False
+190,31,32,tumor,151,True,True
+191,0,3,Ataxia - telangiectasia,51,True,True
+192,35,38,A - T,244,False,False
+192,15,17,breast cancer,314,True,True
+192,31,34,ataxia - telangiectasia,51,True,True
+199,6,9,A - T,244,False,False
+200,1,6,von Hippel - Lindau tumor,19,True,True
+201,35,37,brain hemangioblastomas,3,False,False
+201,32,33,RCC,11,True,True
+201,4,12,von Hippel - Lindau ( VHL ) tumor,19,False,False
+201,20,23,VHL cancer syndrome,84,True,True
+201,27,31,sporadic renal cell carcinomas,36,True,True
+202,6,7,RCC,11,False,False
+202,20,21,VHL,84,True,True
+204,9,10,cancer,534,True,True
+205,12,13,VHL,84,False,False
+205,21,23,RCC cancer,11,True,False
+206,8,9,RCC,11,False,False
+207,19,20,VHL,84,True,False
+208,9,10,VHL,84,True,False
+208,27,28,tumor,151,True,True
+209,17,18,tumor,151,True,True
+209,10,11,VHL,84,False,False
+209,13,14,VHL,84,False,False
+210,0,1,Piebaldism,7,False,True
+210,2,3,deafness,14,True,True
+211,10,11,piebaldism,7,True,True
+211,14,16,sensorineural deafness,14,False,False
+212,1,3,auditory anomalies,16,False,False
+212,20,21,deafness,14,True,True
+212,26,27,piebaldism,7,False,False
+213,30,31,piebaldism,7,False,False
+213,5,7,sensorineural deafness,14,True,True
+213,16,17,piebaldism,7,False,False
+213,36,38,Waardenburg syndrome,0,True,True
+214,22,26,atrophic benign epidermolysis bullosa,0,False,False
+215,3,7,atrophic benign epidermolysis bullosa,0,False,False
+216,16,20,atrophic benign epidermolysis bullosa,0,False,False
+224,11,15,atrophic benign epidermolysis bullosa,0,False,False
+225,28,30,dental abnormalities,8,True,True
+225,19,20,blistering,0,False,False
+225,3,7,atrophic benign epidermolysis bullosa,0,False,False
+225,21,23,nail dystrophy,0,False,False
+225,24,26,patchy alopecia,2,False,False
+225,13,16,junctional epidermolysis bullosa,0,False,False
+226,0,2,Skin fragility,2,False,False
+227,9,13,atrophic benign epidermolysis bullosa,0,False,False
+236,7,8,anhaptoglobinemia,0,False,True
+237,17,18,anhaptoglobinemia,0,False,True
+239,11,12,anhaptoglobinemia,0,False,False
+240,8,9,hypohaptoglobinemia,0,False,True
+241,15,16,hypohaptoglobinemic,0,False,False
+241,43,44,hypohaptoglobinemic,0,False,False
+245,11,12,anhaptoglobinemia,0,False,False
+246,5,6,hypohaptoglobinemia,0,False,False
+247,22,23,leukemia,28,True,True
+247,27,29,breast cancer,314,True,True
+247,5,8,ataxia - telangiectasia,51,True,True
+247,24,25,lymphoma,23,True,True
+248,10,13,ataxia - telangiectasia,51,True,True
+248,14,17,A - T,244,False,False
+249,32,34,cerebellar degeneration,38,True,False
+250,55,58,A - T,244,False,False
+250,65,67,cerebellar degeneration,38,True,True
+250,5,8,A - T,244,False,False
+250,29,31,breast cancer,314,True,True
+252,7,10,A - T,244,False,False
+252,18,19,leukemia,28,True,False
+252,20,21,lymphoma,23,True,True
+252,29,31,Hodgkin lymphoma,6,True,True
+254,8,11,A - T,244,False,False
+255,6,8,myotonic dystrophy,85,True,True
+256,32,34,myotonic dystrophy,85,True,True
+262,1,2,hemochromatosis,31,True,True
+263,11,13,hereditary hemochromatosis,31,False,True
+274,38,40,hereditary hemochromatosis,31,True,True
+276,21,23,Angelman syndrome,8,True,True
+276,34,36,uniparental disomy,7,False,False
+284,17,19,hamartoma syndromes,3,False,False
+284,11,15,Bannayan - Zonana syndrome,0,False,False
+284,8,10,Cowden disease,0,False,False
+285,1,2,tumour,45,False,True
+286,28,29,malignancy,5,False,False
+287,26,28,endometrial carcinomas,26,False,False
+287,32,34,thyroid tumours,20,False,False
+287,23,24,tumours,37,False,False
+287,8,17,"sporadic breast , brain , prostate and kidney cancer",60,False,False
+287,29,31,malignant melanoma,10,False,True
+288,23,36,Bannayan - Zonana ( BZS ) or Ruvalcaba - Riley - Smith syndrome,0,False,False
+288,17,18,CD,4,False,False
+288,12,14,hamartoma syndromes,3,False,True
+288,14,16,Cowden disease,0,False,False
+289,8,9,BZS,0,False,False
+289,4,5,CD,4,False,False
+290,12,13,CD,4,False,False
+292,7,8,CD,4,False,False
+292,28,29,CD,4,False,False
+294,13,14,BZS,0,False,False
+296,28,29,BZS,0,False,False
+296,24,25,CD,4,False,False
+297,12,13,BZS,0,False,False
+298,9,10,CD,4,False,False
+299,13,15,breast disease,314,True,True
+299,10,11,CD,4,False,False
+301,18,21,malignant breast disease,44,True,True
+303,15,16,CD,4,False,False
+304,5,9,complement component C6 deficiency,40,False,True
+305,21,23,meningococcal meningitis,13,True,True
+305,5,6,C6D,0,False,True
+305,0,4,Complement component C6 deficiency,40,True,True
+306,15,16,meningitis,16,False,False
+306,8,9,C6D,0,False,False
+306,18,20,neisserial infection,4,True,False
+308,29,30,C6D,0,False,False
+312,20,22,congenital cataracts,20,True,True
+312,16,18,Peters anomaly,7,True,True
+312,7,8,aniridia,66,True,True
+312,30,33,isolated foveal hypoplasia,2,True,False
+312,24,27,autosomal dominant keratitis,0,False,False
+313,10,11,aniridia,66,True,True
+319,12,14,breast cancer,314,True,True
+320,1,3,Breast Cancer,314,True,True
+321,28,30,breast cancer,314,True,True
+321,7,10,inherited breast cancer,101,False,False
+321,34,36,Breast Cancer,314,True,True
+322,9,13,ovarian or other cancers,83,False,False
+324,8,12,breast - ovarian cancer,193,True,True
+325,7,12,male and female breast cancer,113,False,False
+326,24,26,breast cancer,314,True,True
+331,5,7,breast cancer,314,True,True
+332,2,4,ovarian cancer,193,True,True
+334,4,6,breast cancer,314,True,True
+335,0,3,Eye movement abnormalities,25,False,False
+335,9,13,cerebellar ataxia type I,38,True,False
+336,32,36,cerebellar ataxias type I,2,False,False
+336,42,43,SCA1,0,False,False
+336,55,56,SCA3,16,True,True
+336,62,63,MJD,25,True,True
+336,36,41,spinocerebellar ataxias 1 and 2,2,False,False
+336,57,61,Machado - Joseph disease,13,True,True
+336,48,49,SCA2,0,False,False
+337,11,12,hypermetria,0,False,True
+337,1,2,SCA1,0,False,False
+339,1,2,SCA2,0,False,False
+342,3,7,gaze - evoked nystagmus,0,False,False
+342,1,2,SCA3,16,True,False
+343,13,17,gaze - evoked nystagmus,0,False,False
+343,60,61,SCA2,0,False,False
+343,42,43,SCA3,16,False,False
+343,58,59,SCA1,0,False,False
+343,27,28,SCA1,0,False,False
+343,33,34,SCA2,0,False,False
+343,63,64,SCA3,16,False,True
+344,6,9,idiopathic ventricular fibrillation,24,True,True
+345,0,2,Ventricular fibrillation,35,True,False
+346,31,34,idiopathic ventricular fibrillation,24,True,True
+346,35,36,IVF,3,False,False
+347,4,5,IVF,3,True,False
+348,22,23,IVF,3,False,False
+348,13,15,sudden death,18,True,False
+349,1,2,IVF,3,False,False
+350,26,27,IVF,3,False,False
+352,17,18,IVF,3,False,False
+353,3,5,mucopolysaccharidosis IVA,6,True,False
+354,16,18,genetic defect,110,False,False
+354,8,13,autosomal recessive lysosomal storage disorder,9,True,True
+354,3,5,MPS IVA,5,False,False
+354,0,2,Mucopolysaccharidosis IVA,6,True,False
+355,22,24,MPS IVA,5,False,True
+356,10,12,MPS IVA,5,False,False
+365,10,12,MPS IVA,5,False,False
+366,10,13,diffuse mesangial sclerosis,8,False,False
+367,36,39,diffuse mesangial sclerosis,8,True,False
+367,44,45,pseudohermaphroditism,2,False,True
+367,32,33,DDS,6,True,True
+367,48,50,Wilms tumor,28,True,True
+367,51,52,WT,18,False,False
+367,27,31,Denys - Drash syndrome,14,True,True
+367,40,41,DMS,1,False,False
+368,3,4,DDS,6,True,True
+369,13,14,IDMS,0,False,False
+369,10,12,isolated DMS,1,False,False
+369,23,25,urogenital abnormalities,8,True,True
+369,18,19,DDS,6,True,True
+369,28,29,WT,18,False,False
+370,14,15,IDMS,0,False,False
+371,5,6,IDMS,0,False,False
+372,11,12,DDS,6,True,True
+372,4,5,IDMS,0,False,False
+373,9,10,IDMS,0,False,False
+375,15,16,DMS,1,False,False
+375,23,24,DMS,1,False,False
+377,12,17,familial breast and ovarian cancer,117,True,True
+383,22,26,breast / ovarian cancer,193,True,True
+388,4,5,hemochromatosis,31,True,True
+389,12,16,iron - overload disease,7,False,False
+389,16,18,hereditary hemochromatosis,31,False,True
+392,10,11,hemochromatosis,31,True,True
+395,17,19,Wilson disease,20,True,True
+396,35,37,Wilson disease,20,True,True
+400,28,30,Wilson disease,20,True,True
+401,11,13,myotonic dystrophy,85,True,True
+402,18,19,DM,166,True,True
+402,3,4,DM,166,True,True
+402,0,2,Myotonic dystrophy,85,True,True
+403,3,4,DM,166,True,True
+406,6,7,DM,166,True,False
+407,14,15,DM,166,True,True
+408,22,26,familial neurohypophyseal diabetes insipidus,7,True,False
+409,9,12,autosomal dominant disease,86,True,True
+409,5,6,FNDI,3,True,True
+409,0,4,Familial neurohypophyseal diabetes insipidus,7,True,False
+410,9,10,FNDI,3,True,False
+414,13,14,FNDI,3,True,True
+415,3,7,Saethre - Chotzen syndrome,0,False,False
+416,8,12,Saethre - Chotzen syndrome,0,False,False
+416,21,23,limb anomalies,12,False,False
+416,19,20,craniosynostosis,1,False,True
+416,15,18,autosomal dominant condition,44,False,False
+419,16,20,Saethre - Chotzen syndrome,0,False,False
+421,36,39,broad great toes,3,False,False
+421,32,33,ptosis,1,False,True
+421,41,42,clinodactyly,0,False,False
+421,20,22,coronal synostosis,0,False,False
+421,23,24,brachycephaly,0,False,False
+421,34,35,hypertelorism,1,False,True
+421,25,28,low frontal hairline,0,False,False
+421,29,31,facial asymmetry,1,False,False
+423,20,22,craniosynostotic condition,0,False,False
+423,25,34,"Saethre - Chotzen , Crouzon , and Pfeiffer syndromes",0,False,False
+424,5,7,Angelman syndrome,8,True,True
+425,22,23,UPD,5,False,False
+425,19,21,uniparental disomy,7,False,False
+425,3,4,AS,1178,True,False
+425,0,2,Angelman syndrome,8,True,True
+427,14,15,AS,1178,False,False
+431,39,40,AS,1178,False,False
+431,29,30,AS,1178,False,False
+431,20,21,AS,1178,False,False
+433,1,2,hemochromatosis,31,False,True
+434,19,21,premature death,46,False,False
+434,16,18,iron overload,7,False,False
+434,0,1,Hemochromatosis,31,True,True
+434,3,8,inherited disorder of iron metabolism,53,False,False
+435,1,2,hemochromatosis,31,True,True
+436,1,2,hemochromatosis,31,True,True
+443,5,9,attenuated adenomatous polyposis coli,40,False,False
+444,27,28,FAP,44,True,True
+444,23,26,familial adenomatous polyposis,60,True,True
+444,6,7,tumor,151,True,True
+444,17,18,AAPC,6,True,True
+444,12,16,attenuated adenomatous polyposis coli,40,False,False
+445,16,18,colorectal cancer,69,True,True
+445,9,11,colonic adenomas,3,False,True
+445,0,1,AAPC,6,True,True
+446,13,14,AAPC,6,True,True
+447,16,17,APC,144,True,True
+447,25,26,AAPC,6,True,True
+448,5,6,APC,144,False,False
+449,9,10,APC,144,True,False
+450,5,7,colorectal adenomas,8,True,True
+451,16,17,adenomas,8,False,True
+452,14,16,rectal polyp,0,False,False
+452,11,13,colorectal adenomas,8,False,True
+452,2,3,AAPC,6,True,False
+453,1,3,desmoid tumors,1,True,True
+454,6,7,AAPC,6,True,True
+454,13,14,APC,144,True,False
+455,16,17,FAP,44,True,True
+456,0,3,Wilms ' tumor,28,True,False
+457,11,13,Wilms tumor,28,True,True
+460,12,16,Denys - Drash syndrome,14,True,True
+460,9,11,male pseudohermaphroditism,2,False,False
+463,4,8,Prader - Willi syndrome,38,True,True
+465,13,17,Prader - Willi syndrome,38,True,True
+465,18,19,PWS,81,True,True
+466,10,11,PWS,81,True,True
+467,21,22,PWS,81,True,True
+468,38,39,PWS,81,True,True
+470,8,11,ataxia - telangiectasia,51,True,True
+472,18,21,A - T,244,False,False
+472,14,17,ataxia - telangiectasia,51,True,True
+472,12,14,recessive disease,95,True,True
+473,14,17,A - T,244,False,False
+473,41,44,A - T,244,False,False
+482,22,27,G ( M2 ) gangliosidosis,4,False,False
+483,33,34,TSD,35,True,True
+483,28,32,Tay - Sachs disease,38,True,True
+483,38,49,"infantile form of G ( M2 ) gangliosidosis , Type 1",4,False,False
+485,36,41,G ( M2 ) gangliosidosis,4,False,False
+488,69,70,TSD,35,False,False
+490,15,19,Hex A enzyme deficiency,8,False,False
+491,32,35,Hex A deficiency,8,False,True
+492,5,7,Pendred syndrome,19,True,True
+493,4,7,autosomal recessive disorder,95,True,True
+493,11,12,deafness,14,False,True
+493,13,14,goiter,7,True,False
+493,0,2,Pendred syndrome,19,True,True
+496,12,13,Pendred,19,False,True
+496,6,7,PDS,26,True,False
+500,0,1,Pendred,19,True,True
+502,13,15,Pendred syndrome,19,True,True
+502,5,6,PDS,26,True,True
+503,14,19,X - linked dilated cardiomyopathy,11,True,True
+503,10,11,DMD,118,True,True
+504,0,5,X - linked dilated cardiomyopathy,11,True,True
+504,19,21,myocardial involvement,59,False,False
+504,13,14,dystrophinopathy,0,False,True
+504,27,29,skeletal myopathy,32,False,True
+504,6,7,XLDCM,0,False,False
+505,34,35,XLDCM,0,False,True
+505,7,10,Duchenne muscular dystrophy,63,True,True
+505,20,21,XLDCM,0,False,False
+506,21,22,XLDCM,0,False,False
+508,22,23,XLDCM,0,False,False
+509,6,8,adrenal insufficiency,17,True,True
+509,4,5,obesity,10,False,False
+511,6,8,ACTH deficiency,6,False,True
+512,44,45,obesity,10,False,False
+512,67,68,obesity,10,False,False
+513,34,36,ACTH deficiency,6,True,True
+513,28,29,obesity,10,True,False
+517,28,30,adrenal insufficiency,17,True,True
+517,18,21,monogenic endocrine disorder,0,True,False
+517,8,10,genetic defect,110,False,False
+517,26,27,obesity,10,False,False
+518,5,8,phenylalanine hydroxylase deficiency,44,False,True
+519,0,1,Phenylketonuria,37,True,True
+519,2,3,PKU,56,True,True
+519,5,7,mild hyperphenylalaninemia,5,False,False
+519,8,9,MHP,2,False,False
+519,11,13,allelic disorders,35,False,False
+520,11,13,PAH deficiency,87,True,True
+526,20,22,PAH deficiency,87,True,True
+527,34,35,hyperphenylalaninemia,5,True,True
+528,11,13,myotonic dystrophy,85,True,True
+529,27,29,myotonic dystrophy,85,True,True
+529,30,31,DM,166,True,True
+532,7,8,DM,166,True,True
+532,11,13,genetic diseases,40,True,False
+533,32,33,DM,166,True,True
+535,8,9,DM,166,True,True
+538,8,9,retinoblastoma,40,False,True
+538,16,17,tumor,151,True,True
+539,27,28,retinoblastoma,40,True,True
+540,6,8,unilateral tumors,21,True,True
+543,16,17,tumors,117,True,True
+545,3,7,Prader - Willi syndrome,38,True,True
+545,0,2,Maternal disomy,10,False,False
+546,19,23,Prader - Willi syndrome,38,True,True
+546,0,9,Maternal uniparental disomy ( UPD ) for chromosome 15,5,False,False
+546,24,25,PWS,81,True,True
+547,7,10,maternal disomy 15,10,False,False
+547,11,12,PWS,81,True,True
+548,18,19,PWS,81,True,True
+550,8,9,PWS,81,True,True
+550,25,26,PWS,81,True,True
+554,0,2,Maternal disomy,10,False,False
+556,29,30,PWS,81,True,True
+556,0,2,Uniparental disomy,7,False,False
+557,13,16,maternal UPD 15,5,False,False
+557,17,18,PWS,81,True,True
+558,0,6,Schwartz - Jampel syndrome type 2,3,False,False
+558,7,11,Stuve - Wiedemann syndrome,0,False,False
+559,25,27,skeletal dysplasia,32,True,True
+559,20,21,SJS,8,True,True
+559,23,24,myotonia,21,False,True
+559,15,19,Schwartz - Jampel syndrome,3,False,False
+559,31,34,SJS type 2,8,False,False
+560,10,14,Stuve - Wiedemann syndrome,0,False,False
+560,20,21,campomelia,0,False,False
+560,30,32,early death,74,False,False
+560,27,28,contractures,9,False,False
+560,15,16,SWS,0,True,True
+560,24,26,skeletal dysplasia,32,True,True
+561,29,32,SJS type 2,8,False,False
+561,39,40,SWS,0,False,False
+562,19,21,neuromuscular disorder,28,True,True
+562,23,26,congenital joint contractures,7,True,True
+562,8,9,SWS,0,False,False
+562,34,35,hyperthermia,14,False,False
+562,45,50,campomelic - metaphyseal skeletal dysplasia,0,False,False
+562,6,7,SJS,8,False,True
+564,13,15,bone dysplasia,45,True,True
+564,22,25,SJS type 2,8,False,False
+564,28,29,SWS,0,False,False
+565,5,8,SJS type 2,8,False,False
+565,3,4,SWS,0,False,False
+566,5,8,von Willebrand disease,27,False,False
+566,13,14,thrombosis,46,True,True
+567,9,12,von Willebrand disease,27,True,True
+567,0,7,von Willebrand factor ( vWf ) deficiency,27,False,False
+569,0,3,vWf - deficient,46,False,False
+570,6,8,von Willebrand,27,False,False
+573,14,16,vascular injury,51,True,False
+573,1,2,thrombosis,46,False,False
+575,10,13,von Willebrand disease,27,True,True
+576,6,9,hereditary ovarian cancer,98,True,True
+577,0,3,Hereditary Ovarian Cancer,98,True,True
+578,18,20,ovarian cancer,193,True,True
+579,19,24,hereditary forms of ovarian cancer,50,False,False
+579,4,6,ovarian cancer,193,True,True
+580,6,9,hereditary ovarian cancer,98,True,True
+584,6,8,ovarian cancer,193,True,True
+587,6,8,ovarian cancer,193,True,True
+588,10,12,ovarian cancer,193,True,True
+589,4,5,adrenoleukodystrophy,49,True,True
+590,22,23,ALD,124,True,True
+590,8,9,ALD,124,True,True
+590,6,7,adrenoleukodystrophy,49,True,True
+592,41,42,ALD,124,False,True
+594,21,23,Alzheimers disease,0,True,True
+594,24,25,AD,8,False,False
+595,9,15,abnormalities in the bilateral cerebellar hemispheres,1,False,False
+596,11,17,demyelination of the cerebral white matter,5,False,False
+596,31,32,ALD,124,False,True
+598,15,16,ALD,124,True,True
+599,20,22,insidious lesion,0,False,False
+599,49,50,ALD,124,True,True
+599,46,48,neuronal degeneration,38,True,True
+601,16,19,complement C9 deficiency,40,False,False
+602,0,8,Deficiency of the ninth component of human complement,5,False,False
+602,15,17,complement deficiency,89,True,True
+603,19,21,meningococcal meningitis,13,True,True
+603,11,14,C9 - deficient,40,False,True
+603,6,8,C9 deficiency,40,True,True
+604,28,31,C9 - deficient,40,False,False
+606,15,17,C9 deficiency,40,False,False
+608,1,5,breast and ovarian cancer,193,True,True
+610,10,13,deficient in BRCA1,115,False,False
+615,18,21,autosomal dominant keratitis,0,False,False
+615,15,17,Peters anomaly,7,True,True
+615,13,14,aniridia,66,True,False
+615,23,26,familial foveal dysplasia,2,True,True
+616,14,15,aniridia,66,True,True
+617,21,22,Aniridia,66,True,True
+622,14,15,aniridia,66,True,True
+623,10,21,very - long - chain acyl - coenzyme A dehydrogenase deficiency,16,False,False
+623,3,5,hypertrophic cardiomyopathy,10,True,True
+624,0,14,Very - long - chain acyl - coenzyme A dehydrogenase ( VLCAD ) deficiency,16,False,False
+625,26,28,hypertrophic cardiomyopathy,10,True,False
+625,13,15,VLCAD deficiency,43,True,True
+625,34,35,hypotonia,6,True,True
+625,31,32,encephalopathy,34,True,True
+625,29,30,hepatomegaly,3,False,True
+626,3,5,VLCAD deficiency,43,True,True
+630,18,19,cardiomyopathy,59,True,True
+630,3,5,VLCAD deficiency,43,True,True
+632,15,20,insulin - dependent diabetes mellitus,16,False,False
+632,21,22,IDDM,9,True,True
+633,15,16,diabetes,60,True,True
+638,9,11,colorectal tumors,69,True,True
+638,1,2,APC,144,False,False
+639,22,26,colorectal adenomas and carcinoma,8,False,False
+639,1,4,familial adenomatous polyposis,60,True,True
+639,34,35,APC,144,True,True
+639,5,6,FAP,44,True,True
+639,12,15,autosomal dominant disease,86,False,False
+640,3,4,FAP,44,True,True
+640,25,26,APC,144,True,True
+640,5,9,attenuated adenomatous polyposis coli,40,False,False
+641,23,24,FAP,44,True,True
+641,9,11,colorectal adenomas,8,True,True
+641,0,4,Attenuated adenomatous polyposis coli,40,False,False
+642,12,13,APC,144,True,True
+642,6,7,adenomas,8,False,True
+643,20,22,colorectal tumors,69,True,True
+643,8,9,APC,144,True,False
+643,25,26,adenomas,8,False,True
+644,10,16,colorectal adenomas and / or carcinoma,8,False,False
+644,28,29,APC,144,True,True
+646,29,34,metaplastic polyps of the colorectum,0,False,False
+647,22,26,colorectal adenomas and carcinoma,8,False,False
+647,34,35,FAP,44,True,True
+647,41,43,colorectal cancer,69,True,True
+647,13,14,APC,144,True,True
+648,9,10,CLD,0,False,False
+648,5,8,congenital chloride diarrhea,6,False,False
+649,0,3,Congenital chloride diarrhea,6,False,False
+649,4,5,CLD,0,False,False
+650,10,11,CLD,0,False,False
+653,21,22,CLD,0,False,True
+655,38,39,PDS,26,True,False
+655,34,36,Pendred syndrome,19,True,True
+655,21,22,CLD,0,False,False
+656,4,5,cancer,534,True,True
+657,7,10,familial adenomatous polyposis,60,True,True
+657,24,25,polyps,12,False,False
+657,17,20,autosomal dominant disorder,86,True,False
+657,34,36,colorectal cancer,69,True,True
+657,11,12,FAP,44,True,True
+657,37,38,CRC,0,False,False
+658,0,1,APC,144,True,False
+658,13,14,tumours,37,False,True
+661,17,18,CRC,0,False,False
+662,7,8,cancer,534,True,True
+663,3,9,"colorectal , breast and other cancers",69,False,False
+664,5,7,Friedreich ataxia,21,True,True
+664,17,18,FRDA,42,True,True
+665,18,19,FRDA,42,True,False
+665,0,2,Friedreich ataxia,21,True,True
+673,9,11,metachromatic leukodystrophy,11,True,False
+674,13,14,MLD,21,True,True
+674,10,12,metachromatic leukodystrophy,11,False,True
+674,0,4,Deficiency of arylsulfatase A,9,False,False
+675,8,9,MLD,21,True,True
+676,14,15,MLD,21,True,True
+679,24,25,MLD,21,False,True
+680,8,11,renal cell carcinoma,80,True,True
+680,17,21,von Hippel - Lindau,19,False,False
+681,18,21,renal cell carcinoma,80,True,True
+681,10,11,VHL,84,True,True
+681,5,9,von Hippel - Lindau,19,True,True
+684,16,19,renal cell carcinoma,80,True,True
+684,4,5,VHL,84,False,False
+686,5,6,VHL,84,True,True
+688,10,11,cancers,83,False,True
+689,29,30,cancer,534,True,True
+690,17,19,Wolfram syndrome,5,True,True
+690,14,16,optic atrophy,24,True,False
+690,11,13,diabetes mellitus,19,False,False
+691,10,14,autosomal recessive neurodegenerative disorder,13,True,True
+691,0,2,Wolfram syndrome,5,True,True
+691,22,27,insulin - dependent diabetes mellitus,16,False,False
+691,3,4,WFS,0,True,True
+691,29,31,optic atrophy,24,True,True
+693,13,14,WFS,0,False,False
+694,21,22,WFS,0,False,False
+696,10,11,tumor,151,True,True
+697,12,18,breast and / or ovarian cancer,193,False,False
+701,15,22,hereditary breast and / or ovarian cancer,98,False,False
+703,28,30,cerebrotendinous xanthomatosis,10,True,True
+703,31,32,CTX,15,True,True
+709,24,32,deficiency in the sterol 27 - hydroxylase activity,4,False,False
+711,5,8,ataxia - telangiectasia,51,True,True
+712,17,20,A - T,244,False,False
+712,10,13,autosomal recessive disorder,95,True,True
+712,13,16,ataxia - telangiectasia,51,True,True
+713,14,17,A - T,244,False,False
+720,11,14,A - T,244,False,False
+720,23,26,A - T,244,False,False
+724,4,7,A - T,244,False,False
+725,14,18,autosomal recessive Alport syndrome,0,False,True
+726,7,9,hematuric glomerulonephritis,0,False,False
+726,11,15,glomerular basement membrane abnormalities,11,False,False
+726,0,4,Autosomal recessive Alport syndrome,0,False,True
+728,33,37,autosomal recessive Alport syndrome,0,False,True
+732,8,12,breast and ovarian cancer,193,True,True
+733,25,29,breast / ovarian cancer,193,True,True
+733,22,24,breast cancer,314,True,True
+733,9,11,breast cancer,314,True,True
+734,11,12,cancer,534,True,True
+740,8,10,ovarian cancer,193,True,True
+742,10,12,breast cancer,314,True,True
+743,6,8,breast cancer,314,True,True
+745,15,17,breast cancer,314,True,True
+745,18,22,breast / ovarian cancer,193,True,True
+746,12,15,Duchenne muscular dystrophy,63,True,True
+746,9,11,cognitive impairment,65,False,False
+747,12,15,Duchenne muscular dystrophy,63,True,True
+747,16,17,DMD,118,True,True
+747,32,33,DMD,118,True,True
+747,27,29,cognitive impairment,65,False,False
+748,21,22,DMD,118,True,True
+751,27,29,cognitive impairment,65,False,False
+752,17,19,cerebral dysfunction,99,True,True
+753,31,33,cognitive impairment,65,False,False
+753,35,36,DMD,118,True,True
+753,20,21,DMD,118,True,False
+754,12,18,hereditary non - polyposis colorectal cancer,66,True,False
+755,12,13,HNPCC,5,False,False
+755,5,11,hereditary non - polyposis colorectal cancer,66,True,False
+756,13,15,colorectal cancer,69,True,True
+758,23,24,cancer,534,True,True
+759,12,14,hereditary coproporphyria,0,False,False
+760,13,17,deficiency of coproporphyrinogen oxidase,0,False,False
+760,7,10,autosomal dominant disease,86,True,True
+760,3,4,HCP,0,False,False
+760,0,2,Hereditary coproporphyria,0,False,False
+761,10,11,HCP,0,False,False
+767,0,5,Human complement factor H deficiency,89,False,False
+767,7,10,hemolytic uremic syndrome,11,True,True
+768,24,27,acute renal disease,293,True,False
+768,7,16,deficiency in the human complement regulatory protein Factor H,14,False,False
+769,15,16,HUS,5,True,True
+769,11,14,hemolytic uremic syndrome,11,False,False
+773,0,3,Factor H deficiency,141,False,True
+773,10,11,HUS,5,True,True
+773,6,8,complement deficiency,89,True,True
+774,17,18,HUS,5,False,False
+775,8,10,myotonic dystrophy,85,True,True
+776,1,3,myotonic dystrophy,85,True,True
+776,37,38,DM,166,True,True
+776,4,5,DM,166,True,True
+777,7,8,DM,166,False,False
+778,8,9,DM,166,True,True
+779,6,7,DM,166,True,True
+780,30,31,DM,166,True,True
+782,15,16,DM,166,True,True
+782,17,19,Friedreichs ataxia,0,True,True
+783,4,6,C6 deficiency,40,True,True
+784,0,8,Deficiency of the sixth component of human complement,8,False,False
+785,13,15,C6 deficiency,40,False,False
+785,0,2,Meningococcal disease,13,True,True
+790,10,13,C6 - deficient,40,False,False
+791,0,3,Complement C7 deficiency,60,True,True
+792,5,7,C7 deficiency,60,True,True
+796,9,11,C7 defects,60,True,True
+797,19,22,bipolar affective disorder,6,True,True
+798,4,5,BPAD,3,False,False
+798,20,21,hypomania,3,False,True
+798,16,17,mania,9,True,True
+798,0,3,Bipolar affective disorder,6,True,True
+798,6,10,manic - depressive illness,6,False,False
+798,25,26,depression,46,False,False
+799,12,13,BPAD,3,False,False
+800,22,23,BPAD,3,False,False
+801,16,17,BPAD,3,False,False
+801,25,27,genetic disorders,93,True,True
+801,64,65,BPAD,3,False,False
+801,37,39,psychiatric disorder,20,True,True
+803,23,25,affective disorders,6,True,False
+803,18,19,BPAD,3,False,False
+804,3,5,myotonic dystrophy,85,True,True
+805,7,10,autosomal dominant disease,86,False,True
+805,3,4,DM,166,True,True
+805,0,2,Myotonic dystrophy,85,True,True
+806,15,16,DM,166,True,True
+806,5,8,congenital myotonic dystrophy,49,True,True
+806,9,10,CDM,0,False,False
+806,3,4,infertility,5,False,False
+807,30,31,DM,166,True,True
+807,17,18,DM,166,True,True
+808,4,5,DM,166,True,True
+809,19,20,DM,166,True,False
+813,16,17,DM,166,True,True
+813,5,6,DM,166,True,True
+814,7,8,DM,166,True,False
+815,2,3,hemochromatosis,31,True,True
+816,3,4,hemochromatosis,31,False,False
+816,9,11,early death,74,False,False
+818,27,29,iron overload,7,False,False
+819,12,13,cirrhosis,16,False,True
+820,20,21,hemochromatosis,31,True,True
+821,14,15,hemochromatosis,31,True,True
+822,7,9,hepatic cirrhosis,16,False,False
+822,5,6,hemochromatosis,31,True,True
+823,17,19,colorectal cancer,69,True,True
+823,4,5,APC,144,True,False
+824,19,21,colorectal cancer,69,True,True
+825,2,3,APC,144,True,False
+826,11,13,colorectal cancer,69,True,False
+827,15,17,colorectal cancer,69,True,True
+828,26,27,neoplasia,3,False,True
+829,7,9,colorectal cancer,69,True,True
+833,8,9,cancer,534,False,False
+833,28,29,cancer,534,True,True
+834,28,29,neoplasia,3,False,False
+834,0,2,Colorectal neoplasia,3,False,True
+835,28,30,colorectal cancer,69,True,True
+835,11,17,"colorectal , or other , cancers",69,False,False
+836,8,10,hereditary coproporphyria,0,False,True
+837,16,22,deficient activity of coproporphyrinogen III oxidase,0,False,False
+837,8,10,hepatic porphyria,0,False,True
+837,3,4,HC,4,False,False
+837,0,2,Hereditary coproporphyria,0,False,False
+838,25,27,infectious diseases,6,True,False
+838,11,13,neurological dysfunction,45,True,True
+840,45,46,HC,4,False,False
+846,15,16,HC,4,False,False
+846,29,31,gene defects,81,False,False
+847,18,20,metachromatic leukodystrophy,11,True,True
+848,15,16,MLD,21,True,True
+848,12,14,metachromatic leukodystrophy,11,False,False
+849,38,39,MLD,21,True,True
+854,8,9,MLD,21,True,True
+855,18,19,MLD,21,True,True
+856,8,9,MLD,21,False,True
+858,8,11,neurofibromatosis type 1,0,False,False
+858,5,7,hematological malignancy,5,False,False
+859,13,17,hereditary nonpolyposis colorectal cancer,2,False,True
+861,31,34,neurofibromatosis type 1,0,False,False
+861,7,11,hereditary nonpolyposis colorectal cancer,2,False,True
+861,14,16,hematological malignancy,5,False,False
+861,35,36,NF1,1,False,False
+863,28,31,neurofibromatosis type 1,0,False,False
+863,21,22,leukemia,28,False,False
+863,25,26,lymphoma,23,False,False
+864,17,20,congenital eye malformations,17,True,True
+865,19,23,malformation of the eye,4,False,False
+865,7,8,aniridia,66,True,True
+865,9,14,congenital absence of the iris,7,False,False
+866,6,7,aniridia,66,True,True
+867,32,33,aniridia,66,True,True
+868,32,33,aniridia,66,True,True
+869,15,17,ectopia pupillae,0,False,False
+869,25,27,searching gaze,0,False,False
+869,36,37,aniridia,66,False,True
+869,22,24,congenital nystagmus,4,True,True
+869,18,20,displaced pupils,1,False,False
+871,25,29,PAX6 - related disease,49,False,False
+872,16,23,deficiency of the second component of complement,49,False,False
+873,18,25,deficiency of the second component of complement,49,False,False
+874,10,12,C2 deficiency,58,True,True
+875,7,9,C2 deficiency,58,True,True
+876,11,13,C2 deficiency,58,True,True
+878,10,12,C2 deficiency,58,True,True
+886,84,86,C2 deficiency,58,True,True
+886,39,41,C2 deficiency,58,True,True
+886,10,12,C2 deficiency,58,True,True
+886,47,49,C2 deficiency,58,True,True
+887,11,16,Emery - Dreifuss muscular dystrophy,17,True,True
+888,18,19,EDMD,15,True,True
+888,12,17,Emery - Dreifuss muscular dystrophy,17,True,True
+893,31,33,cardiac defects,81,True,True
+893,34,35,EDMD,15,True,True
+895,20,21,EDMD,15,True,True
+898,1,2,EDMD,15,True,True
+899,4,6,copper toxicosis,1,False,False
+900,8,10,inherited disorder,101,False,True
+900,1,4,hepatic copper accumulation,13,False,False
+901,19,20,WD,6,True,True
+901,4,7,hepatic copper accumulation,13,False,True
+901,16,18,Wilson disease,20,True,True
+903,14,19,non - Indian childhood cirrhosis,10,False,False
+903,11,13,copper overload,7,False,False
+904,24,26,liver disease,212,False,True
+904,9,10,CT,20,False,False
+904,6,8,copper toxicosis,1,False,False
+905,11,12,CT,20,False,False
+905,4,5,WD,6,True,True
+906,9,10,CT,20,False,False
+907,22,23,WD,6,False,False
+907,27,28,CT,20,False,False
+908,14,15,CT,20,False,False
+912,28,30,colorectal cancer,69,False,True
+912,16,17,FAP,44,True,True
+912,4,5,APC,144,True,True
+912,23,24,APC,144,False,False
+913,16,19,familial adenomatous polyposis,60,True,True
+913,6,8,colorectal cancer,69,True,True
+913,20,21,FAP,44,True,True
+913,30,33,adenomatous polyposis coli,40,True,True
+913,34,35,APC,144,True,True
+914,35,37,colorectal cancer,69,False,False
+914,9,10,APC,144,True,True
+914,29,30,APC,144,True,True
+915,15,17,colorectal cancer,69,False,False
+915,9,10,FAP,44,True,True
+915,2,3,APC,144,False,False
+916,12,13,FAP,44,True,True
+917,20,22,colorectal cancer,69,True,True
+918,15,16,FAP,44,True,True
+920,23,25,colorectal cancer,69,False,False
+920,18,19,FAP,44,True,True
+921,0,3,Inherited colorectal polyposis,66,False,False
+921,4,5,cancer,534,True,False
+922,15,17,colorectal tumor,69,False,True
+922,9,10,APC,144,True,True
+922,19,23,familial adenomatous polyposis syndrome,60,True,True
+923,17,18,APC,144,True,True
+924,26,28,adenomatous polyps,12,True,True
+924,7,8,APC,144,True,False
+924,31,34,"colorectal cancer ,",69,False,False
+928,2,4,colorectal neoplasia,3,False,True
+929,15,17,colorectal cancers,69,True,True
+929,13,14,adenomas,8,False,False
+930,25,27,colorectal cancer,69,True,True
+930,10,11,adenoma,5,False,False
+931,40,42,colorectal cancer,69,True,True
+932,12,17,non - inherited breast carcinomas,36,False,False
+933,11,16,hereditary breast and ovarian cancer,98,True,False
+933,6,7,tumour,45,False,True
+933,28,32,non - familial cancers,83,False,False
+934,5,7,sporadic cancers,70,True,True
+934,26,33,non - familial breast and ovarian cancers,83,False,False
+937,23,25,breast malignancies,5,True,True
+938,19,24,low - grade ductal carcinomas,1,False,False
+938,15,18,invasive lobular cancers,3,False,False
+939,16,18,ductal carcinomas,1,False,True
+939,34,37,sporadic breast cancers,70,True,True

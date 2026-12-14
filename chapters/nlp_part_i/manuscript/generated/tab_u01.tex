@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Next-day DJIA direction on the official test period (2015-01-02 to 2016-07-01, $n=378$ trading days) for the Kaggle Daily News for Stock Market Prediction dataset \cite{Sun:2016DJIA}. New experimental results produced by the companion code; 95\% moving-block bootstrap intervals (block = 10 trading days).}
+\label{tab:dowjones_compare}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Accuracy & 95\% CI & ROC AUC & 95\% CI \\
+\midrule
+Majority class & 0.508 & [0.460, 0.548] & -- & -- \\
+Label persistence & 0.458 & [0.407, 0.505] & -- & -- \\
+TF--IDF + LR & 0.508 & [0.463, 0.558] & 0.524 & [0.470, 0.587] \\
+CNN--LSTM & 0.508 & [0.460, 0.548] & 0.477 & [0.415, 0.539] \\
+\bottomrule
+\end{tabular}
+\end{table}

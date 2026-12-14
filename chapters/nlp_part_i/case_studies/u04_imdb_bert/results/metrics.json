@@ -1,0 +1,164 @@
+{
+  "dataset": "stanfordnlp/imdb rev e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (25,000 train / 25,000 test)",
+  "full_data_reference": {
+    "TF-IDF + LR": {
+      "n": 25000,
+      "accuracy": 0.9042,
+      "accuracy_ci95": [
+        0.900597,
+        0.9078010000000001
+      ],
+      "macro_f1": 0.9041996614032832,
+      "ece_10bin": 0.07226157464086642,
+      "confusion_matrix[[tn,fp],[fn,tp]]": [
+        [
+          11279,
+          1221
+        ],
+        [
+          1174,
+          11326
+        ]
+      ]
+    },
+    "Word2Vec mean + LR": {
+      "n": 25000,
+      "accuracy": 0.84532,
+      "accuracy_ci95": [
+        0.84108,
+        0.849681
+      ],
+      "macro_f1": 0.8453107807700366,
+      "ece_10bin": 0.05000922237634657,
+      "confusion_matrix[[tn,fp],[fn,tp]]": [
+        [
+          10663,
+          1837
+        ],
+        [
+          2030,
+          10470
+        ]
+      ]
+    }
+  },
+  "matched_budget": {
+    "train": 4000,
+    "valid": 1000,
+    "test": 2000,
+    "length_tertile_cutpoints_words": [
+      136.0,
+      220.0
+    ],
+    "results": {
+      "TF-IDF + LR": {
+        "n": 2000,
+        "accuracy": 0.8655,
+        "accuracy_ci95": [
+          0.8514875000000001,
+          0.8805124999999999
+        ],
+        "macro_f1": 0.8654983523548163,
+        "ece_10bin": 0.12002060821314244,
+        "confusion_matrix[[tn,fp],[fn,tp]]": [
+          [
+            862,
+            138
+          ],
+          [
+            131,
+            869
+          ]
+        ],
+        "accuracy_by_stratum": {
+          "length_short": 0.8701492537313433,
+          "length_medium": 0.8708708708708709,
+          "length_long": 0.8554216867469879,
+          "negation_present": 0.8643954575818303,
+          "negation_absent": 0.8687872763419483
+        }
+      },
+      "Word2Vec mean + LR": {
+        "n": 2000,
+        "accuracy": 0.789,
+        "accuracy_ci95": [
+          0.7719875,
+          0.8080125
+        ],
+        "macro_f1": 0.788931613842885,
+        "ece_10bin": 0.09579773816466332,
+        "confusion_matrix[[tn,fp],[fn,tp]]": [
+          [
+            807,
+            193
+          ],
+          [
+            229,
+            771
+          ]
+        ],
+        "accuracy_by_stratum": {
+          "length_short": 0.7940298507462686,
+          "length_medium": 0.7972972972972973,
+          "length_long": 0.7756024096385542,
+          "negation_present": 0.7942551770207081,
+          "negation_absent": 0.7733598409542743
+        }
+      },
+      "BERT-mini fine-tuned": {
+        "n": 2000,
+        "accuracy": 0.8395,
+        "accuracy_ci95": [
+          0.8225,
+          0.8565125
+        ],
+        "macro_f1": 0.8393505558545837,
+        "ece_10bin": 0.05880848011374472,
+        "confusion_matrix[[tn,fp],[fn,tp]]": [
+          [
+            870,
+            130
+          ],
+          [
+            191,
+            809
+          ]
+        ],
+        "accuracy_by_stratum": {
+          "length_short": 0.8791044776119403,
+          "length_medium": 0.8528528528528528,
+          "length_long": 0.786144578313253,
+          "negation_present": 0.8216432865731463,
+          "negation_absent": 0.8926441351888668
+        }
+      }
+    },
+    "bert_minus_tfidf_accuracy": {
+      "diff": -0.026000000000000023,
+      "p_paired_bootstrap": 0.002
+    }
+  },
+  "bert": {
+    "model": "google/bert_uncased_L-4_H-256_A-4",
+    "revision": "387825ce42dbb39b87911cdf8e383ee3b25184f8",
+    "max_length": 256,
+    "epochs": 3,
+    "batch": 16,
+    "lr": 5e-05,
+    "warmup": 0.1
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

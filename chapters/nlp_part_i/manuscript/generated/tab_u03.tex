@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{NCBI Disease test-mention recall stratified by the minimum embedding-corpus frequency of the mention's tokens, and overall span F1, for identically trained Word2Vec and fastText skip-gram embeddings feeding the same tagger. New experimental results; NCBI Disease Corpus \cite{Dogan:2014}; fastText \cite{Bojanowski:2017}. Brackets: 95\% bootstrap intervals.}
+\label{tab:fasttext_comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Min.\ token frequency & Mentions & Word2Vec recall & fastText recall \\
+\midrule
+0 (OOV) & 112 & 0.054 [0.02, 0.10] & 0.179 [0.12, 0.25] \\
+1--4 & 94 & 0.106 [0.05, 0.17] & 0.202 [0.13, 0.29] \\
+5--19 & 224 & 0.460 [0.40, 0.52] & 0.473 [0.41, 0.54] \\
+20+ & 530 & 0.708 [0.67, 0.75] & 0.685 [0.65, 0.72] \\
+All (span F1) & 960 & 0.540 [0.51, 0.57] & 0.536 [0.51, 0.57] \\
+\bottomrule
+\end{tabular}
+\end{table}

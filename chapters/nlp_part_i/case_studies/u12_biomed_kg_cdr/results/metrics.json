@@ -1,0 +1,131 @@
+{
+  "dataset": "BioCreative V CDR: relation classifier trained on 500 training abstracts; evaluated on 500 development abstracts",
+  "train_pairs": 5430,
+  "train_positive_pairs": 1037,
+  "decision_threshold": 0.43999999999999995,
+  "feature_names": [
+    "shared_sentences",
+    "any_shared_sentence",
+    "min_sentence_distance",
+    "log_min_char_distance",
+    "cue_sentences",
+    "any_cue",
+    "log_chem_mentions",
+    "log_dis_mentions",
+    "chem_in_title",
+    "dis_in_title",
+    "is_top_chemical",
+    "chem_sentences",
+    "dis_sentences"
+  ],
+  "coefficients": [
+    -0.14904037013729898,
+    -0.14050832685778186,
+    -0.13199143050163767,
+    -0.27052599417851364,
+    0.40282076430800834,
+    0.41184510234401606,
+    0.9071260160756317,
+    0.13303243371806292,
+    0.4909955112247585,
+    -0.10933433644245741,
+    1.0243970169903303,
+    -0.21132358374843738,
+    0.02868338962814697
+  ],
+  "stages": {
+    "1 mention detection (span F1)": {
+      "f1": 0.8103581267217631,
+      "ci95": [
+        0.7959165447149443,
+        0.8232451862577613
+      ]
+    },
+    "2 normalized concepts (doc-level F1)": {
+      "precision": 0.5519828510182208,
+      "recall": 0.6110946306733906,
+      "f1": 0.5800366042517247,
+      "tp": 2060,
+      "pred": 3732,
+      "gold": 3371,
+      "ci95": [
+        0.5623015415191965,
+        0.5957360634853581
+      ]
+    },
+    "3 relations, predicted entities": {
+      "precision": 0.15577249575551783,
+      "recall": 0.36264822134387353,
+      "f1": 0.2179334916864608,
+      "tp": 367,
+      "pred": 2356,
+      "gold": 1012,
+      "ci95": [
+        0.19729561383809852,
+        0.23938190961912748
+      ]
+    },
+    "3 relations, gold entities": {
+      "precision": 0.34001670843776105,
+      "recall": 0.8043478260869565,
+      "f1": 0.4779800352319436,
+      "tp": 814,
+      "pred": 2394,
+      "gold": 1012,
+      "ci95": [
+        0.4549984615664456,
+        0.5012006762098605
+      ]
+    }
+  },
+  "baselines": {
+    "document co-occurrence (gold entities)": {
+      "precision": 0.19235886713552555,
+      "recall": 1.0,
+      "f1": 0.32265263829108876,
+      "tp": 1012,
+      "pred": 5261,
+      "gold": 1012,
+      "ci95": [
+        0.29740923518136786,
+        0.3476239432255309
+      ]
+    },
+    "sentence co-occurrence (gold entities)": {
+      "precision": 0.3085277554304103,
+      "recall": 0.7579051383399209,
+      "f1": 0.43853630646083475,
+      "tp": 767,
+      "pred": 2486,
+      "gold": 1012,
+      "ci95": [
+        0.41345324651835774,
+        0.4622915928529105
+      ]
+    }
+  },
+  "normalization_accuracy_on_detected_mentions": {
+    "accuracy": 0.7554614964500274,
+    "n": 7324
+  },
+  "graph": {
+    "gold_unique_edges": 887,
+    "predicted_unique_edges": 2132,
+    "unique_edge_overlap": 301,
+    "predicted_nodes": 1377
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

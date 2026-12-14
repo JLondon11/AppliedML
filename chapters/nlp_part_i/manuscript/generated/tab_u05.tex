@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Sentence-level sentiment accuracy on the UCI Sentiment Labelled Sentences \cite{Kotzias:2015}. BiLSTM: mean $\pm$ SD over three seeds. Leave-one-source-out rows train on the other two sources. New experimental results.}
+\label{tab:bilstm_sentiment}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Protocol & Test sentences & TF--IDF + LR & BiLSTM \\
+\midrule
+In-domain (all sources) & 450 & 0.853 & 0.810 $\pm$ 0.008 \\
+Held-out source: IMDb & 1000 & 0.712 & 0.656 $\pm$ 0.049 \\
+Held-out source: Yelp & 1000 & 0.777 & 0.724 $\pm$ 0.013 \\
+Held-out source: Amazon & 1000 & 0.783 & 0.746 $\pm$ 0.017 \\
+\bottomrule
+\end{tabular}
+\end{table}

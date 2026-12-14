@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Retrieval effectiveness on the CISI test collection (1,460 abstracts, 76 judged queries). New experimental results; embeddings trained on the CISI abstracts only; 95\% bootstrap intervals over queries. Collection: CISI \cite{CISI:collection}; GloVe objective \cite{Pennington:2014}; skip-gram \cite{Mikolov:2013}.}
+\label{tab:glove_comparison}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & MAP & 95\% CI & nDCG@10 & P@10 \\
+\midrule
+TF--IDF & 0.187 & [0.159, 0.218] & 0.337 & 0.296 \\
+BM25 & 0.191 & [0.163, 0.223] & 0.354 & 0.312 \\
+Word2Vec skip-gram & 0.178 & [0.149, 0.207] & 0.317 & 0.289 \\
+GloVe & 0.146 & [0.122, 0.171] & 0.279 & 0.257 \\
+BM25 + GloVe (RRF) & 0.190 & [0.159, 0.220] & 0.339 & 0.301 \\
+\bottomrule
+\end{tabular}
+\end{table}

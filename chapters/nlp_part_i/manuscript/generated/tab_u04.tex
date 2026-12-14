@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{IMDb sentiment classification on official test reviews \cite{Maas:2011}. Upper rows: full 25,000-review training split; lower rows: matched budget (identical 4,000 training and 2,000 test reviews). BERT-mini is \texttt{google/bert\_uncased\_L-4\_H-256\_A-4} \cite{Turc:2019} fine-tuned from the pretrained checkpoint \cite{Devlin:2019}. New experimental results; 95\% bootstrap CIs; ECE with 10 bins.}
+\label{tab:bert_imdb_comparison}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Train / test reviews & Accuracy & 95\% CI & ECE \\
+\midrule
+TF--IDF + LR & 25,000 / 25,000 & 0.904 & [0.901, 0.908] & 0.072 \\
+Word2Vec mean + LR & 25,000 / 25,000 & 0.845 & [0.841, 0.850] & 0.050 \\
+TF--IDF + LR & 4,000 / 2,000 & 0.866 & [0.851, 0.881] & 0.120 \\
+Word2Vec mean + LR & 4,000 / 2,000 & 0.789 & [0.772, 0.808] & 0.096 \\
+BERT-mini (fine-tuned) & 4,000 / 2,000 & 0.840 & [0.823, 0.857] & 0.059 \\
+\bottomrule
+\end{tabular}
+\end{table}

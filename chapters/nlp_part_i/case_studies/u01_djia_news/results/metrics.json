@@ -1,0 +1,70 @@
+{
+  "dataset": "Kaggle Daily News for Stock Market Prediction (Combined_News_DJIA.csv)",
+  "split_sizes": {
+    "train": 1359,
+    "valid": 252,
+    "test": 378
+  },
+  "test_positive_rate": 0.5079365079365079,
+  "tfidf_selection": {
+    "C": 10.0,
+    "valid_auc": 0.572674603679888,
+    "vocab": 43674
+  },
+  "cnn_lstm_best_valid_auc": 0.5182402750366079,
+  "metrics": {
+    "Majority class": {
+      "accuracy": 0.5079365079365079,
+      "accuracy_ci95": [
+        0.4603174603174603,
+        0.5476190476190477
+      ]
+    },
+    "Label persistence": {
+      "accuracy": 0.4576719576719577,
+      "accuracy_ci95": [
+        0.4074074074074074,
+        0.5052910052910053
+      ]
+    },
+    "TF-IDF + LR": {
+      "accuracy": 0.5079365079365079,
+      "accuracy_ci95": [
+        0.46296296296296297,
+        0.5582010582010583
+      ],
+      "auc": 0.5240535394265233,
+      "auc_ci95": [
+        0.4698590515829603,
+        0.5869577226912776
+      ]
+    },
+    "CNN-LSTM": {
+      "accuracy": 0.5079365079365079,
+      "accuracy_ci95": [
+        0.4603174603174603,
+        0.5476190476190477
+      ],
+      "auc": 0.4770665322580645,
+      "auc_ci95": [
+        0.4150388506023525,
+        0.5387247093988852
+      ]
+    }
+  },
+  "bootstrap": "moving block, block=10 trading days, 2000 reps",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

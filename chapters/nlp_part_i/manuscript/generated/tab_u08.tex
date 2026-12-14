@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Chemical and disease mention recognition on the 500 held-out BioCreative V CDR development abstracts (9,591 gold mentions) \cite{Li:2016CDR}. Exact character-span match. New experimental results; 95\% bootstrap intervals over documents.}
+\label{tab:biomed_flagship_evidence}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+System & Type & Prec. & Rec. & F1 & 95\% CI \\
+\midrule
+Training dictionary & Chemical & 0.731 & 0.638 & 0.681 & [0.657, 0.705] \\
+ & Disease & 0.755 & 0.617 & 0.679 & [0.653, 0.702] \\
+ & Overall & 0.741 & 0.629 & 0.680 & [0.663, 0.698] \\
+Linear-chain CRF & Chemical & 0.911 & 0.810 & 0.857 & [0.842, 0.874] \\
+ & Disease & 0.795 & 0.713 & 0.751 & [0.731, 0.770] \\
+ & Overall & 0.859 & 0.767 & 0.810 & [0.796, 0.823] \\
+\bottomrule
+\end{tabular}
+\end{table}

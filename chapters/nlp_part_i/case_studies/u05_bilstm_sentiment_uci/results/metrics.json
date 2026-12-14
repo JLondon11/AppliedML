@@ -1,0 +1,106 @@
+{
+  "dataset": "UCI Sentiment Labelled Sentences (Kotzias et al., 2015): IMDb, Yelp, Amazon, 1,000 each",
+  "model": {
+    "embedding": 100,
+    "hidden_per_direction": 64,
+    "pooling": "masked mean",
+    "dropout": 0.5,
+    "optimizer": "Adam 2e-3",
+    "batch": 32,
+    "max_epochs": 30,
+    "patience": 5,
+    "max_len": 40,
+    "seeds": [
+      1729,
+      1730,
+      1731
+    ]
+  },
+  "results": {
+    "in_domain": {
+      "sizes": [
+        2100,
+        450,
+        450
+      ],
+      "TF-IDF + LR": {
+        "accuracy": 0.8533333333333334,
+        "auc": 0.932483950617284,
+        "accuracy_ci95": [
+          0.8177777777777778,
+          0.8844444444444445
+        ]
+      },
+      "BiLSTM": {
+        "runs": [
+          {
+            "accuracy": 0.8177777777777778,
+            "auc": 0.8932148148148149,
+            "accuracy_ci95": [
+              0.78,
+              0.8511111111111112
+            ],
+            "best_epoch": 7,
+            "seed": 1729
+          },
+          {
+            "accuracy": 0.8022222222222222,
+            "auc": 0.8757135802469136,
+            "accuracy_ci95": [
+              0.7622222222222222,
+              0.8377777777777777
+            ],
+            "best_epoch": 4,
+            "seed": 1730
+          },
+          {
+            "accuracy": 0.8111111111111111,
+            "auc": 0.8877037037037038,
+            "accuracy_ci95": [
+              0.7755555555555556,
+              0.8444444444444444
+            ],
+            "best_epoch": 5,
+            "seed": 1731
+          }
+        ],
+        "accuracy_mean": 0.8103703703703703,
+        "accuracy_sd": 0.007804187965076153
+      }
+    },
+    "leave_one_source_out": {
+      "IMDb": {
+        "n_test": 1000,
+        "TF-IDF + LR": 0.712,
+        "BiLSTM_mean": 0.6556666666666667,
+        "BiLSTM_sd": 0.049237519569260736
+      },
+      "Yelp": {
+        "n_test": 1000,
+        "TF-IDF + LR": 0.777,
+        "BiLSTM_mean": 0.7243333333333334,
+        "BiLSTM_sd": 0.012503332889007379
+      },
+      "Amazon": {
+        "n_test": 1000,
+        "TF-IDF + LR": 0.783,
+        "BiLSTM_mean": 0.746,
+        "BiLSTM_sd": 0.016822603841260737
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

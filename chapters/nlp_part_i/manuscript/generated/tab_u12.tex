@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Stage-wise evaluation of the chemical-induced-disease knowledge-graph pipeline on 500 held-out BioCreative V CDR abstracts \cite{Li:2016CDR}. Co-occurrence baselines use gold entities. New experimental results; 95\% bootstrap intervals over documents.}
+\label{tab:biomedical_kg_metrics}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Stage / system & Prec. & Rec. & F1 & 95\% CI \\
+\midrule
+Mentions (CRF) & -- & -- & 0.810 & [0.796, 0.823] \\
+MeSH concepts (dictionary normalization) & 0.552 & 0.611 & 0.580 & [0.562, 0.596] \\
+CID edges, predicted entities & 0.156 & 0.363 & 0.218 & [0.197, 0.239] \\
+CID edges, gold entities & 0.340 & 0.804 & 0.478 & [0.455, 0.501] \\
+Baseline: document co-occurrence & 0.192 & 1.000 & 0.323 & [0.297, 0.348] \\
+Baseline: sentence co-occurrence & 0.309 & 0.758 & 0.439 & [0.413, 0.462] \\
+\bottomrule
+\end{tabular}
+\end{table}

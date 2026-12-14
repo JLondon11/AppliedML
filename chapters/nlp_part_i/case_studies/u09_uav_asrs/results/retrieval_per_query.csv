@@ -1,0 +1,51 @@
+query,asrs_code,n_relevant,method,AP,P@5,nDCG@10
+near mid-air collision between a drone and a manned aircraft,Conflict NMAC,23,TF-IDF,0.666539731624871,0.6,0.7167674835027339
+near mid-air collision between a drone and a manned aircraft,Conflict NMAC,23,BM25,0.6738108839058211,0.6,0.7314470771099789
+near mid-air collision between a drone and a manned aircraft,Conflict NMAC,23,MiniLM dense,0.6928054199958877,0.6,0.6874708847784536
+near mid-air collision between a drone and a manned aircraft,Conflict NMAC,23,BM25 + MiniLM (RRF),0.7205793999644012,0.8,0.6911279212606076
+near mid-air collision between a drone and a manned aircraft,Conflict NMAC,23,Random (expected),0.46,0.46,
+airborne conflict with another aircraft that was not a near miss,Conflict Airborne Conflict,7,TF-IDF,0.8431677018633541,1.0,0.8971754588393882
+airborne conflict with another aircraft that was not a near miss,Conflict Airborne Conflict,7,BM25,0.8788819875776398,1.0,0.9083745556952364
+airborne conflict with another aircraft that was not a near miss,Conflict Airborne Conflict,7,MiniLM dense,0.7663265306122449,0.8,0.8513627366870065
+airborne conflict with another aircraft that was not a near miss,Conflict Airborne Conflict,7,BM25 + MiniLM (RRF),0.8517316017316017,1.0,0.8971754588393882
+airborne conflict with another aircraft that was not a near miss,Conflict Airborne Conflict,7,Random (expected),0.14,0.14,
+pilot took evasive action to avoid the drone,Flight Crew Took Evasive Action,6,TF-IDF,0.5704365079365079,0.6,0.6812024645294941
+pilot took evasive action to avoid the drone,Flight Crew Took Evasive Action,6,BM25,0.7912414965986394,0.8,0.8706086854269929
+pilot took evasive action to avoid the drone,Flight Crew Took Evasive Action,6,MiniLM dense,0.2305811472478139,0.2,0.15130120674940672
+pilot took evasive action to avoid the drone,Flight Crew Took Evasive Action,6,BM25 + MiniLM (RRF),0.5511574074074074,0.6,0.6753197893820488
+pilot took evasive action to avoid the drone,Flight Crew Took Evasive Action,6,Random (expected),0.12,0.12,
+aircraft was damaged in the event,Aircraft Aircraft Damaged,4,TF-IDF,0.3814644137224782,0.2,0.5205067333228022
+aircraft was damaged in the event,Aircraft Aircraft Damaged,4,BM25,0.2564644137224782,0.2,0.3764290720714305
+aircraft was damaged in the event,Aircraft Aircraft Damaged,4,MiniLM dense,0.5263157894736842,0.4,0.6975637657739948
+aircraft was damaged in the event,Aircraft Aircraft Damaged,4,BM25 + MiniLM (RRF),0.5805984555984556,0.4,0.6366824387328317
+aircraft was damaged in the event,Aircraft Aircraft Damaged,4,Random (expected),0.08,0.08,
+loss of control or lost link with the unmanned aircraft,Loss Of Aircraft Control|Lost Link,3,TF-IDF,0.6388888888888888,0.6,0.7328286204777911
+loss of control or lost link with the unmanned aircraft,Loss Of Aircraft Control|Lost Link,3,BM25,1.0,0.6,1.0
+loss of control or lost link with the unmanned aircraft,Loss Of Aircraft Control|Lost Link,3,MiniLM dense,0.8666666666666667,0.6,0.9469024295259745
+loss of control or lost link with the unmanned aircraft,Loss Of Aircraft Control|Lost Link,3,BM25 + MiniLM (RRF),1.0,0.6,1.0
+loss of control or lost link with the unmanned aircraft,Loss Of Aircraft Control|Lost Link,3,Random (expected),0.06,0.06,
+equipment malfunction or aircraft equipment problem,Aircraft Equipment Problem,5,TF-IDF,0.46037037037037026,0.4,0.5087403079104241
+equipment malfunction or aircraft equipment problem,Aircraft Equipment Problem,5,BM25,0.45130682521986865,0.4,0.5087403079104241
+equipment malfunction or aircraft equipment problem,Aircraft Equipment Problem,5,MiniLM dense,0.3718181818181818,0.2,0.3391602052736161
+equipment malfunction or aircraft equipment problem,Aircraft Equipment Problem,5,BM25 + MiniLM (RRF),0.36261437908496735,0.4,0.4580939004085911
+equipment malfunction or aircraft equipment problem,Aircraft Equipment Problem,5,Random (expected),0.1,0.1,
+software or automation contributed to the event,Software and Automation,9,TF-IDF,0.676435325903411,0.6,0.7920618480878183
+software or automation contributed to the event,Software and Automation,9,BM25,0.6870173364854215,0.6,0.7974382456155167
+software or automation contributed to the event,Software and Automation,9,MiniLM dense,0.647234250744687,0.8,0.6755184993100495
+software or automation contributed to the event,Software and Automation,9,BM25 + MiniLM (RRF),0.7191734191734193,0.8,0.6804426793756725
+software or automation contributed to the event,Software and Automation,9,Random (expected),0.18,0.18,
+weather conditions contributed to the event,Weather,7,TF-IDF,0.27347401764725227,0.4,0.33540029179213887
+weather conditions contributed to the event,Weather,7,BM25,0.29728354145677605,0.4,0.3713897823232329
+weather conditions contributed to the event,Weather,7,MiniLM dense,0.3988768234566554,0.4,0.4727162053024212
+weather conditions contributed to the event,Weather,7,BM25 + MiniLM (RRF),0.3059201032885243,0.2,0.35079766177097466
+weather conditions contributed to the event,Weather,7,Random (expected),0.14,0.14,
+drone encountered while the aircraft was on final approach to land,Final Approach,12,TF-IDF,0.6253314323436274,0.6,0.6410457898283652
+drone encountered while the aircraft was on final approach to land,Final Approach,12,BM25,0.6245117598134287,0.6,0.6036081270984908
+drone encountered while the aircraft was on final approach to land,Final Approach,12,MiniLM dense,0.3835802534133368,0.4,0.388244052766991
+drone encountered while the aircraft was on final approach to land,Final Approach,12,BM25 + MiniLM (RRF),0.6066846518133282,0.6,0.6086182388744239
+drone encountered while the aircraft was on final approach to land,Final Approach,12,Random (expected),0.24,0.24,
+crew asked air traffic control for help or clarification,Flight Crew Requested ATC Assistance,5,TF-IDF,0.15236371471665588,0.0,0.09803928583135704
+crew asked air traffic control for help or clarification,Flight Crew Requested ATC Assistance,5,BM25,0.16129569355375806,0.0,0.11305340175787204
+crew asked air traffic control for help or clarification,Flight Crew Requested ATC Assistance,5,MiniLM dense,0.2087513432194283,0.2,0.16958010263680806
+crew asked air traffic control for help or clarification,Flight Crew Requested ATC Assistance,5,BM25 + MiniLM (RRF),0.20058352402745996,0.0,0.20503241819862084
+crew asked air traffic control for help or clarification,Flight Crew Requested ATC Assistance,5,Random (expected),0.1,0.1,

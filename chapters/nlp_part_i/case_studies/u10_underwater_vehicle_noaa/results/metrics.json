@@ -1,0 +1,317 @@
+{
+  "dataset": "NOAA Ocean Exploration Okeanos Explorer SeaScribe dive annotations, EX2306 (train) and EX2205 (external test)",
+  "vehicle": "ROV Deep Discoverer (remotely operated vehicle)",
+  "sizes": {
+    "train_annotations": 943,
+    "test_annotations": 304,
+    "train_dives": 17,
+    "test_dives": 10,
+    "classes": [
+      "Arthropoda",
+      "Chordata",
+      "Cnidaria",
+      "Echinodermata",
+      "Mollusca",
+      "Other",
+      "Porifera"
+    ],
+    "train_class_counts": {
+      "Cnidaria": 354,
+      "Echinodermata": 177,
+      "Chordata": 125,
+      "Porifera": 125,
+      "Mollusca": 75,
+      "Arthropoda": 55,
+      "Other": 32
+    },
+    "test_class_counts": {
+      "Cnidaria": 140,
+      "Porifera": 44,
+      "Chordata": 39,
+      "Arthropoda": 27,
+      "Other": 26,
+      "Echinodermata": 21,
+      "Mollusca": 7
+    }
+  },
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "frozen": true
+  },
+  "external_test_metrics": {
+    "Majority class": {
+      "accuracy": 0.4605263157894737,
+      "accuracy_ci95": [
+        0.40460526315789475,
+        0.5164473684210527
+      ],
+      "macro_f1": 0.09009009009009009,
+      "macro_f1_ci95": [
+        0.0823017731682837,
+        0.09730399752091726
+      ],
+      "per_class": {
+        "Arthropoda": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 27.0
+        },
+        "Chordata": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 39.0
+        },
+        "Cnidaria": {
+          "precision": 0.4605263157894737,
+          "recall": 1.0,
+          "f1-score": 0.6306306306306306,
+          "support": 140.0
+        },
+        "Echinodermata": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 21.0
+        },
+        "Mollusca": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 7.0
+        },
+        "Other": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 26.0
+        },
+        "Porifera": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 44.0
+        }
+      }
+    },
+    "Lexicon rules": {
+      "accuracy": 0.3125,
+      "accuracy_ci95": [
+        0.2598684210526316,
+        0.3651315789473684
+      ],
+      "macro_f1": 0.3508827947214554,
+      "macro_f1_ci95": [
+        0.25848730275141074,
+        0.42738476160959327
+      ],
+      "per_class": {
+        "Arthropoda": {
+          "precision": 0.8181818181818182,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.47368421052631576,
+          "support": 27.0
+        },
+        "Chordata": {
+          "precision": 1.0,
+          "recall": 0.2564102564102564,
+          "f1-score": 0.40816326530612246,
+          "support": 39.0
+        },
+        "Cnidaria": {
+          "precision": 0.9,
+          "recall": 0.2571428571428571,
+          "f1-score": 0.4,
+          "support": 140.0
+        },
+        "Echinodermata": {
+          "precision": 0.3333333333333333,
+          "recall": 0.09523809523809523,
+          "f1-score": 0.14814814814814814,
+          "support": 21.0
+        },
+        "Mollusca": {
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.4444444444444444,
+          "support": 7.0
+        },
+        "Other": {
+          "precision": 0.11312217194570136,
+          "recall": 0.9615384615384616,
+          "f1-score": 0.20242914979757085,
+          "support": 26.0
+        },
+        "Porifera": {
+          "precision": 0.7857142857142857,
+          "recall": 0.25,
+          "f1-score": 0.3793103448275862,
+          "support": 44.0
+        }
+      }
+    },
+    "TF-IDF + LR": {
+      "accuracy": 0.4440789473684211,
+      "accuracy_ci95": [
+        0.3881578947368421,
+        0.5
+      ],
+      "macro_f1": 0.3722726111843424,
+      "macro_f1_ci95": [
+        0.30595151124149217,
+        0.43100827327088403
+      ],
+      "per_class": {
+        "Arthropoda": {
+          "precision": 0.9166666666666666,
+          "recall": 0.4074074074074074,
+          "f1-score": 0.5641025641025641,
+          "support": 27.0
+        },
+        "Chordata": {
+          "precision": 0.4375,
+          "recall": 0.358974358974359,
+          "f1-score": 0.39436619718309857,
+          "support": 39.0
+        },
+        "Cnidaria": {
+          "precision": 0.6230769230769231,
+          "recall": 0.5785714285714286,
+          "f1-score": 0.6,
+          "support": 140.0
+        },
+        "Echinodermata": {
+          "precision": 0.07142857142857142,
+          "recall": 0.23809523809523808,
+          "f1-score": 0.10989010989010989,
+          "support": 21.0
+        },
+        "Mollusca": {
+          "precision": 0.125,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.17391304347826086,
+          "support": 7.0
+        },
+        "Other": {
+          "precision": 0.4444444444444444,
+          "recall": 0.3076923076923077,
+          "f1-score": 0.36363636363636365,
+          "support": 26.0
+        },
+        "Porifera": {
+          "precision": 0.5384615384615384,
+          "recall": 0.3181818181818182,
+          "f1-score": 0.4,
+          "support": 44.0
+        }
+      }
+    },
+    "MiniLM + LR": {
+      "accuracy": 0.375,
+      "accuracy_ci95": [
+        0.3190789473684211,
+        0.4276315789473684
+      ],
+      "macro_f1": 0.3282524746810461,
+      "macro_f1_ci95": [
+        0.27586842808020634,
+        0.3768716384923616
+      ],
+      "per_class": {
+        "Arthropoda": {
+          "precision": 0.8461538461538461,
+          "recall": 0.4074074074074074,
+          "f1-score": 0.55,
+          "support": 27.0
+        },
+        "Chordata": {
+          "precision": 0.2916666666666667,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.3783783783783784,
+          "support": 39.0
+        },
+        "Cnidaria": {
+          "precision": 0.75,
+          "recall": 0.36428571428571427,
+          "f1-score": 0.49038461538461536,
+          "support": 140.0
+        },
+        "Echinodermata": {
+          "precision": 0.061224489795918366,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.08571428571428572,
+          "support": 21.0
+        },
+        "Mollusca": {
+          "precision": 0.030303030303030304,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.05,
+          "support": 7.0
+        },
+        "Other": {
+          "precision": 0.27586206896551724,
+          "recall": 0.3076923076923077,
+          "f1-score": 0.2909090909090909,
+          "support": 26.0
+        },
+        "Porifera": {
+          "precision": 0.475,
+          "recall": 0.4318181818181818,
+          "f1-score": 0.4523809523809524,
+          "support": 44.0
+        }
+      }
+    }
+  },
+  "leave_dives_out_cv_EX2306": {
+    "TF-IDF + LR": {
+      "fold_macro_f1": [
+        0.8143621698478565,
+        0.7602834467120181,
+        0.7870039414131433,
+        0.7754202830609481,
+        0.676659715519506
+      ],
+      "mean": 0.7627459113106945,
+      "sd": 0.052034187576027034
+    },
+    "MiniLM + LR": {
+      "fold_macro_f1": [
+        0.7731358726117764,
+        0.8308630272899246,
+        0.7203102453102453,
+        0.7131044268426009,
+        0.659133071338153
+      ],
+      "mean": 0.73930932867854,
+      "sd": 0.06519625965895204
+    },
+    "Lexicon rules": {
+      "fold_macro_f1": [
+        0.7699356957488954,
+        0.7477483334775995,
+        0.6565498730300571,
+        0.7307509013845465,
+        0.652903363546443
+      ],
+      "mean": 0.7115776334375084,
+      "sd": 0.05374086328067393
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

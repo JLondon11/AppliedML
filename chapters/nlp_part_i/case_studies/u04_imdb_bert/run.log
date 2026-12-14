@@ -1,0 +1,30 @@
+full TF-IDF + LR 0.9042
+full Word2Vec mean + LR 0.8453
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 30101.65it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/bert_uncased_L-4_H-256_A-4
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{'epoch': 1, 'train_loss': 0.5505938821434975, 'valid_loss': 0.38703319457173346, 'valid_acc': 0.824, 'seconds': 215.80986547470093}
+{'epoch': 2, 'train_loss': 0.3568413237333298, 'valid_loss': 0.3828987127542496, 'valid_acc': 0.839, 'seconds': 239.58050918579102}
+{'epoch': 3, 'train_loss': 0.2810949438214302, 'valid_loss': 0.36204904401674864, 'valid_acc': 0.849, 'seconds': 206.42628264427185}
+/home/claude/appliedml/chapters/nlp_part_i/case_studies/u04_imdb_bert/run.py:163: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  has_neg = te.text.str.contains(NEG).values
+matched TF-IDF + LR 0.8655 0.12
+matched Word2Vec mean + LR 0.789 0.0958
+matched BERT-mini fine-tuned 0.8395 0.0588

@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Grounding of ROV dive annotations to phylum for NOAA Okeanos Explorer cruises \cite{NOAA:OER2023,NOAA:OER2022}: leave-dives-out cross-validation within EX2306 (17 dives, mean $\pm$ SD over 5 folds) and external test on EX2205 (304 annotations, 10 dives). New experimental results; 95\% bootstrap intervals.}
+\label{tab:auv_ops_comparison}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & EX2306 CV macro-F1 & EX2205 macro-F1 & 95\% CI & EX2205 acc. \\
+\midrule
+Majority class & -- & 0.090 & [0.082, 0.097] & 0.461 \\
+Lexicon rules & 0.712 $\pm$ 0.054 & 0.351 & [0.258, 0.427] & 0.312 \\
+TF--IDF + LR & 0.763 $\pm$ 0.052 & 0.372 & [0.306, 0.431] & 0.444 \\
+MiniLM + LR & 0.739 $\pm$ 0.065 & 0.328 & [0.276, 0.377] & 0.375 \\
+\bottomrule
+\end{tabular}
+\end{table}

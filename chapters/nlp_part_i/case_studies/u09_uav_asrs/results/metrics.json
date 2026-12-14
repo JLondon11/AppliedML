@@ -1,0 +1,186 @@
+{
+  "dataset": "NASA ASRS curated UAS encounter reports (n=50, 2024-11 to 2025-03)",
+  "queries": [
+    {
+      "text": "near mid-air collision between a drone and a manned aircraft",
+      "field": "events__anomaly",
+      "code": "Conflict NMAC"
+    },
+    {
+      "text": "airborne conflict with another aircraft that was not a near miss",
+      "field": "events__anomaly",
+      "code": "Conflict Airborne Conflict"
+    },
+    {
+      "text": "pilot took evasive action to avoid the drone",
+      "field": "events__result",
+      "code": "Flight Crew Took Evasive Action"
+    },
+    {
+      "text": "aircraft was damaged in the event",
+      "field": "events__result",
+      "code": "Aircraft Aircraft Damaged"
+    },
+    {
+      "text": "loss of control or lost link with the unmanned aircraft",
+      "field": "events__anomaly|events__result",
+      "code": "Loss Of Aircraft Control|Lost Link"
+    },
+    {
+      "text": "equipment malfunction or aircraft equipment problem",
+      "field": "events__anomaly",
+      "code": "Aircraft Equipment Problem"
+    },
+    {
+      "text": "software or automation contributed to the event",
+      "field": "assessments__contributing_factors_situations",
+      "code": "Software and Automation"
+    },
+    {
+      "text": "weather conditions contributed to the event",
+      "field": "assessments__contributing_factors_situations",
+      "code": "Weather"
+    },
+    {
+      "text": "drone encountered while the aircraft was on final approach to land",
+      "field": "ac1__flight_phase",
+      "code": "Final Approach"
+    },
+    {
+      "text": "crew asked air traffic control for help or clarification",
+      "field": "events__result",
+      "code": "Flight Crew Requested ATC Assistance"
+    }
+  ],
+  "retrieval": {
+    "BM25": {
+      "AP": {
+        "mean": 0.5821813938333832,
+        "ci95": [
+          0.42210465960092913,
+          0.7463932342409517
+        ]
+      },
+      "P@5": {
+        "mean": 0.5199999999999999,
+        "ci95": [
+          0.34,
+          0.7
+        ]
+      }
+    },
+    "BM25 + MiniLM (RRF)": {
+      "AP": {
+        "mean": 0.5899042942089564,
+        "ci95": [
+          0.4470306636893176,
+          0.7338908941868699
+        ]
+      },
+      "P@5": {
+        "mean": 0.5399999999999999,
+        "ci95": [
+          0.36000000000000004,
+          0.72
+        ]
+      }
+    },
+    "MiniLM dense": {
+      "AP": {
+        "mean": 0.5092956406648587,
+        "ci95": [
+          0.379598921800346,
+          0.6414402321007849
+        ]
+      },
+      "P@5": {
+        "mean": 0.4600000000000001,
+        "ci95": [
+          0.33999999999999997,
+          0.6
+        ]
+      }
+    },
+    "Random (expected)": {
+      "AP": {
+        "mean": 0.162,
+        "ci95": [
+          0.10600000000000001,
+          0.24200000000000005
+        ]
+      },
+      "P@5": {
+        "mean": 0.162,
+        "ci95": [
+          0.10600000000000001,
+          0.24200000000000005
+        ]
+      }
+    },
+    "TF-IDF": {
+      "AP": {
+        "mean": 0.5288472105017418,
+        "ci95": [
+          0.4081383237337619,
+          0.6501181061265657
+        ]
+      },
+      "P@5": {
+        "mean": 0.5,
+        "ci95": [
+          0.34,
+          0.6599999999999999
+        ]
+      }
+    }
+  },
+  "nmac_detection": {
+    "positives": 23,
+    "n": 50,
+    "protocol": "leave-one-report-out",
+    "results": {
+      "TF-IDF + LR": {
+        "auc": 0.9162640901771336,
+        "auc_ci95": [
+          0.8179771692679301,
+          0.9935595503530286
+        ],
+        "accuracy@0.5": 0.84
+      },
+      "MiniLM + LR": {
+        "auc": 0.8373590982286635,
+        "auc_ci95": [
+          0.6988689149015236,
+          0.9503225000000001
+        ],
+        "accuracy@0.5": 0.84
+      },
+      "Keyword rule": {
+        "auc": 0.6618357487922705,
+        "auc_ci95": [
+          0.5407283531409168,
+          0.7789919786096257
+        ],
+        "accuracy@0.5": 0.68
+      }
+    }
+  },
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "seed": 1729,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cu132",
+    "gensim": "4.4.0",
+    "sacrebleu": "2.6.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "repo_commit": "57f7671d3a77b0cc99e32f7c57a89377d12c3e68"
+  }
+}

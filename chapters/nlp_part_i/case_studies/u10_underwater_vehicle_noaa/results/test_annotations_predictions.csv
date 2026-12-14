@@ -1,0 +1,305 @@
+cruise,Dive Name,time,depth_m,text,Phylum,label,Majority class,Lexicon rules,TF-IDF + LR,MiniLM + LR
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 11:57:34.942000+00:00,,Bio sample EX2205_0,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 11:59:55.679000+00:00,,aplacophora; likely chaetodermatidae,Mollusca,Mollusca,Cnidaria,Other,Other,Other
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:05:33+00:00,,or crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:08:59.762000+00:00,,Brachyuran Crab 25 cm from leg to leg,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:13:17.304000+00:00,,Fan worm,Annelida,Other,Cnidaria,Other,Other,Other
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:16:40.266000+00:00,,Macrourid,Chordata,Chordata,Cnidaria,Other,Cnidaria,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:33:10+00:00,,In larvacean house,Arthropoda,Arthropoda,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:39:31+00:00,,Forskalia,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 12:58:34.453000+00:00,,On the side of the Lophelia colony,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:02:29.074000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:16:02+00:00,,White worm like organism near white sponge,Annelida,Other,Cnidaria,Porifera,Porifera,Other
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:32:27.306000+00:00,,"looks kind of like a morid, but different than the other",Chordata,Chordata,Cnidaria,Other,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:35:09+00:00,,phronima carying larvacean house,Arthropoda,Arthropoda,Cnidaria,Other,Chordata,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:40:29.194000+00:00,,on octocoral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:40:34.112000+00:00,,Bio sample in port up box EX2205_D01_02B,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:45:40+00:00,,??,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:45:57+00:00,,Slimehead,Chordata,Chordata,Cnidaria,Other,Chordata,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 13:46:57.596000+00:00,,yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 14:26:54.652000+00:00,,next to egg case,Porifera,Porifera,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 14:42:09.535000+00:00,,Bio Sample EX2205_D01_04B,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 14:42:09.535000+00:00,,Bio sample EX2205_D01_04B_A01 - canister 1,Arthropoda,Arthropoda,Cnidaria,Other,Echinodermata,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 14:56:25.205000+00:00,,three individuals,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:11:03.030000+00:00,,encrusting sponges,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:11:46.206000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:14:12.051000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:15:04.219000+00:00,,Carrying black coral,Arthropoda,Arthropoda,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:17:39.210000+00:00,,two individuals shown,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:22:42.110000+00:00,,black/purple encrusting sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:31:34.145000+00:00,,encrusting blueish sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:32:54.119000+00:00,,two individuals shown,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:33:10.143000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:39:38.243000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:40:39.413000+00:00,,vertical midwater fish zoom,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:41:49.306000+00:00,,two individuals shown,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:42:56.632000+00:00,,possibly Moridae,Chordata,Chordata,Cnidaria,Other,Echinodermata,Other
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:45:59.192000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:53:41.256000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 15:54:40.425000+00:00,,Bio sample at EX2205_D01_06B in stbd inner,Porifera,Porifera,Cnidaria,Other,Cnidaria,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:10:14.034000+00:00,,EX2205_D01_07B - stbd outer,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:10:26.588000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:26:43.949000+00:00,,carrying coral on back,Arthropoda,Arthropoda,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:32:51.844000+00:00,,orange,Echinodermata,Echinodermata,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:44:06.122000+00:00,,yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:44:06.122000+00:00,,small white,Cnidaria,Cnidaria,Cnidaria,Other,Arthropoda,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:54:02.557000+00:00,,yellow encrusting sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 16:57:20.728000+00:00,,EX2205_D01_08B - slurp gun,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:13:38.752000+00:00,,encrusting yellow sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:25:52.416000+00:00,,yellow; on sponge,Cnidaria,Cnidaria,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:31:20.133000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:43:59.646000+00:00,,encrusting yellow sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:44:11.627000+00:00,,bright yellow,Porifera,Porifera,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:47:06.843000+00:00,,large; white,Porifera,Porifera,Cnidaria,Other,Porifera,Mollusca
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:55:32.191000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:57:38.027000+00:00,,fuzzy grey coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:58:35.070000+00:00,,mid-water fish,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 17:59:22.035000+00:00,,two,Arthropoda,Arthropoda,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_Dive01 MARNA Shallow,2022-07-20 18:06:15.668000+00:00,,yellow; next to zoanthidea,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Mollusca,Cnidaria
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 10:58:14.779000+00:00,,Caught on D2 sled,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 15:08:13.501000+00:00,,Benthocodon jelly?,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 15:29:13.235000+00:00,,whip coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 15:30:40.543000+00:00,,Jasonisis,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 15:30:43.789000+00:00,,possible Jasonisis,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Chordata
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 16:22:33.184000+00:00,,Lycenchelys or Pachycara,Chordata,Chordata,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 16:23:18.812000+00:00,,seen a few minutes earlier,Arthropoda,Arthropoda,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE02 Moytirra Vent,2022-07-21 16:42:31.316000+00:00,,seen earlier at base of chimney,Arthropoda,Arthropoda,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:36:08.890000+00:00,,Possible Poralia,Cnidaria,Cnidaria,Cnidaria,Other,Chordata,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:37:07.325000+00:00,,possible eelpout,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:40:21.112000+00:00,,eel?,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:42:55.400000+00:00,,Possible myctophid or aleptocephalid,Chordata,Chordata,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:44:59+00:00,,likely cyclothone,Chordata,Chordata,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 11:47:26.993000+00:00,,Stomiiformes,Chordata,Chordata,Cnidaria,Other,Echinodermata,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:04:08+00:00,,Under rock,Arthropoda,Arthropoda,Cnidaria,Other,Chordata,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:08:42.674000+00:00,,Rhopalo,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:10:12.059000+00:00,,at top,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:16:32.926000+00:00,,zoom,Chordata,Chordata,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:18:36.367000+00:00,,dead/infected?,Chaetognatha,Other,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:22:21.842000+00:00,,"""Ctenoceros"" horned ctenophor",Ochrophyta,Other,Cnidaria,Other,Other,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:22:24.450000+00:00,,horned ctenophore,Ochrophyta,Other,Cnidaria,Other,Other,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:34:02.597000+00:00,,with possible parasite,Chaetognatha,Other,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:36:51.684000+00:00,,zoom,Chordata,Chordata,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:39:34.304000+00:00,,(on benthos),Chordata,Chordata,Cnidaria,Other,Echinodermata,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:40:57.474000+00:00,,empty house,Chordata,Chordata,Cnidaria,Other,Chordata,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:41:52+00:00,,"Elipiid holothurian, pelagic with amphipod associat",Echinodermata,Echinodermata,Cnidaria,Echinodermata,Cnidaria,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:44:30+00:00,,"""cow-tongue"" wor",Nemertea,Other,Cnidaria,Other,Other,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:47:15+00:00,,zoom,Chordata,Chordata,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 12:51:20.334000+00:00,,Possibly collected (slurp),Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 13:33:03.289000+00:00,,with amphipod,Cnidaria,Cnidaria,Cnidaria,Arthropoda,Cnidaria,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 13:43:13.746000+00:00,,baby Poralia,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:01:22.543000+00:00,,fosteri-type,Ctenophora,Other,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:28:30.411000+00:00,,collected,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:30:04+00:00,,Bio sample at EX2205_D03_05B,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:32:04+00:00,,zoom,Arthropoda,Arthropoda,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:36:54+00:00,,different morphology,Chaetognatha,Other,Cnidaria,Other,Porifera,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:41:05.706000+00:00,,possibly Vogtia serrata,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:41:15+00:00,,possibly vogtia serrata,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:45:20+00:00,,Juv - possibly Clio,Chordata,Chordata,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:50:54.606000+00:00,,Nice zoom,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 14:56:15.791000+00:00,,peobius,Annelida,Other,Cnidaria,Other,Cnidaria,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:10:23.946000+00:00,,Vampyroctena?,Ochrophyta,Other,Cnidaria,Other,Mollusca,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:21:42.736000+00:00,,aff. fosteri,Ctenophora,Other,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:24:24.958000+00:00,,Mastigoteuthis - good zoom,Mollusca,Mollusca,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:36:18.696000+00:00,,with amphipod,Cnidaria,Cnidaria,Cnidaria,Arthropoda,Cnidaria,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:40:46.897000+00:00,,Aulacoctena acuminata - collected,Cercozoa,Other,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:41:07+00:00,,Bio sample EX2205_D03_06B,Ctenophora,Other,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:45:13.079000+00:00,,multiple,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:47:26.819000+00:00,,"cryptic, undescribed sp. ""GORDON"" per Dhugal Lindsa",Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:51:20+00:00,,Bio sample EX2205_D03_07B,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:51:44.208000+00:00,,collected,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:56:01.351000+00:00,,? head parasitized by polychaete?,Chaetognatha,Other,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 15:59:18.279000+00:00,,ink cloud - pseudomorph,Mollusca,Mollusca,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:03:44.897000+00:00,,eating ctenophore,Arthropoda,Arthropoda,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:24:04.828000+00:00,,possibly A. vanhoeffeni based on transparent bell,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:25:56+00:00,,either colony or ingested by medusa,Radiozoa,Other,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:30:13.283000+00:00,,young colony,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:46:57.712000+00:00,,or foraminifera?,Radiozoa,Other,Cnidaria,Other,Echinodermata,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 16:54:38.151000+00:00,,possibly A. vanhoeffeni,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:20:25.447000+00:00,,lobate,Ochrophyta,Other,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:22:27.858000+00:00,,nice zoom,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:29:53.657000+00:00,,undescribed,Ochrophyta,Other,Cnidaria,Other,Chordata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:31:04.854000+00:00,,same individual as before?,Ctenophora,Other,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:35:48.195000+00:00,,lobate unknown species,Ochrophyta,Other,Cnidaria,Other,Porifera,Other
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:44:45.300000+00:00,,Possibly C. braueri,Chordata,Chordata,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:46:42.095000+00:00,,possibly Vogtia?,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:46:50+00:00,,maybe vogtia,Cnidaria,Cnidaria,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:50:36.900000+00:00,,lobate,Ochrophyta,Other,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:52:58.649000+00:00,,lobate,Ochrophyta,Other,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:54:14.589000+00:00,,lobate,Ochrophyta,Other,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE03 MARNA Midwater,2022-07-22 17:57:17.632000+00:00,,red,Ochrophyta,Other,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 12:57:40.135000+00:00,,tiny six armed,Echinodermata,Echinodermata,Cnidaria,Other,Mollusca,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 13:02:55.130000+00:00,,Dead Pheronema sponge maybe?,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 13:12:09.824000+00:00,,Bathypathes,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 13:39:09.537000+00:00,,swimming,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 13:55:04.285000+00:00,,Stalked,Chordata,Chordata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 14:17:10+00:00,,Bio Sample EX2205_D04_03B - Keratoisididae coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 14:39:22.521000+00:00,,Maybe Pseudoumbellula,Cnidaria,Cnidaria,Cnidaria,Other,Other,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 14:44:24.685000+00:00,,stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 14:45:00+00:00,,Stalked,Chordata,Chordata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 14:59:38.713000+00:00,,stalked barnacle,Arthropoda,Arthropoda,Cnidaria,Other,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:01:07.070000+00:00,,rock pen,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:02:22.655000+00:00,,Rock pen,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:06:10.968000+00:00,,Stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:10:19.978000+00:00,,"Overall, at least three specie",Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:34:43.451000+00:00,,"Keratoisididae, Jasonisi",Cnidaria,Cnidaria,Cnidaria,Cnidaria,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:35:16.860000+00:00,,Jasonisis,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:36:42.472000+00:00,,4th species,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:40:14.152000+00:00,,Parasite on bushy Chrysogorgia,Arthropoda,Arthropoda,Cnidaria,Other,Cnidaria,Echinodermata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:40:46.973000+00:00,,stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 15:49:14.654000+00:00,,"Keratoisididae,",Cnidaria,Cnidaria,Cnidaria,Cnidaria,Chordata,Chordata
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 16:50:07.059000+00:00,,"""hungry hungry sea anemone""",Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE04 AVR1,2022-07-23 17:02:09.468000+00:00,,Jasonisis,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 12:16:21+00:00,,Bio sample of Leiopathes black coral - EX2205_D05_03B,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 12:42:22.098000+00:00,,aplacophora,Mollusca,Mollusca,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 13:01:06.569000+00:00,,Rock pen small to right near ophiuroid,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 13:19:26.513000+00:00,,Eknomisis,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 13:44:03+00:00,,Bio sample - EX2205_D05_05B - Pheronema carpenteri and lots of associates,Porifera,Porifera,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 15:11:44+00:00,,BIO SAMPLE - EX2205_D05_06B - YELLOW PLEXAURIDAE WITH ASSOCIATE,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 15:13:53.912000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 15:43:10+00:00,,BIO SAMPLE COLLECTED - EX2205_D05_07B - Purple Plexauridae,Chordata,Chordata,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 15:46:28.557000+00:00,,T. grasshoffi maybe,Cnidaria,Cnidaria,Cnidaria,Other,Other,Echinodermata
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 16:10:59.939000+00:00,,reddish purple small colony with ophiuroidea,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 16:19:48+00:00,,Bio Sample Collected - EX2205_D05_09B - Tylopathes (potentially undescribed),Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 16:56:57.377000+00:00,,J clade,Cnidaria,Cnidaria,Cnidaria,Other,Porifera,Other
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 16:57:58.092000+00:00,,or madreporite,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:03:48.692000+00:00,,longfin codling or lepidion,Chordata,Chordata,Cnidaria,Chordata,Echinodermata,Chordata
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:12:39+00:00,,"Bio Sample - EX2205_D05_10B - Sponge sampled, draped over stony coral. Collected for lab assessment and I",Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:29:36+00:00,,maybe,Arthropoda,Arthropoda,Cnidaria,Other,Other,Other
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:39:36.087000+00:00,,hermit crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:42:36.011000+00:00,,D clade Eknomisis,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Other
+EX2205,EX2205_DIVE05 Zenith,2022-07-24 17:47:14.873000+00:00,,unknown,Cnidaria,Cnidaria,Cnidaria,Other,Porifera,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 11:49:39.862000+00:00,,On Paramuricea - Asteroschema,Echinodermata,Echinodermata,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 11:52:19.228000+00:00,,White whip coral - Convexella,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 11:58:26.048000+00:00,,Branched,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:03:53.343000+00:00,,Aphanostichopathes,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Arthropoda
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:04:58+00:00,,ID by Ken Sulak,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:10:28.439000+00:00,,Yellow and blue combination,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Mollusca
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:23:16.832000+00:00,,Purple,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:31:07.738000+00:00,,Overgrowing a stalked crinoid,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:33:32.753000+00:00,,Whip,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:44:45.979000+00:00,,Desmo/Javania,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:45:27.079000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 12:59:49.566000+00:00,,Pseudoalternata,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 13:10:39.978000+00:00,,whip,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 13:23:22.407000+00:00,,with zoanthids,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 14:00:38+00:00,,BIO SAMPLE COLLECTED - EX2205_D06_05B - NOVEL TUNICATE,Chordata,Chordata,Cnidaria,Chordata,Other,Other
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 14:42:21.135000+00:00,,whelk,Mollusca,Mollusca,Cnidaria,Mollusca,Mollusca,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 14:46:18.702000+00:00,,dead,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 14:55:56.376000+00:00,,primnoid whip?,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:00:39.806000+00:00,,vase-shaped,Porifera,Porifera,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:02:38.191000+00:00,,whip coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:03:23+00:00,,BIO SAMPLE COLLECTED - EX2205_D06_07B - PLEXAURIDAE COLLECTED,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:05:17.947000+00:00,,whip,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:05:37.542000+00:00,,yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:25:59+00:00,,BIO SAMPLE COLLECTED - EX2205_D06_08B - PORIFERAN COLLECTED,Porifera,Porifera,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:29:20.975000+00:00,,yellow,Porifera,Porifera,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:35:53.471000+00:00,,dead,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:39:29.412000+00:00,,on glass sponge,Echinodermata,Echinodermata,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:54:37.130000+00:00,,2  yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:56:15.469000+00:00,,yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 15:56:42.940000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:04:32.773000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:32:37.750000+00:00,,antimora and rattail,Chordata,Chordata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:35:43.343000+00:00,,two individuals shown,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:44:06.961000+00:00,,shark,Chordata,Chordata,Cnidaria,Chordata,Cnidaria,Chordata
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:45:49.650000+00:00,,J3 Clade,Cnidaria,Cnidaria,Cnidaria,Other,Porifera,Other
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 16:45:53.651000+00:00,,J3 clade,Cnidaria,Cnidaria,Cnidaria,Other,Porifera,Other
+EX2205,EX2205_DIVE06 Kurchatov Ridge,2022-07-25 17:04:00.063000+00:00,,hermit crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 15:30:34.954000+00:00,,two individuals shown,Echinodermata,Echinodermata,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 15:47:03+00:00,,BIO SAMPLE COLLECTED - EX2205_D07_05B - HYDROMEDUSAE,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 15:50:12.016000+00:00,,tri-pod fish,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 16:10:01.450000+00:00,,stalked,Porifera,Porifera,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 16:11:59.395000+00:00,,stalked,Porifera,Porifera,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 16:26:31.061000+00:00,,or brisingiidae,Echinodermata,Echinodermata,Cnidaria,Other,Echinodermata,Other
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 16:44:35.194000+00:00,,white; encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 17:10:17.885000+00:00,,hermit crab carrying anemone,Arthropoda,Arthropoda,Cnidaria,Cnidaria,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 17:33:25.903000+00:00,,aplacophora,Mollusca,Mollusca,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 18:14:23.851000+00:00,,on bamboo skeleton,Arthropoda,Arthropoda,Cnidaria,Cnidaria,Other,Porifera
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 18:30:25+00:00,,rattail,Chordata,Chordata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE07 Kurchatov Deep,2022-07-26 18:38:49.946000+00:00,,BIO SAMPLE COLLECTED - EX2205_D07_10B - Keratoisididae,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 11:53:05+00:00,,whiter in the back ground,Cnidaria,Cnidaria,Cnidaria,Other,Chordata,Porifera
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 11:53:05+00:00,,cat shark,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 11:53:05+00:00,,whip Convexella or Candidella gigantea,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 11:53:05+00:00,,pseudoanternata,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Echinodermata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 11:58:31.161000+00:00,,ID by Ken Sulak,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 12:20:45.016000+00:00,,ID by Ken Sulak,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 12:38:48.283000+00:00,,BIO SAMPLE COLLECTED - EX2205_D08_03B - NOVEL POLYMASTIA SP.,Porifera,Porifera,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 12:42:24.915000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:02:25.251000+00:00,,pseudoalternata,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:03:26.212000+00:00,,solitary,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:06:37+00:00,,ID by Ken Sulak,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:22:15.334000+00:00,,BIO SAMPLE COLLECTED - EX2205_D08_04B - COMMON,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:28:47+00:00,,BIO SAMPLE COLLECTED - EX2205_D08_05B - WHITE PLEXAURIDAE ADJACENT TO PREVIOUSLY SAMPLED DENDROBRANCHIA,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:31:14.287000+00:00,,pseudoalternata,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:36:10.829000+00:00,,tricolour,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 13:41:14.842000+00:00,,Either Eknomisis or J1 clade,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:01:54.196000+00:00,,BIO SAMPLE COLLECTED - EX2205_D08_06B,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:05:26.025000+00:00,,yellow; encrusting,Porifera,Porifera,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:07:33.904000+00:00,,red,Arthropoda,Arthropoda,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:13:47.576000+00:00,,?purple,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:26:53.589000+00:00,,yellow; encrusting,Porifera,Porifera,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:28:27.744000+00:00,,young,Cnidaria,Cnidaria,Cnidaria,Other,Chordata,Mollusca
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:30:16.522000+00:00,,white; encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Porifera
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:31:33+00:00,,Rock pen,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 14:50:15.268000+00:00,,"BIO SAMPLE COLLECTED - EX2205_D07_07B - ANTHOPTILUM, GENUS RARELY OBSERVED IN ATLANTI",Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 15:32:07.062000+00:00,,BIO SAMPLE COLLECTED - EX2205_D08_09B - GONIASTERIDAE SELDOM ENCOUNTERED,Echinodermata,Echinodermata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 15:54:44.153000+00:00,,yellow; encrusting,Porifera,Porifera,Cnidaria,Other,Echinodermata,Porifera
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 15:55:39.815000+00:00,,rock pen,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 16:08:14.642000+00:00,,skeleton,Cnidaria,Cnidaria,Cnidaria,Other,Other,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 17:29:01.278000+00:00,,several,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 17:30:02.466000+00:00,,citaroids,Echinodermata,Echinodermata,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 17:49:27.692000+00:00,,skeleton,Cnidaria,Cnidaria,Cnidaria,Other,Other,Other
+EX2205,EX2205_DIVE08 Redonda,2022-07-27 18:14:20.915000+00:00,,Squid in Seirios camera,Mollusca,Mollusca,Cnidaria,Mollusca,Mollusca,Mollusca
+EX2205,EX2205_DIVE09,2022-07-28 11:54:42+00:00,,Eel,Chordata,Chordata,Cnidaria,Chordata,Chordata,Chordata
+EX2205,EX2205_DIVE09,2022-07-28 12:16:16.103000+00:00,,lower branches present,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Arthropoda
+EX2205,EX2205_DIVE09,2022-07-28 12:22:35+00:00,,BIO SAMPLE COLLECTED - EX2205_D09_04B - FARREIDAE SPONGE,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE09,2022-07-28 12:36:21.158000+00:00,,BIO SAMPLE - EX2205_D09_05B - ACANTHOGORGIA CORAL COLLECTED WITH ANTHOTHELIDAE ASSOCIATED,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 12:54:54.933000+00:00,,bramble,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE09,2022-07-28 12:55:13.660000+00:00,,bramble,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE09,2022-07-28 13:02:19.068000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 13:09:31.693000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 13:28:54+00:00,,Bent in half,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 13:32:34+00:00,,Radar Sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE09,2022-07-28 13:39:34+00:00,,In glass bottle,Arthropoda,Arthropoda,Cnidaria,Other,Porifera,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 14:07:47+00:00,,funnel shaped,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 14:40:44.882000+00:00,,yellow,Porifera,Porifera,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE09,2022-07-28 15:21:23.637000+00:00,,stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE09,2022-07-28 15:24:21.681000+00:00,,hermit crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE09,2022-07-28 15:44:45.898000+00:00,,red,Echinodermata,Echinodermata,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE09,2022-07-28 16:02:01.598000+00:00,,yellow,Chordata,Chordata,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE09,2022-07-28 16:02:46.605000+00:00,,hermit crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE09,2022-07-28 16:03:19.888000+00:00,,hermit crab,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE09,2022-07-28 16:06:34.241000+00:00,,White,Echinodermata,Echinodermata,Cnidaria,Other,Porifera,Mollusca
+EX2205,EX2205_DIVE09,2022-07-28 16:10:27.892000+00:00,,yellow sponge,Porifera,Porifera,Cnidaria,Porifera,Porifera,Porifera
+EX2205,EX2205_DIVE09,2022-07-28 16:10:46.501000+00:00,,on crinoid stalk,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE09,2022-07-28 16:19:08+00:00,,BIO SAMPLE COLLECTED - EX2205_D09_07B - STALKED CRINOID WITH ASSOCIATE,Echinodermata,Echinodermata,Cnidaria,Echinodermata,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE09,2022-07-28 16:29:39.049000+00:00,,encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE09,2022-07-28 16:49:36+00:00,,BIO SAMPLE COLLECTED - EX2205_D09_08B - YELLOW PORIFERAN,Porifera,Porifera,Cnidaria,Other,Porifera,Porifera
+EX2205,EX2205_DIVE09,2022-07-28 17:17:15.815000+00:00,,yellow,Porifera,Porifera,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE09,2022-07-28 17:24:44.681000+00:00,,pink,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE09,2022-07-28 17:29:50.304000+00:00,,Blue-purple,Porifera,Porifera,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_DIVE09,2022-07-28 17:30:15.130000+00:00,,yellow coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 10:52:03+00:00,,Shrimp ejecting bioluminescent plume,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 12:08:58.695000+00:00,,shrimp under bryozoan,Arthropoda,Arthropoda,Cnidaria,Arthropoda,Arthropoda,Arthropoda
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 13:23:20.097000+00:00,,encrusting,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 13:23:33.685000+00:00,,blue encrusting,Porifera,Porifera,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 13:56:55.102000+00:00,,Says Chris Mah,Echinodermata,Echinodermata,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 13:58:32.078000+00:00,,Says Chris Mah,Echinodermata,Echinodermata,Cnidaria,Other,Echinodermata,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 14:41:33.462000+00:00,,compound tunicata,Chordata,Chordata,Cnidaria,Other,Chordata,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 15:03:58.790000+00:00,,purple,Bryozoa,Other,Cnidaria,Other,Mollusca,Mollusca
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 15:20:26.477000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 15:27:50.717000+00:00,,multiple individuals present,Chordata,Chordata,Cnidaria,Other,Cnidaria,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 15:59:08.775000+00:00,,stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 15:59:25.340000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:00:53.128000+00:00,,blue,Cnidaria,Cnidaria,Cnidaria,Other,Cnidaria,Mollusca
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:15:53.037000+00:00,,funnel like,Porifera,Porifera,Cnidaria,Other,Porifera,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:15:53.037000+00:00,,muricella?,Cnidaria,Cnidaria,Cnidaria,Other,Mollusca,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:17:14.195000+00:00,,Adinisis,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:23:46+00:00,,BIO SAMPLE COLLECTED - EX2205_D10_04B - POTENTIAL NEW SPECIES,Porifera,Porifera,Cnidaria,Other,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:41:51.402000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:53:15.396000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:58:23.222000+00:00,,cup coral,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Cnidaria
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 16:59:06.494000+00:00,,yellow,Porifera,Porifera,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 17:01:17.689000+00:00,,whip,Cnidaria,Cnidaria,Cnidaria,Cnidaria,Echinodermata,Chordata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 17:10:07.528000+00:00,,yellow,Cnidaria,Cnidaria,Cnidaria,Other,Echinodermata,Echinodermata
+EX2205,EX2205_DIVE10 Kai Ridge,2022-07-29 17:30:41.525000+00:00,,stalked,Echinodermata,Echinodermata,Cnidaria,Other,Chordata,Chordata
