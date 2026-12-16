@@ -1,0 +1,18 @@
+name: Chapter 6 medical data acquisition check
+on:
+  push:
+    paths:
+      - '.github/workflows/ch6-medical-data-probe.yml'
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify original archive endpoints
+        run: |
+          set -eu
+          for file in NLMCXR_png.tgz NLMCXR_reports.tgz; do
+            curl --fail --location --retry 2 --max-time 120 --range 0-1023 --output "$file.prefix" --write-out '%{http_code} %{size_download}\n' "https://openi.nlm.nih.gov/imgs/collections/$file"
+            file "$file.prefix"
+          done
