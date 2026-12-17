@@ -1,0 +1,52 @@
+name: Chapter 6 code and evidence audit
+on:
+  push:
+    paths: ['chapter_06/**', '.github/workflows/ch6-code-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ruff==0.11.13 bandit==1.8.3
+      - name: Audit source and checksums
+        run: |
+          mkdir audit
+          python - <<'PY'
+          import pathlib, ast, json, hashlib
+          root=pathlib.Path("chapter_06")
+          results=[]
+          for p in sorted(root.rglob("*.py")):
+              try:
+                  compile(p.read_bytes(),str(p),"exec")
+                  results.append(dict(path=str(p),status="pass"))
+              except Exception as e:
+                  results.append(dict(path=str(p),status="fail",error=str(e)))
+          checks=[]
+          for manifest in sorted(root.rglob("SHA256SUMS.txt")):
+              for line in manifest.read_text().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  p=manifest.parent/name.lstrip("*")
+                  safe=p.resolve().is_relative_to(manifest.parent.resolve())
+                  ok=safe and p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==digest
+                  checks.append(dict(path=str(p),status="pass" if ok else "fail"))
+          report=dict(source=results,checksums=checks,figures=[str(p) for p in sorted(root.rglob("*")) if p.suffix.lower() in {".png",".jpg",".jpeg",".svg",".pdf"}])
+          pathlib.Path("audit/inventory.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(dict(source_count=len(results),checksum_count=len(checks),failures=[r for r in results+checks if r["status"]=="fail"],figure_count=len(report["figures"]))))
+          assert results and checks and all(r["status"]=="pass" for r in results+checks)
+          PY
+      - name: Static diagnostics
+        if: always()
+        run: |
+          ruff check chapter_06 --output-format json > audit/ruff.json || test "$?" = 1
+          bandit -r chapter_06 -f json -o audit/bandit.json || test "$?" = 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chapter6-code-audit
+          path: audit/
