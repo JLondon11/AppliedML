@@ -1,0 +1,98 @@
+{
+  "records": 7950,
+  "evaluations": 45,
+  "metrics_verified": 90,
+  "summary_metrics_verified": 18,
+  "paired_comparisons": [
+    {
+      "category": "candle",
+      "seed": 42,
+      "delta_auroc": 0.014111111111111185,
+      "delta_ap": 0.011303288055362848
+    },
+    {
+      "category": "candle",
+      "seed": 43,
+      "delta_auroc": -0.04166666666666663,
+      "delta_ap": -0.03470164280927879
+    },
+    {
+      "category": "candle",
+      "seed": 44,
+      "delta_auroc": -0.02966666666666662,
+      "delta_ap": -0.031762078468357435
+    },
+    {
+      "category": "candle",
+      "seed": 45,
+      "delta_auroc": -0.04733333333333345,
+      "delta_ap": -0.052977164178028335
+    },
+    {
+      "category": "candle",
+      "seed": 46,
+      "delta_auroc": -0.006444444444444364,
+      "delta_ap": -0.009834715341082378
+    },
+    {
+      "category": "capsules",
+      "seed": 42,
+      "delta_auroc": -0.04425925925925922,
+      "delta_ap": -0.03671118365086401
+    },
+    {
+      "category": "capsules",
+      "seed": 43,
+      "delta_auroc": 0.02648148148148155,
+      "delta_ap": 0.02878852067634996
+    },
+    {
+      "category": "capsules",
+      "seed": 44,
+      "delta_auroc": -0.04814814814814816,
+      "delta_ap": -0.01698490640874617
+    },
+    {
+      "category": "capsules",
+      "seed": 45,
+      "delta_auroc": -0.07444444444444454,
+      "delta_ap": -0.04377377002158778
+    },
+    {
+      "category": "capsules",
+      "seed": 46,
+      "delta_auroc": -0.019074074074074243,
+      "delta_ap": -0.01652788923394799
+    },
+    {
+      "category": "pcb1",
+      "seed": 42,
+      "delta_auroc": -0.034333333333333216,
+      "delta_ap": -0.06796119563838665
+    },
+    {
+      "category": "pcb1",
+      "seed": 43,
+      "delta_auroc": -0.20211111111111135,
+      "delta_ap": -0.19399281584519346
+    },
+    {
+      "category": "pcb1",
+      "seed": 44,
+      "delta_auroc": -0.1654444444444445,
+      "delta_ap": -0.18627202065025583
+    },
+    {
+      "category": "pcb1",
+      "seed": 45,
+      "delta_auroc": -0.10166666666666657,
+      "delta_ap": -0.09170096816599982
+    },
+    {
+      "category": "pcb1",
+      "seed": 46,
+      "delta_auroc": -0.16155555555555556,
+      "delta_ap": -0.1654854852703208
+    }
+  ]
+}
