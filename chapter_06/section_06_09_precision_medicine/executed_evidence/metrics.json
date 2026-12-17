@@ -1,0 +1,21 @@
+{
+  "train": 3056,
+  "test": 764,
+  "ridge": {
+    "recall_at_1": 0.002617801047120419,
+    "recall_at_10": 0.01963350785340314,
+    "mrr": 0.012458013685082711
+  },
+  "mean": {
+    "recall_at_1": 0.0013089005235602095,
+    "recall_at_10": 0.013089005235602094,
+    "mrr": 0.009445599164347483
+  },
+  "random": {
+    "recall_at_1": 0.002617801047120419,
+    "recall_at_10": 0.014397905759162303,
+    "mrr": 0.010241035598637956
+  },
+  "zero_text_vectors": 0,
+  "scope": "Report-disjoint retrieval, not free-text generation or patient-disjoint clinical validation."
+}
