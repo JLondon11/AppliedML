@@ -1,0 +1,39 @@
+name: Chapter 6 formatting review
+on:
+  push:
+    paths: ['.github/workflows/ch6-format-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ruff==0.11.13
+      - run: |
+          mkdir -p review
+          cp -a chapter_06 review/formatted
+          ruff format review/formatted
+          ruff format --check review/formatted
+          ruff check --select E4,E7,E9,F,D100,D101,D102,D103 --output-format json review/formatted > review/diagnostics.json || test "$?" = 1
+          python -m compileall -q review/formatted
+          python - <<'PY'
+          import ast,json,pathlib
+          root=pathlib.Path("chapter_06")
+          rows=[]
+          for p in sorted(root.rglob("*.py")):
+              q=pathlib.Path("review/formatted")/p.relative_to(root)
+              a,b=ast.parse(p.read_text()),ast.parse(q.read_text())
+              assert ast.dump(a)==ast.dump(b),str(p)
+              rows.append(dict(file=str(p),format_changed=p.read_bytes()!=q.read_bytes(),module_docstring=bool(ast.get_docstring(a)),undocumented_functions=[n.name for n in ast.walk(a) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and not ast.get_docstring(n)]))
+          assert rows
+          pathlib.Path("review/audit.json").write_text(json.dumps(rows,indent=2))
+          print(json.dumps(dict(files=len(rows),changed=sum(r["format_changed"] for r in rows),missing_module_docstrings=sum(not r["module_docstring"] for r in rows),missing_function_docstrings=sum(len(r["undocumented_functions"]) for r in rows))))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter6-formatted-review
+          path: review/
