@@ -1,0 +1,34 @@
+name: Chapter 6 medical retrieval benchmark
+on:
+  push:
+    paths:
+      - '.github/workflows/ch6-medical-retrieval.yml'
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 pillow==11.2.1 matplotlib==3.10.3
+      - name: Download and verify full original archives
+        run: |
+          set -eu
+          for f in NLMCXR_png.tgz NLMCXR_reports.tgz; do
+            curl -fL --retry 3 --max-time 1200 -o "$f" "https://openi.nlm.nih.gov/imgs/collections/$f"
+            gzip -t "$f"
+          done
+          sha256sum NLMCXR*.tgz > dataset_sha256.txt
+      - name: Execute experiment
+        run: |
+          OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python chapter_06/section_06_09_precision_medicine/retrieval_benchmark.py
+          cp dataset_sha256.txt evidence/
+          pip freeze > evidence/environment.txt
+          sha256sum chapter_06/section_06_09_precision_medicine/retrieval_benchmark.py > evidence/code_sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ch6-medical-retrieval-evidence
+          path: evidence/
