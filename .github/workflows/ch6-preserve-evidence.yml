@@ -1,0 +1,35 @@
+name: Preserve Chapter 6 experimental evidence
+on:
+  push:
+    paths:
+      - '.github/workflows/ch6-preserve-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve verified run artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in '49994400783 ch6-medical-retrieval-evidence section_06_09_precision_medicine' '50000331037 ch6-kitti-evidence section_06_28_synthetic_driving' '50002045668 ch6-visa-evidence section_06_12_industrial_defects'; do
+            read -r run artifact section <<< "$spec"
+            dest="chapter_06/$section/executed_evidence"
+            mkdir -p "$dest"
+            gh run download "$run" -n "$artifact" -D "$dest"
+            printf 'Source run: %s\nArtifact: %s\n' "$run" "$artifact" > "$dest/PROVENANCE.txt"
+            (cd "$dest"; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add chapter_06
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve executed Chapter 6 medical, KITTI and VisA evidence'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
