@@ -1,0 +1,45 @@
+name: Preserve Stable Diffusion evidence
+on:
+  push:
+    paths: ['.github/workflows/ch6-preserve-sd.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dest=chapter_06/section_06_24_stable_diffusion/executed_evidence
+          mkdir -p "$dest"
+          gh run download 50000283608 -n ch6-stable-diffusion-evidence -D "$dest"
+          cd "$dest"
+          python - <<'PY'
+          import pathlib,json,statistics,math
+          p=next(pathlib.Path(".").rglob("metrics.json"))
+          d=json.loads(p.read_text())
+          rows=d["rows"]
+          assert len(rows)==16
+          pairs={}
+          for r in rows:
+              assert math.isfinite(r["cosine"])
+              assert (p.parent/r["file"]).is_file() or len(list(pathlib.Path(".").rglob(r["file"])))==1
+              k=(r["prompt_index"],r["seed"])
+              assert r["guidance"] not in pairs.setdefault(k,{})
+              pairs[k][r["guidance"]]=r["cosine"]
+          delta=[v[7.5]-v[1.0] for v in pairs.values()]
+          assert len(delta)==8 and abs(statistics.mean(delta)-d["mean_cosine_difference"])<1e-12
+          pathlib.Path("verification.json").write_text(json.dumps(dict(pairs=len(delta),mean_difference=statistics.mean(delta),positive_pairs=sum(x>0 for x in delta)),indent=2))
+          PY
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m 'Preserve Stable Diffusion executed evidence'
+          git pull --rebase origin main
+          git push origin HEAD:main
