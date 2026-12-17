@@ -1,0 +1,10 @@
+{
+  "opencv": "4.13.0",
+  "skimage": "0.26.0",
+  "numpy": "2.3.5",
+  "hashes": {
+    "left": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+    "right": "ae44d83f55e66623c7985499fd2f1685a56023e442e66eca89b3457dd46b17af",
+    "reference": "f2c0a477374eb7465e98bca1674c0adb6c536c1c3e05999fb16c68472dc798aa"
+  }
+}
