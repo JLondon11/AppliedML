@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "image_id": 48924,
+      "caption_id": 50937,
+      "caption": "A dirt bike parked near a tent in the woods.",
+      "guidance": 1.0,
+      "cosine": 0.2997768819332123,
+      "flagged": false,
+      "file": "48924_1.0.png"
+    },
+    {
+      "image_id": 48924,
+      "caption_id": 50937,
+      "caption": "A dirt bike parked near a tent in the woods.",
+      "guidance": 7.5,
+      "cosine": 0.34311535954475403,
+      "flagged": false,
+      "file": "48924_7.5.png"
+    },
+    {
+      "image_id": 404191,
+      "caption_id": 227538,
+      "caption": "A refrigerator freezer sitting in a yellow kitchen.",
+      "guidance": 1.0,
+      "cosine": 0.3003999888896942,
+      "flagged": false,
+      "file": "404191_1.0.png"
+    },
+    {
+      "image_id": 404191,
+      "caption_id": 227538,
+      "caption": "A refrigerator freezer sitting in a yellow kitchen.",
+      "guidance": 7.5,
+      "cosine": 0.3402724266052246,
+      "flagged": false,
+      "file": "404191_7.5.png"
+    },
+    {
+      "image_id": 496409,
+      "caption_id": 572913,
+      "caption": "some guy that is skiing down a hill in some snow",
+      "guidance": 1.0,
+      "cosine": 0.22903670370578766,
+      "flagged": false,
+      "file": "496409_1.0.png"
+    },
+    {
+      "image_id": 496409,
+      "caption_id": 572913,
+      "caption": "some guy that is skiing down a hill in some snow",
+      "guidance": 7.5,
+      "cosine": 0.2701355814933777,
+      "flagged": false,
+      "file": "496409_7.5.png"
+    },
+    {
+      "image_id": 377368,
+      "caption_id": 185501,
+      "caption": "A cake shaped as a Teddy Bear on a wooden table.",
+      "guidance": 1.0,
+      "cosine": 0.3085850775241852,
+      "flagged": false,
+      "file": "377368_1.0.png"
+    },
+    {
+      "image_id": 377368,
+      "caption_id": 185501,
+      "caption": "A cake shaped as a Teddy Bear on a wooden table.",
+      "guidance": 7.5,
+      "cosine": 0.27653858065605164,
+      "flagged": false,
+      "file": "377368_7.5.png"
+    },
+    {
+      "image_id": 248980,
+      "caption_id": 585206,
+      "caption": "A blue plate with a green salad on top of it.",
+      "guidance": 1.0,
+      "cosine": 0.28965017199516296,
+      "flagged": false,
+      "file": "248980_1.0.png"
+    },
+    {
+      "image_id": 248980,
+      "caption_id": 585206,
+      "caption": "A blue plate with a green salad on top of it.",
+      "guidance": 7.5,
+      "cosine": 0.2946653366088867,
+      "flagged": false,
+      "file": "248980_7.5.png"
+    },
+    {
+      "image_id": 252716,
+      "caption_id": 488234,
+      "caption": "A frisbee that is laying in the grass near a tree.",
+      "guidance": 1.0,
+      "cosine": 0.34089195728302,
+      "flagged": false,
+      "file": "252716_1.0.png"
+    },
+    {
+      "image_id": 252716,
+      "caption_id": 488234,
+      "caption": "A frisbee that is laying in the grass near a tree.",
+      "guidance": 7.5,
+      "cosine": 0.34376588463783264,
+      "flagged": false,
+      "file": "252716_7.5.png"
+    },
+    {
+      "image_id": 50679,
+      "caption_id": 152262,
+      "caption": "A close-up of an orange on the side of the road.",
+      "guidance": 1.0,
+      "cosine": 0.31208163499832153,
+      "flagged": false,
+      "file": "50679_1.0.png"
+    },
+    {
+      "image_id": 50679,
+      "caption_id": 152262,
+      "caption": "A close-up of an orange on the side of the road.",
+      "guidance": 7.5,
+      "cosine": 0.3898031711578369,
+      "flagged": false,
+      "file": "50679_7.5.png"
+    },
+    {
+      "image_id": 449579,
+      "caption_id": 402253,
+      "caption": "Woman in red shirt holding up a tennis racket on a court. ",
+      "guidance": 1.0,
+      "cosine": 0.3179626166820526,
+      "flagged": false,
+      "file": "449579_1.0.png"
+    },
+    {
+      "image_id": 449579,
+      "caption_id": 402253,
+      "caption": "Woman in red shirt holding up a tennis racket on a court. ",
+      "guidance": 7.5,
+      "cosine": 0.3238188624382019,
+      "flagged": false,
+      "file": "449579_7.5.png"
+    }
+  ],
+  "summary": {
+    "pairs": 8,
+    "mean_difference": 0.02296627126634121,
+    "positive_pairs": 7
+  },
+  "revisions": {
+    "stable-diffusion-v1-5/stable-diffusion-v1-5": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  },
+  "seed": 42
+}
